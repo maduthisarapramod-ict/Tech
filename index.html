@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="si" class="dark">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechMaster A/L — තාක්ෂණවේදය | தொழில்நுட்பவியல்</title>
+  <title>TechMaster A/L — Sri Lankan G.C.E. A/L Technology Stream Platform</title>
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -11,1458 +13,2015 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Noto Sans Sinhala"', '"Noto Sans Tamil"', '"Plus Jakarta Sans"', 'sans-serif']
+            sans: ['"Plus Jakarta Sans"', 'Inter', '"Noto Sans Sinhala"', '"Noto Sans Tamil"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            },
+            accent: {
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+            }
           }
         }
       }
     }
   </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Noto Sans Sinhala, Noto Sans Tamil -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Canvas Confetti -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
   <style>
+    /* Base Glassmorphic Dark Theme */
+    :root {
+      color-scheme: dark;
+    }
     body {
-      font-family: 'Noto Sans Sinhala', 'Noto Sans Tamil', 'Plus Jakarta Sans', sans-serif;
-      background: #060b19;
+      background-color: #060b19;
       color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif;
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
-    html:not(.dark) body {
-      background: #f1f5f9;
-      color: #0f172a;
-    }
-    .glass {
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.45);
-    }
-    html:not(.dark) .glass {
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(15, 23, 42, 0.1);
-      box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
-    }
+
+    /* Ambient Glowing Orbs */
     .orb {
       position: fixed;
       border-radius: 9999px;
       filter: blur(110px);
-      opacity: 0.24;
+      opacity: 0.28;
       pointer-events: none;
       z-index: 0;
+      animation: floatOrb 14s ease-in-out infinite alternate;
     }
-    html:not(.dark) .orb { opacity: 0.12; }
-    .orb-1 { width: 380px; height: 380px; background: #0ea5e9; top: -90px; left: -100px; }
-    .orb-2 { width: 420px; height: 420px; background: #8b5cf6; bottom: -120px; right: -100px; }
+    .orb-1 { width: 420px; height: 420px; background: #0ea5e9; top: -100px; left: -120px; }
+    .orb-2 { width: 480px; height: 480px; background: #8b5cf6; bottom: -140px; right: -120px; animation-delay: -5s; }
+    .orb-3 { width: 320px; height: 320px; background: #10b981; top: 45%; left: 55%; opacity: 0.16; animation-delay: -9s; }
 
-    /* Flashcard 3D Flip */
-    .flip-wrap { perspective: 1000px; }
-    .flip-inner {
-      position: relative;
-      width: 100%;
-      min-height: 210px;
-      transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.08); }
     }
-    .flip-wrap.flipped .flip-inner { transform: rotateY(180deg); }
-    .flip-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-    .flip-back { transform: rotateY(180deg); }
 
+    /* Glass Panels */
+    .glass {
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
+    }
+    .glass-hover {
+      transition: all 0.22s ease;
+    }
+    .glass-hover:hover {
+      background: rgba(30, 41, 59, 0.78);
+      border-color: rgba(56, 189, 248, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.6); }
+
+    /* SVG Ring Transitions */
+    .ring-progress {
+      transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* QR Code container styling */
+    #battle-qrcode img, #battle-qrcode canvas {
+      margin: 0 auto;
+      border-radius: 12px;
+      padding: 8px;
+      background: #ffffff;
+    }
+
+    /* Toast Animations */
+    @keyframes slideInRight {
+      from { transform: translateX(120%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .toast-enter { animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Print CSS for Clean A4 Exam Papers */
     @media print {
-      body { background: #fff !important; color: #000 !important; }
-      .no-print, .orb, aside, #mobile-nav, #top-bar, #toast-box { display: none !important; }
-      .glass { background: #fff !important; border: none !important; box-shadow: none !important; }
-      #paper-sheet { display: block !important; color: #000 !important; }
-      #paper-sheet * { color: #000 !important; border-color: #cbd5e1 !important; }
-      .paper-q { page-break-inside: avoid; break-inside: avoid; }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print, .orb, header, #mobile-bottom-nav, #toast-container {
+        display: none !important;
+      }
+      .glass {
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        color: #000000 !important;
+      }
+      #exam-paper-sheet {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        color: #000000 !important;
+      }
+      #exam-paper-sheet * {
+        color: #000000 !important;
+        border-color: #cbd5e1 !important;
+      }
+      .exam-question-card {
+        page-break-inside: avoid;
+        break-inside: avoid;
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+      }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col md:flex-row relative">
+<body class="min-h-screen flex flex-col relative pb-24 md:pb-10">
+
+  <!-- Ambient Glowing Background Orbs -->
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
-  <div id="toast-box" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-xs w-full pointer-events-none px-2"></div>
+  <div class="orb orb-3"></div>
 
-  <!-- Desktop Sidebar -->
-  <aside class="hidden md:flex flex-col w-64 shrink-0 glass border-r border-slate-700/30 p-4 sticky top-0 h-screen z-30 no-print">
-    <div class="flex items-center gap-3 px-2 mb-6 cursor-pointer" onclick="TM.nav('dashboard')">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-violet-600 flex items-center justify-center text-white shadow-lg">
-        <i class="fa-solid fa-atom text-lg"></i>
-      </div>
-      <div>
-        <div class="font-extrabold text-base leading-tight">TechMaster A/L</div>
-        <div class="text-[11px] opacity-70" id="brand-sub"></div>
-      </div>
-    </div>
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <nav class="flex-1 space-y-1.5" id="sidebar-nav"></nav>
-
-    <div class="pt-4 border-t border-slate-500/20 space-y-2">
-      <div id="autosave-pill" class="text-[11px] px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-center font-semibold"></div>
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="TM.toggleTheme()" class="px-2.5 py-2 rounded-xl glass text-xs font-bold flex items-center justify-center gap-1.5 hover:border-sky-500/50 transition">
-          <i class="fa-solid fa-circle-half-stroke"></i> <span id="theme-btn-lbl"></span>
-        </button>
-        <button onclick="TM.openProfileModal()" class="px-2.5 py-2 rounded-xl glass text-xs font-bold flex items-center justify-center gap-1.5 hover:border-sky-500/50 transition">
-          <i class="fa-solid fa-user-pen"></i> <span id="edit-prof-lbl"></span>
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Main Column -->
-  <div class="flex-1 flex flex-col min-w-0 relative z-10 pb-24 md:pb-8">
-    <!-- Top Bar -->
-    <header id="top-bar" class="sticky top-0 z-20 glass border-b border-slate-500/20 px-4 sm:px-6 h-16 flex items-center justify-between gap-3 no-print">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="md:hidden w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-violet-600 flex items-center justify-center text-white shrink-0">
-          <i class="fa-solid fa-atom"></i>
+  <!-- Top Navigation Header (Desktop & Mobile Brand) -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-700/40 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="app.navigate('dashboard')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-blue-500 to-violet-600 flex items-center justify-center shadow-lg shadow-sky-500/25">
+          <i class="fa-solid fa-atom text-white text-lg"></i>
         </div>
-        <h1 id="page-title" class="font-extrabold text-base sm:text-lg truncate"></h1>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-sky-300 via-white to-violet-300 bg-clip-text text-transparent">TechMaster A/L</h1>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">100% Free</span>
+          </div>
+          <p class="text-[11px] text-slate-400 -mt-0.5" id="header-subtitle">SL G.C.E. A/L Technology Stream</p>
+        </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <span id="xp-pill" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-bold"></span>
-        <!-- STRICT SINHALA / TAMIL ONLY TOGGLE -->
-        <div class="flex rounded-xl overflow-hidden border border-slate-500/30 bg-slate-900/40">
-          <button id="lang-si" onclick="TM.setLang('si')" class="px-3 py-1.5 text-xs font-bold transition">සිංහල</button>
-          <button id="lang-ta" onclick="TM.setLang('ta')" class="px-3 py-1.5 text-xs font-bold transition">தமிழ்</button>
-        </div>
-        <button onclick="TM.toggleTheme()" class="md:hidden w-9 h-9 rounded-xl glass flex items-center justify-center text-sm">
-          <i class="fa-solid fa-circle-half-stroke"></i>
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-900/60 p-1 rounded-2xl border border-slate-700/50">
+        <button data-nav="dashboard" onclick="app.navigate('dashboard')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition">
+          <i class="fa-solid fa-house"></i> <span data-i18n="nav_dashboard">Dashboard</span>
         </button>
-        <button onclick="TM.nav('settings')" class="w-9 h-9 rounded-xl glass flex items-center justify-center text-sm hover:border-sky-500/50 transition">
+        <button data-nav="quiz" onclick="app.navigate('quiz')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition">
+          <i class="fa-solid fa-bolt"></i> <span data-i18n="nav_quiz">Practice Quiz</span>
+        </button>
+        <button data-nav="battle" onclick="app.navigate('battle')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition">
+          <i class="fa-solid fa-trophy"></i> <span data-i18n="nav_battle">Live Battle</span>
+        </button>
+        <button data-nav="paper" onclick="app.navigate('paper')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition">
+          <i class="fa-solid fa-file-lines"></i> <span data-i18n="nav_paper">Exam Paper</span>
+        </button>
+        <button data-nav="planner" onclick="app.navigate('planner')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition">
+          <i class="fa-solid fa-chart-line"></i> <span data-i18n="nav_planner">Analytics & Plan</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls: XP, Language Switcher, Settings, Profile -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- XP Badge -->
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold">
+          <i class="fa-solid fa-star"></i>
+          <span id="header-xp">0 XP</span>
+        </div>
+
+        <!-- Quick Language Switcher -->
+        <select id="quick-lang-select" onchange="app.setLanguage(this.value)" class="bg-slate-800/80 border border-slate-700/80 text-slate-200 text-xs font-semibold rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer">
+          <option value="en">EN</option>
+          <option value="si">සිංහල</option>
+          <option value="ta">தமிழ்</option>
+        </select>
+
+        <!-- Settings Button -->
+        <button onclick="app.openSettingsModal()" title="Settings" class="w-9 h-9 rounded-xl bg-slate-800/80 border border-slate-700/80 hover:border-sky-500/50 text-slate-300 hover:text-white flex items-center justify-center transition">
           <i class="fa-solid fa-gear"></i>
         </button>
-      </div>
-    </header>
 
-    <!-- Dynamic View Container -->
-    <main id="app-view" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 space-y-6"></main>
-  </div>
+        <!-- Profile Avatar Button -->
+        <button onclick="app.openProfileModal()" title="Edit Profile" class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-violet-600 text-white font-bold text-sm flex items-center justify-center shadow-md hover:scale-105 transition" id="header-avatar">
+          S
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+
+    <!-- ===================== VIEW: DASHBOARD ===================== -->
+    <section id="view-dashboard" class="view-section space-y-6">
+      <!-- Hero Welcome Banner -->
+      <div class="glass rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-sky-500/15 to-transparent pointer-events-none"></div>
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative z-10">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="cloud-status-text">Ready • Non-Repeating Engine Active</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              <span data-i18n="welcome_prefix">Welcome back,</span>
+              <span id="dash-student-name" class="bg-gradient-to-r from-sky-400 to-violet-400 bg-clip-text text-transparent">Student</span>!
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base max-w-2xl">
+              <span id="dash-exam-year">2026</span> G.C.E. A/L Technology Stream • <span id="dash-medium-label">English Medium</span> • <span id="dash-stream-combo" class="text-slate-200 font-semibold">SFT • ET • ICT</span>
+            </p>
+          </div>
+
+          <!-- Quick Action Stats -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+            <div class="bg-slate-900/70 border border-slate-700/60 rounded-2xl p-3.5 text-center min-w-[96px]">
+              <div class="text-xl sm:text-2xl font-extrabold text-sky-400" id="dash-stat-solved">0</div>
+              <div class="text-[11px] text-slate-400 font-medium" data-i18n="stat_solved">Solved</div>
+            </div>
+            <div class="bg-slate-900/70 border border-slate-700/60 rounded-2xl p-3.5 text-center min-w-[96px]">
+              <div class="text-xl sm:text-2xl font-extrabold text-emerald-400" id="dash-stat-accuracy">0%</div>
+              <div class="text-[11px] text-slate-400 font-medium" data-i18n="stat_accuracy">Accuracy</div>
+            </div>
+            <div class="bg-slate-900/70 border border-slate-700/60 rounded-2xl p-3.5 text-center min-w-[96px]">
+              <div class="text-xl sm:text-2xl font-extrabold text-amber-400" id="dash-stat-streak">1 🔥</div>
+              <div class="text-[11px] text-slate-400 font-medium" data-i18n="stat_streak">Day Streak</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student's 3 Selected Subjects with SVG Mastery Rings -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-sky-400"></i>
+            <span data-i18n="your_subjects">Your A/L Subjects</span>
+          </h3>
+          <button onclick="app.openSyllabusBrowser()" class="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-book-open"></i> <span data-i18n="browse_all_5">Browse All 5 NIE Syllabuses</span>
+          </button>
+        </div>
+
+        <div id="dash-subjects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Quick Launch Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <button onclick="app.navigate('battle')" class="glass glass-hover rounded-2xl p-5 text-left flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-violet-500/20 border border-violet-500/30 text-violet-300 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-qrcode"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-100" data-i18n="card_battle_title">Live Battle Rooms</h4>
+            <p class="text-xs text-slate-400 mt-1" data-i18n="card_battle_desc">Create QR room or battle AI classmates in real time.</p>
+          </div>
+        </button>
+
+        <button onclick="app.navigate('paper')" class="glass glass-hover rounded-2xl p-5 text-left flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-print"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-100" data-i18n="card_paper_title">A4 Exam Generator</h4>
+            <p class="text-xs text-slate-400 mt-1" data-i18n="card_paper_desc">Printable 10/20 MCQ papers with answer key & grader.</p>
+          </div>
+        </button>
+
+        <button onclick="app.navigate('planner')" class="glass glass-hover rounded-2xl p-5 text-left flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/30 text-amber-300 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-100" data-i18n="card_planner_title">7-Day Study Plan</h4>
+            <p class="text-xs text-slate-400 mt-1" data-i18n="card_planner_desc">Auto schedule prioritizing your weak A/L units.</p>
+          </div>
+        </button>
+
+        <button onclick="app.openSettingsModal()" class="glass glass-hover rounded-2xl p-5 text-left flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-500/30 text-sky-300 flex items-center justify-center text-xl shrink-0">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-100" data-i18n="card_unique_title">Non-Repeating Bank</h4>
+            <p class="text-xs text-slate-400 mt-1"><span id="dash-seen-count">0</span> / 1,200+ unique hashes tracked.</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== VIEW: PRACTICE QUIZ ===================== -->
+    <section id="view-quiz" class="view-section hidden space-y-6">
+      <!-- Quiz Setup Panel -->
+      <div id="quiz-setup-panel" class="glass rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold flex items-center gap-2.5">
+              <i class="fa-solid fa-bolt text-amber-400"></i>
+              <span data-i18n="quiz_setup_title">Practice Quiz Engine</span>
+            </h2>
+            <p class="text-sm text-slate-400 mt-1">100% Free • Procedural Math, SVG Circuit/Logic Diagrams & Curated Trilingual MCQs</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 self-start">
+            <i class="fa-solid fa-fingerprint mr-1"></i> Strict Non-Repeating Active
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Subject</label>
+            <select id="quiz-subject-select" onchange="app.populateQuizUnits()" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:ring-2 focus:ring-sky-500 outline-none">
+              <option value="SFT">SFT — Science for Technology</option>
+              <option value="ET">ET — Engineering Technology</option>
+              <option value="BST">BST — Bio Systems Technology</option>
+              <option value="ICT">ICT — Information & Comm. Tech</option>
+              <option value="AGRI">AGRI — Agricultural Science</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Unit Filter</label>
+            <select id="quiz-unit-select" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:ring-2 focus:ring-sky-500 outline-none">
+              <option value="ALL">All Units (Mixed Practice)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Question Count</label>
+            <select id="quiz-count-select" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:ring-2 focus:ring-sky-500 outline-none">
+              <option value="5">5 Questions (Quick)</option>
+              <option value="10" selected>10 Questions (Standard)</option>
+              <option value="20">20 Questions (Deep)</option>
+              <option value="50">50 Questions (Full Paper)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">A/L Exam Timer</label>
+            <select id="quiz-timer-select" class="w-full bg-slate-900/80 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:ring-2 focus:ring-sky-500 outline-none">
+              <option value="0">Untimed (Study Mode)</option>
+              <option value="600">10 Min Sprint</option>
+              <option value="3600">1 Hour A/L Mode</option>
+              <option value="7200">2 Hours Full MCQ Paper</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button onclick="app.startQuiz()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-sky-500/25 flex items-center gap-2 transition">
+            <i class="fa-solid fa-play"></i> <span data-i18n="start_quiz_btn">Start Non-Repeating Quiz</span>
+          </button>
+          <button onclick="app.openSyllabusBrowser(document.getElementById('quiz-subject-select').value)" class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 flex items-center gap-2 transition">
+            <i class="fa-solid fa-list-ul"></i> Browse Syllabus Units
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Quiz Panel -->
+      <div id="quiz-active-panel" class="hidden space-y-5">
+        <!-- Quiz Top Bar -->
+        <div class="glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span id="quiz-progress-badge" class="px-3 py-1 rounded-xl bg-sky-500/20 text-sky-300 text-xs font-bold border border-sky-500/30">Q 1 / 10</span>
+            <span id="quiz-unit-badge" class="text-xs font-semibold text-slate-300 truncate max-w-[200px] sm:max-w-xs">SFT • Unit 1</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-timer-display" class="hidden px-3 py-1 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-mono font-bold border border-rose-500/30">10:00</span>
+            <button onclick="app.speakCurrentQuestion()" title="Read Aloud" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-semibold border border-slate-700 flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-volume-high"></i> <span class="hidden sm:inline">Read</span>
+            </button>
+            <button onclick="app.startVoiceAnswer()" id="btn-voice-answer" title="Voice Answer (1-4)" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-violet-300 text-xs font-semibold border border-slate-700 flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-microphone"></i> <span class="hidden sm:inline">Voice</span>
+            </button>
+            <button onclick="app.quitQuiz()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-900/50 text-slate-300 hover:text-rose-200 text-xs font-semibold border border-slate-700 transition">
+              Exit
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="glass rounded-3xl p-6 sm:p-8 space-y-6">
+          <div id="quiz-question-diagram" class="hidden flex justify-center py-2"></div>
+          <h3 id="quiz-question-text" class="text-lg sm:text-xl font-bold leading-relaxed text-white"></h3>
+          <div id="quiz-options-container" class="grid grid-cols-1 gap-3"></div>
+
+          <!-- Explanation Box (Shown after answering) -->
+          <div id="quiz-explanation-box" class="hidden rounded-2xl p-5 bg-slate-900/90 border border-slate-700/80 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 id="quiz-feedback-title" class="font-bold text-base"></h4>
+              <span id="quiz-hash-tag" class="text-[10px] font-mono text-slate-500"></span>
+            </div>
+            <p class="text-sm text-slate-300"><strong class="text-sky-400">Step-by-Step:</strong> <span id="quiz-exp-steps"></span></p>
+            <p class="text-sm text-slate-300"><strong class="text-amber-400">Memory Tip:</strong> <span id="quiz-exp-tip"></span></p>
+            <p class="text-sm text-slate-300"><strong class="text-emerald-400">Sri Lankan Example:</strong> <span id="quiz-exp-sl"></span></p>
+
+            <!-- Remedial Mini-MCQs on Wrong Answer -->
+            <div id="quiz-remedial-box" class="hidden pt-3 border-t border-slate-700/70 space-y-3">
+              <h5 class="text-xs font-bold uppercase tracking-wider text-rose-300 flex items-center gap-1.5">
+                <i class="fa-solid fa-kit-medical"></i> Quick Remedial Drill (Master this concept)
+              </h5>
+              <div id="quiz-remedial-content" class="space-y-2"></div>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+              <button onclick="app.nextQuizQuestion()" id="quiz-next-btn" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm transition flex items-center gap-2">
+                Next Question <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Summary Panel -->
+      <div id="quiz-summary-panel" class="hidden glass rounded-3xl p-8 text-center space-y-6">
+        <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-3xl text-white shadow-xl shadow-emerald-500/20">
+          <i class="fa-solid fa-check-double"></i>
+        </div>
+        <div>
+          <h2 class="text-3xl font-extrabold">Quiz Complete!</h2>
+          <p class="text-slate-400 text-sm mt-1">Your results and weak topics have been updated.</p>
+        </div>
+        <div class="flex justify-center gap-6">
+          <div>
+            <div class="text-3xl font-extrabold text-sky-400" id="sum-score">8/10</div>
+            <div class="text-xs text-slate-400">Score</div>
+          </div>
+          <div>
+            <div class="text-3xl font-extrabold text-emerald-400" id="sum-pct">80%</div>
+            <div class="text-xs text-slate-400">Accuracy</div>
+          </div>
+          <div>
+            <div class="text-3xl font-extrabold text-amber-400" id="sum-xp">+160</div>
+            <div class="text-xs text-slate-400">XP Earned</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button onclick="app.resetQuizView()" class="px-6 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm transition">
+            New Quiz
+          </button>
+          <button onclick="app.navigate('planner')" class="px-6 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition">
+            View Weak Points & Plan
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VIEW: LIVE BATTLE ROOMS ===================== -->
+    <section id="view-battle" class="view-section hidden space-y-6">
+      <!-- Lobby Mode Selector -->
+      <div id="battle-hub-panel" class="space-y-6">
+        <div class="glass rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-extrabold flex items-center gap-2.5">
+              <i class="fa-solid fa-trophy text-amber-400"></i>
+              Live Battle Rooms
+            </h2>
+            <p class="text-sm text-slate-400 mt-1">Real-time multiplayer via Firebase + QR Code join • Offline AI & 2-Player fallback</p>
+          </div>
+          <div class="flex gap-2 bg-slate-900/70 p-1 rounded-xl border border-slate-700/60 self-start">
+            <button onclick="app.switchBattleTab('create')" id="btab-create" class="px-4 py-2 rounded-lg text-xs font-bold bg-sky-500 text-white transition">Create Room</button>
+            <button onclick="app.switchBattleTab('join')" id="btab-join" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">Join Code</button>
+          </div>
+        </div>
+
+        <!-- Create Room Tab -->
+        <div id="battle-tab-create" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="glass rounded-3xl p-6 space-y-5">
+            <h3 class="text-lg font-bold flex items-center gap-2"><i class="fa-solid fa-plus-circle text-sky-400"></i> Host a Live Battle</h3>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1.5">Subject</label>
+                <select id="battle-subject" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+                  <option value="SFT">SFT</option>
+                  <option value="ET">ET</option>
+                  <option value="BST">BST</option>
+                  <option value="ICT">ICT</option>
+                  <option value="AGRI">AGRI</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1.5">Questions</label>
+                <select id="battle-qcount" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+                  <option value="5">5 MCQs (Fast)</option>
+                  <option value="10" selected>10 MCQs</option>
+                </select>
+              </div>
+            </div>
+            <button onclick="app.createLiveRoom()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-violet-500 to-fuchsia-600 hover:from-violet-400 hover:to-fuchsia-500 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-qrcode"></i> Generate Live Room & QR Code
+            </button>
+
+            <div class="border-t border-slate-700/60 pt-4 space-y-3">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Instant Offline Modes</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="app.startAIBattle()" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left flex items-center gap-3 transition">
+                  <i class="fa-solid fa-robot text-sky-400 text-lg"></i>
+                  <div>
+                    <div class="text-xs font-bold text-white">Solo vs AI Classmates</div>
+                    <div class="text-[10px] text-slate-400">Nethmi & Kasun AI</div>
+                  </div>
+                </button>
+                <button onclick="app.startPassAndPlay()" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-left flex items-center gap-3 transition">
+                  <i class="fa-solid fa-people-arrows text-emerald-400 text-lg"></i>
+                  <div>
+                    <div class="text-xs font-bold text-white">2-Player Pass & Play</div>
+                    <div class="text-[10px] text-slate-400">Turn-by-turn local</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Room QR & Live Lobby Card -->
+          <div class="glass rounded-3xl p-6 flex flex-col items-center justify-center text-center space-y-4">
+            <div id="battle-qr-empty" class="text-slate-500 space-y-2 py-8">
+              <i class="fa-solid fa-qrcode text-5xl opacity-30"></i>
+              <p class="text-sm">Click "Generate Live Room & QR Code" to host a classroom or friends battle.</p>
+            </div>
+            <div id="battle-qr-active" class="hidden w-full space-y-4">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-violet-500/20 border border-violet-500/30 text-violet-300 font-mono text-lg font-extrabold tracking-widest" id="battle-room-code-display">TM482A</div>
+              <div id="battle-qrcode" class="flex justify-center"></div>
+              <div class="flex justify-center gap-2">
+                <button onclick="app.copyBattleLink()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-700 flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-link"></i> Copy Join Link
+                </button>
+                <button onclick="app.startHostedBattle()" class="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-play"></i> Start Match
+                </button>
+              </div>
+              <div class="text-left bg-slate-900/70 rounded-2xl p-3 border border-slate-700/60">
+                <div class="text-[11px] font-bold text-slate-400 uppercase mb-2">Live Lobby Players</div>
+                <div id="battle-lobby-players" class="flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Join Room Tab -->
+        <div id="battle-tab-join" class="hidden glass rounded-3xl p-8 max-w-md mx-auto text-center space-y-5">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-2xl">
+            <i class="fa-solid fa-door-open"></i>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold">Join Live Room</h3>
+            <p class="text-xs text-slate-400 mt-1">Enter the 6-character code shown on your teacher's or friend's screen.</p>
+          </div>
+          <input id="join-room-input" type="text" maxlength="6" placeholder="e.g. TM482A" class="w-full text-center font-mono text-2xl font-extrabold tracking-widest uppercase bg-slate-900 border border-slate-700 rounded-2xl py-3 px-4 text-white focus:ring-2 focus:ring-sky-500 outline-none" />
+          <button onclick="app.joinLiveRoom()" class="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm transition">
+            Join Room
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Battle Arena -->
+      <div id="battle-arena-panel" class="hidden space-y-5">
+        <div class="glass rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span id="arena-mode-badge" class="px-3 py-1 rounded-xl bg-violet-500/20 text-violet-300 text-xs font-bold border border-violet-500/30">LIVE</span>
+            <span id="arena-progress" class="text-xs font-bold text-white">Q 1 / 5</span>
+          </div>
+          <div id="arena-turn-indicator" class="hidden px-3 py-1 rounded-xl bg-amber-500/20 text-amber-300 text-xs font-bold">Player 1's Turn</div>
+          <button onclick="app.exitBattle()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-900/50 text-xs font-semibold text-slate-300 border border-slate-700">Leave</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Battle Question -->
+          <div class="lg:col-span-2 glass rounded-3xl p-6 space-y-5">
+            <div id="arena-diagram" class="hidden flex justify-center"></div>
+            <h3 id="arena-question-text" class="text-lg font-bold text-white"></h3>
+            <div id="arena-options" class="grid grid-cols-1 gap-3"></div>
+          </div>
+          <!-- Live Leaderboard -->
+          <div class="glass rounded-3xl p-5 space-y-3 h-fit">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+              <i class="fa-solid fa-ranking-star text-amber-400"></i> Live Leaderboard
+            </h4>
+            <div id="arena-leaderboard" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grand Podium Celebration -->
+      <div id="battle-podium-panel" class="hidden glass rounded-3xl p-8 text-center space-y-6">
+        <h2 class="text-3xl font-extrabold bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-500 bg-clip-text text-transparent">
+          👑 Battle Champions!
+        </h2>
+        <div id="podium-standings" class="flex flex-wrap justify-center items-end gap-4 pt-6"></div>
+        <button onclick="app.exitBattle()" class="px-6 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm transition">
+          Back to Battle Hub
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== VIEW: EXAM PAPER GENERATOR & GRADER ===================== -->
+    <section id="view-paper" class="view-section hidden space-y-6">
+      <div class="glass rounded-3xl p-6 sm:p-8 space-y-5 no-print">
+        <h2 class="text-2xl font-extrabold flex items-center gap-2.5">
+          <i class="fa-solid fa-file-lines text-emerald-400"></i>
+          Exam Paper Generator & Smart Grader
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <select id="paper-subject" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white">
+            <option value="SFT">SFT — Science for Technology</option>
+            <option value="ET">ET — Engineering Technology</option>
+            <option value="BST">BST — Bio Systems Technology</option>
+            <option value="ICT">ICT — Information & Comm. Tech</option>
+            <option value="AGRI">AGRI — Agricultural Science</option>
+          </select>
+          <select id="paper-count" class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white">
+            <option value="10">10 MCQ Mini Paper</option>
+            <option value="20" selected>20 MCQ Model Paper</option>
+          </select>
+          <div class="flex gap-2">
+            <button onclick="app.generateExamPaper()" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm transition">
+              Generate
+            </button>
+            <button onclick="window.print()" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition" title="Print / Save PDF">
+              <i class="fa-solid fa-print"></i>
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="app.togglePaperAnswerKey()" id="btn-toggle-key" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-300 border border-slate-700 transition">
+            <i class="fa-solid fa-key mr-1"></i> Show Answer Key & Solutions
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable A4 Sheet -->
+      <div id="exam-paper-sheet" class="glass rounded-3xl p-6 sm:p-10 space-y-6">
+        <div class="text-center border-b border-slate-700/70 pb-4">
+          <h3 class="text-xl font-extrabold uppercase tracking-wide">G.C.E. (A/L) Model Examination — <span id="sheet-subject-title">SFT</span></h3>
+          <p class="text-xs text-slate-400 mt-1">TechMaster A/L Free Platform • Answer all questions • Time: <span id="sheet-time">40 Minutes</span></p>
+        </div>
+        <div id="sheet-questions-list" class="space-y-4 text-sm">
+          <p class="text-slate-400 text-center py-8">Click "Generate" above to create a printable A4 model exam paper.</p>
+        </div>
+        <div id="sheet-answer-key" class="hidden border-t border-slate-700/70 pt-6 space-y-3">
+          <h4 class="font-bold text-emerald-400 text-base">Answer Key & Step-by-Step Solutions</h4>
+          <div id="sheet-key-list" class="grid grid-cols-1 gap-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Smart Answer Grader -->
+      <div class="glass rounded-3xl p-6 sm:p-8 space-y-4 no-print">
+        <h3 class="text-lg font-bold flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-violet-400"></i> Smart Answer Grader</h3>
+        <p class="text-xs text-slate-400">Enter your comma-separated MCQ answers (e.g., <code class="text-sky-300">1,2,4,3,1,2,2,4,3,1</code>) to grade against the generated paper above.</p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="grader-input" type="text" placeholder="1,2,3,4,1,2,..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm font-mono text-white focus:ring-2 focus:ring-violet-500 outline-none" />
+          <button onclick="app.gradePaperAnswers()" class="px-6 py-2.5 rounded-xl bg-violet-500 hover:bg-violet-400 text-white font-bold text-sm transition">
+            Grade Answers
+          </button>
+        </div>
+        <div id="grader-result" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- ===================== VIEW: ANALYTICS, WEAK POINTS & 7-DAY PLAN ===================== -->
+    <section id="view-planner" class="view-section hidden space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="glass rounded-2xl p-5">
+          <div class="text-xs font-semibold text-slate-400 uppercase">Total MCQs Solved</div>
+          <div class="text-3xl font-extrabold text-sky-400 mt-1" id="ana-total">0</div>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="text-xs font-semibold text-slate-400 uppercase">Overall Accuracy</div>
+          <div class="text-3xl font-extrabold text-emerald-400 mt-1" id="ana-acc">0%</div>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="text-xs font-semibold text-slate-400 uppercase">Active Weak Topics</div>
+          <div class="text-3xl font-extrabold text-rose-400 mt-1" id="ana-weak-count">0</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Weak-Point Tracker -->
+        <div class="glass rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-rose-400"></i> Weak-Point Tracker</h3>
+            <span class="text-xs text-slate-400">Auto-detected from mistakes</span>
+          </div>
+          <div id="weak-points-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Auto 7-Day Study Planner -->
+        <div class="glass rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold flex items-center gap-2"><i class="fa-solid fa-calendar-days text-amber-400"></i> Auto 7-Day Study Planner</h3>
+            <button onclick="app.rebuildStudyPlan()" class="text-xs font-semibold text-sky-400 hover:text-sky-300">Regenerate</button>
+          </div>
+          <div id="study-plan-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- Mobile Bottom Navigation -->
-  <nav id="mobile-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-30 glass border-t border-slate-500/20 px-1 py-1.5 flex justify-around no-print"></nav>
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 glass border-t border-slate-700/60 px-2 py-2 flex justify-around no-print">
+    <button data-nav="dashboard" onclick="app.navigate('dashboard')" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-[10px] font-semibold">
+      <i class="fa-solid fa-house text-base"></i><span>Home</span>
+    </button>
+    <button data-nav="quiz" onclick="app.navigate('quiz')" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-[10px] font-semibold">
+      <i class="fa-solid fa-bolt text-base"></i><span>Quiz</span>
+    </button>
+    <button data-nav="battle" onclick="app.navigate('battle')" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-[10px] font-semibold">
+      <i class="fa-solid fa-trophy text-base"></i><span>Battle</span>
+    </button>
+    <button data-nav="paper" onclick="app.navigate('paper')" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-[10px] font-semibold">
+      <i class="fa-solid fa-file-lines text-base"></i><span>Paper</span>
+    </button>
+    <button data-nav="planner" onclick="app.navigate('planner')" class="mob-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-[10px] font-semibold">
+      <i class="fa-solid fa-chart-line text-base"></i><span>Plan</span>
+    </button>
+  </nav>
 
-  <!-- Onboarding / Edit Profile Modal -->
-  <div id="onboarding-modal" class="hidden fixed inset-0 z-[80] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+  <!-- ===================== MODALS ===================== -->
+
+  <!-- Onboarding / Profile Modal -->
+  <div id="modal-profile" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 max-h-[92vh] overflow-y-auto">
-      <div class="text-center space-y-1.5">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-violet-600 flex items-center justify-center text-white text-2xl shadow-lg">
-          <i class="fa-solid fa-graduation-cap"></i>
-        </div>
-        <h2 id="ob-title" class="text-2xl font-extrabold"></h2>
-        <p id="ob-sub" class="text-xs opacity-75"></p>
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold flex items-center gap-2"><i class="fa-solid fa-user-graduate text-sky-400"></i> Student Profile</h3>
+        <button onclick="app.closeModal('modal-profile')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
-
       <div class="space-y-4">
         <div>
-          <label id="ob-name-lbl" class="block text-xs font-bold mb-1.5 opacity-80"></label>
-          <input id="ob-name" type="text" class="w-full rounded-xl px-4 py-3 text-sm bg-slate-900/60 border border-slate-500/30 focus:ring-2 focus:ring-sky-500 outline-none" />
+          <label class="block text-xs font-semibold text-slate-400 mb-1">Student Name</label>
+          <input id="prof-name" type="text" placeholder="e.g. Kavindu Perera" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white" />
         </div>
-
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label id="ob-lang-lbl" class="block text-xs font-bold mb-1.5 opacity-80"></label>
-            <select id="ob-lang" onchange="TM.previewOnboardingLang(this.value)" class="w-full rounded-xl px-3 py-3 text-sm bg-slate-900/60 border border-slate-500/30 focus:ring-2 focus:ring-sky-500 outline-none">
-              <option value="si">සිංහල</option>
-              <option value="ta">தமிழ்</option>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">A/L Exam Year</label>
+            <select id="prof-year" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
             </select>
           </div>
           <div>
-            <label id="ob-year-lbl" class="block text-xs font-bold mb-1.5 opacity-80"></label>
-            <select id="ob-year" class="w-full rounded-xl px-3 py-3 text-sm bg-slate-900/60 border border-slate-500/30 focus:ring-2 focus:ring-sky-500 outline-none">
-              <option value="2025">2025</option>
-              <option value="2026" selected>2026</option>
-              <option value="2027">2027</option>
-              <option value="2028">2028</option>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Medium / Language</label>
+            <select id="prof-lang" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+              <option value="en">English</option>
+              <option value="si">සිංහල (Sinhala)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
             </select>
           </div>
         </div>
-
-        <div>
-          <label id="ob-subj-lbl" class="block text-xs font-bold mb-2 opacity-80"></label>
-          <div id="ob-subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">Core Tech Subject</label>
+            <select id="prof-core" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+              <option value="ET">ET — Engineering Tech</option>
+              <option value="BST">BST — Bio Systems Tech</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1">3rd Subject</label>
+            <select id="prof-third" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
+              <option value="ICT">ICT</option>
+              <option value="AGRI">AGRI — Agricultural Sci.</option>
+            </select>
+          </div>
         </div>
+        <p class="text-[11px] text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i> SFT (Science for Technology) is included automatically as mandatory.</p>
       </div>
-
-      <button id="ob-save-btn" onclick="TM.saveOnboarding()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-violet-600 hover:from-sky-400 hover:to-violet-500 text-white font-extrabold text-sm shadow-lg transition"></button>
+      <button onclick="app.saveProfile()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-violet-600 text-white font-bold text-sm shadow-lg transition">
+        Save Profile & Continue
+      </button>
     </div>
   </div>
 
-  <!-- Hidden File Input for JSON Import -->
-  <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="TM.importBackup(event)" />
+  <!-- Settings Modal -->
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-md w-full p-6 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold flex items-center gap-2"><i class="fa-solid fa-gear text-sky-400"></i> Settings</h3>
+        <button onclick="app.closeModal('modal-settings')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="space-y-4">
+        <div class="bg-slate-900/70 rounded-2xl p-4 border border-slate-700/60 space-y-2">
+          <h4 class="text-sm font-bold text-white">Non-Repeating Question History</h4>
+          <p class="text-xs text-slate-400">Currently tracking <strong class="text-sky-400" id="settings-seen-count">0</strong> unique seen question hashes.</p>
+          <button onclick="app.resetSeenHistory()" class="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-xs font-bold transition">
+            Reset Seen History
+          </button>
+        </div>
+        <div class="bg-slate-900/70 rounded-2xl p-4 border border-slate-700/60 space-y-2">
+          <h4 class="text-sm font-bold text-white">Optional Gemini API Key</h4>
+          <p class="text-xs text-slate-400">Not required! The 1,200+ procedural & curated engine works 100% free without a key.</p>
+          <input id="settings-api-key" type="password" placeholder="Optional AIza..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+        </div>
+      </div>
+      <button onclick="app.closeModal('modal-settings')" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm transition">Done</button>
+    </div>
+  </div>
 
-  <script>
-  (() => {
-    const STORAGE_KEY = 'techmaster_al_v3_si_ta';
+  <!-- Syllabus Browser Modal -->
+  <div id="modal-syllabus" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl max-w-3xl w-full p-6 space-y-4 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold flex items-center gap-2"><i class="fa-solid fa-book-open text-sky-400"></i> Official NIE A/L Syllabus</h3>
+        <button onclick="app.closeModal('modal-syllabus')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="flex flex-wrap gap-2" id="syllabus-subject-tabs"></div>
+      <div class="overflow-y-auto space-y-2 pr-1" id="syllabus-units-list"></div>
+    </div>
+  </div>
 
-    // =========================================================================
-    // 1. STRICT SINHALA & TAMIL UI DICTIONARY (NO ENGLISH FALLBACK)
-    // =========================================================================
-    const T = {
+  <!-- Application Script (ES Module with Optional Firebase Real-Time Sync) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==================== 1. FIREBASE SETUP (STRICT RULES) ====================
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'techmaster-al-default';
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined') return false;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const fbApp = initializeApp(firebaseConfig);
+        auth = getAuth(fbApp);
+        db = getFirestore(fbApp);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (currentUser) {
+          document.getElementById('cloud-status-text').textContent = 'Cloud Sync Active • Live Rooms Ready';
+          await loadCloudProfile();
+        }
+        return true;
+      } catch (err) {
+        console.warn('Cloud sync unavailable, using in-memory session mode:', err.message);
+        return false;
+      }
+    }
+
+    async function saveCloudProfile() {
+      if (!db || !currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'main');
+        await setDoc(ref, {
+          name: state.profile.name,
+          year: state.profile.year,
+          lang: state.profile.lang,
+          core: state.profile.core,
+          third: state.profile.third,
+          xp: state.xp,
+          streak: state.streak,
+          solved: state.solved,
+          correct: state.correct,
+          subjectStats: state.subjectStats,
+          weakPoints: state.weakPoints,
+          studyPlan: state.studyPlan,
+          seenHashes: Array.from(state.seenHashes).slice(-1200)
+        }, { merge: true });
+      } catch (e) {
+        console.warn('Cloud save skipped:', e.message);
+      }
+    }
+
+    async function loadCloudProfile() {
+      if (!db || !currentUser) return;
+      try {
+        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'profile', 'main');
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const d = snap.data();
+          if (d.name) state.profile = { name: d.name, year: d.year || '2026', lang: d.lang || 'en', core: d.core || 'ET', third: d.third || 'ICT' };
+          state.xp = d.xp || 0;
+          state.streak = d.streak || 1;
+          state.solved = d.solved || 0;
+          state.correct = d.correct || 0;
+          if (d.subjectStats) state.subjectStats = d.subjectStats;
+          if (d.weakPoints) state.weakPoints = d.weakPoints;
+          if (d.studyPlan) state.studyPlan = d.studyPlan;
+          if (Array.isArray(d.seenHashes)) state.seenHashes = new Set(d.seenHashes);
+          app.applyTranslations();
+          app.renderDashboard();
+        }
+      } catch (e) {
+        console.warn('Cloud load skipped:', e.message);
+      }
+    }
+
+    // ==================== 2. TRILINGUAL I18N DICTIONARY ====================
+    const I18N = {
+      en: {
+        nav_dashboard: 'Dashboard', nav_quiz: 'Practice Quiz', nav_battle: 'Live Battle',
+        nav_paper: 'Exam Paper', nav_planner: 'Analytics & Plan',
+        welcome_prefix: 'Welcome back,', stat_solved: 'Solved', stat_accuracy: 'Accuracy', stat_streak: 'Day Streak',
+        your_subjects: 'Your A/L Subjects', browse_all_5: 'Browse All 5 NIE Syllabuses',
+        card_battle_title: 'Live Battle Rooms', card_battle_desc: 'Create QR room or battle AI classmates in real time.',
+        card_paper_title: 'A4 Exam Generator', card_paper_desc: 'Printable 10/20 MCQ papers with answer key & grader.',
+        card_planner_title: '7-Day Study Plan', card_planner_desc: 'Auto schedule prioritizing your weak A/L units.',
+        card_unique_title: 'Non-Repeating Bank', quiz_setup_title: 'Practice Quiz Engine',
+        start_quiz_btn: 'Start Non-Repeating Quiz'
+      },
       si: {
-        brand_sub: 'තාක්ෂණවේද විෂය ධාරාව',
-        autosaved: 'ස්වයංක්‍රීයව සුරැකිණි ✓',
-        theme: 'තේමාව',
-        edit_prof: 'පැතිකඩ',
-        nav_dashboard: 'මුල් පිටුව',
-        nav_syllabus: 'විෂය නිර්දේශය',
-        nav_quiz: 'ප්‍රශ්න පුහුණුව',
-        nav_flash: 'සටහන් හා සූත්‍ර',
-        nav_battle: 'සජීවී අභියෝගය',
-        nav_paper: 'A4 ප්‍රශ්න පත්‍රය',
-        nav_planner: 'සැලසුම හා ටයිමරය',
-        nav_settings: 'දත්ත සැකසුම්',
-        ob_title: 'සාදරයෙන් පිළිගනිමු!',
-        ob_sub: 'ඔබේ තොරතුරු ඇතුළත් කරන්න. සියල්ල ඔබේ උපාංගයේ ස්වයංක්‍රීයව සුරැකේ.',
-        ob_name: 'ශිෂ්‍ය නම',
-        ob_name_ph: 'උදා: කවිඳු පෙරේරා',
-        ob_lang: 'මාධ්‍යය / භාෂාව',
-        ob_year: 'උ/පෙළ විභාග වර්ෂය',
-        ob_subj: 'ඔබේ විෂයයන් තෝරන්න',
-        ob_btn: 'ආරම්භ කරන්න',
-        welcome: 'ආයුබෝවන්',
-        exam_cd: 'උ/පෙළ විභාගයට ඉතිරි දින',
-        days: 'දින',
-        xp: 'ලකුණු (XP)',
-        level: 'මට්ටම',
-        streak: 'දින පෙළ',
-        daily_goal: 'දෛනික ඉලක්කය',
-        subj_mastery: 'විෂය ප්‍රගතිය',
-        quick_actions: 'ඉක්මන් ප්‍රවේශය',
-        mistakes_review: 'වැරදුණු ප්‍රශ්න',
-        bookmarks: 'සලකුණු කළ ප්‍රශ්න',
-        solved: 'විසඳූ',
-        accuracy: 'නිරවද්‍යතාව',
-        status_0: 'ආරම්භ නොකළ',
-        status_1: 'හදාරමින්',
-        status_2: 'සම්පූර්ණයි',
-        note_ph: 'මෙම පාඩමට අදාළ ඔබේ කෙටි සටහන් මෙහි ලියන්න... (ස්වයංක්‍රීයව සුරැකේ)',
-        quiz_mode_inst: 'ක්ෂණික පුහුණුව',
-        quiz_mode_time: 'කාල සීමා විභාගය',
-        quiz_mode_wrong: 'වැරදුණු ප්‍රශ්න නැවත',
-        quiz_mode_bm: 'සලකුණු කළ ප්‍රශ්න',
-        start_quiz: 'ප්‍රශ්න පුහුණුව අරඹන්න',
-        select_subj: 'විෂය තෝරන්න',
-        q_count: 'ප්‍රශ්න ගණන',
-        next_q: 'ඊළඟ ප්‍රශ්නය',
-        finish_quiz: 'අවසන් කරන්න',
-        correct_msg: 'නිවැරදියි! +20 XP',
-        wrong_msg: 'වැරදියි — පැහැදිලි කිරීම බලන්න',
-        explanation: 'පියවරෙන් පියවර පැහැදිලි කිරීම',
-        no_items: 'මෙහි තවමත් ප්‍රශ්න නොමැත. පළමුව පුහුණුවීම් කරන්න.',
-        quiz_done: 'පුහුණුව සම්පූර්ණයි!',
-        new_quiz: 'නව ප්‍රශ්න පෙළක්',
-        flashcards: 'ක්ෂණික කාඩ්පත්',
-        formulas: 'සූත්‍ර පත්‍රිකාව',
-        tap_flip: 'පිළිතුර බැලීමට ඔබන්න',
-        battle_ai: 'AI මිතුරන් සමඟ තරඟය',
-        battle_2p: 'දෙදෙනෙකුගේ තරඟය',
-        turn_of: 'වාරය:',
-        player1: 'ක්‍රීඩකයා 1',
-        player2: 'ක්‍රීඩකයා 2',
-        gen_paper: 'ප්‍රශ්න පත්‍රය සාදන්න',
-        print_pdf: 'මුද්‍රණය / PDF',
-        toggle_key: 'පිළිතුරු පත්‍රය පෙන්වන්න/සඟවන්න',
-        paper_header: 'අ.පො.ස. (උ/පෙළ) ආදර්ශ විභාග ප්‍රශ්න පත්‍රය',
-        ans_key: 'පිළිතුරු පත්‍රය සහ පැහැදිලි කිරීම්',
-        pomo_title: 'පොමොඩෝරෝ අවධානම් ටයිමරය',
-        pomo_focus: 'අවධානම (25 මි.)',
-        pomo_break: 'විවේකය (5 මි.)',
-        pomo_start: 'ආරම්භය',
-        pomo_pause: 'විරාමය',
-        pomo_reset: 'නැවත',
-        pomo_done_cnt: 'සම්පූර්ණ සැසි',
-        planner_title: 'දින 7 අධ්‍යයන සැලසුම',
-        add_task: 'එකතු කරන්න',
-        task_ph: 'අලුත් අධ්‍යයන ඉලක්කයක් ලියන්න...',
-        data_mgmt: 'දත්ත කළමනාකරණය',
-        data_desc: 'ඔබේ සියලුම ප්‍රගතිය, සටහන් සහ ප්‍රශ්න ඉතිහාසය මෙම උපාංගයේ ස්වයංක්‍රීයව සුරැකේ.',
-        export_btn: 'උපස්ථය බාගන්න (JSON)',
-        import_btn: 'උපස්ථය ලබාගන්න (JSON)',
-        reset_btn: 'සියලු දත්ත මකන්න',
-        saved_toast: 'සාර්ථකව සුරැකිණි ✓',
-        bm_added: 'සලකුණු කරන ලදී ★',
-        bm_removed: 'සලකුණ ඉවත් කරන ලදී',
-        no_subj_warn: 'අවම වශයෙන් එක් විෂයයක් තෝරන්න.',
-        reset_done: 'සියලු දත්ත නැවත සැකසිණි.',
-        import_ok: 'උපස්ථ දත්ත සාර්ථකව ප්‍රතිසාධනය විය!',
-        import_err: 'වලංගු JSON ගොනුවක් නොවේ.'
+        nav_dashboard: 'මුල් පිටුව', nav_quiz: 'ප්‍රශ්න පුහුණුව', nav_battle: 'සජීවී තරඟය',
+        nav_paper: 'විභාග ප්‍රශ්න පත්‍ර', nav_planner: 'විශ්ලේෂණ හා සැලසුම',
+        welcome_prefix: 'ආයුබෝවන්,', stat_solved: 'විසඳූ', stat_accuracy: 'නිරවද්‍යතාව', stat_streak: 'දින පෙළ',
+        your_subjects: 'ඔබේ උ/පෙළ විෂයයන්', browse_all_5: 'සියලු NIE විෂය නිර්දේශ 5',
+        card_battle_title: 'සජීවී තරඟ කාමර', card_battle_desc: 'QR කේතයෙන් මිතුරන් සමඟ හෝ AI සමඟ තරඟ කරන්න.',
+        card_paper_title: 'A4 ප්‍රශ්න පත්‍ර', card_paper_desc: 'මුද්‍රණය කළ හැකි MCQ පත්‍ර සහ පිළිතුරු පිරික්සීම.',
+        card_planner_title: 'දින 7 අධ්‍යයන සැලසුම', card_planner_desc: 'දුර්වල පාඩම් සඳහා ස්වයංක්‍රීය කාලසටහන.',
+        card_unique_title: 'පුනරාවර්තනය නොවන බැංකුව', quiz_setup_title: 'ප්‍රශ්න පුහුණු එන්ජිම',
+        start_quiz_btn: 'ප්‍රශ්න පුහුණුව අරඹන්න'
       },
       ta: {
-        brand_sub: 'தொழில்நுட்பவியல் பிரிவு',
-        autosaved: 'தானாக சேமிக்கப்பட்டது ✓',
-        theme: 'தீம்',
-        edit_prof: 'சுயவிவரம்',
-        nav_dashboard: 'முகப்பு',
-        nav_syllabus: 'பாடத்திட்டம்',
-        nav_quiz: 'பயிற்சி வினா',
-        nav_flash: 'அட்டை & சூத்திரம்',
-        nav_battle: 'நேரடி சவால்',
-        nav_paper: 'A4 வினாத்தாள்',
-        nav_planner: 'திட்டம் & நேரக் காட்டி',
-        nav_settings: 'தரவு மேலாண்மை',
-        ob_title: 'நல்வரவு!',
-        ob_sub: 'உங்கள் விவரங்களை உள்ளிடவும். அனைத்தும் உங்கள் சாதனத்தில் தானாக சேமிக்கப்படும்.',
-        ob_name: 'மாணவர் பெயர்',
-        ob_name_ph: 'உ-ம்: கவின் குமார்',
-        ob_lang: 'மொழி / ஊடகம்',
-        ob_year: 'உ/த பரீட்சை ஆண்டு',
-        ob_subj: 'உங்கள் பாடங்களைத் தேர்ந்தெடுக்கவும்',
-        ob_btn: 'தொடங்குங்கள்',
-        welcome: 'வணக்கம்',
-        exam_cd: 'உ/த பரீட்சைக்கு மீதமுள்ள நாட்கள்',
-        days: 'நாட்கள்',
-        xp: 'புள்ளிகள் (XP)',
-        level: 'நிலை',
-        streak: 'நாள் தொடர்',
-        daily_goal: 'தினசரி இலக்கு',
-        subj_mastery: 'பாட முன்னேற்றம்',
-        quick_actions: 'விரைவு அணுகல்',
-        mistakes_review: 'தவறிய வினாக்கள்',
-        bookmarks: 'குறிப்பிட்ட வினாக்கள்',
-        solved: 'தீர்த்தவை',
-        accuracy: 'துல்லியம்',
-        status_0: 'தொடங்கவில்லை',
-        status_1: 'படிக்கிறேன்',
-        status_2: 'முடிந்தது',
-        note_ph: 'இந்த அலகுக்கான உங்கள் தனிப்பட்ட குறிப்புகளை எழுதுங்கள்... (தானாக சேமிக்கப்படும்)',
-        quiz_mode_inst: 'உடனடி பயிற்சி',
-        quiz_mode_time: 'நேர வரம்பு பரீட்சை',
-        quiz_mode_wrong: 'தவறுகளைத் திருத்துக',
-        quiz_mode_bm: 'குறிப்பிட்ட வினாக்கள்',
-        start_quiz: 'வினாடிவினாவைத் தொடங்கு',
-        select_subj: 'பாடத்தைத் தேர்ந்தெடுக்கவும்',
-        q_count: 'வினாக்கள் எண்ணிக்கை',
-        next_q: 'அடுத்த வினா',
-        finish_quiz: 'முடிக்கவும்',
-        correct_msg: 'சரியானது! +20 XP',
-        wrong_msg: 'தவறு — விளக்கத்தைக் காண்க',
-        explanation: 'படிப்படியான விளக்கம்',
-        no_items: 'இங்கே இன்னும் வினாக்கள் இல்லை. முதலில் பயிற்சி செய்யுங்கள்.',
-        quiz_done: 'பயிற்சி முடிந்தது!',
-        new_quiz: 'புதிய வினாத்தொடர்',
-        flashcards: 'நினைவு அட்டைகள்',
-        formulas: 'சூத்திரத் தாள்',
-        tap_flip: 'விடையைக் காண தட்டவும்',
-        battle_ai: 'AI நண்பர்களுடன் போட்டி',
-        battle_2p: 'இருவர் போட்டி',
-        turn_of: 'முறை:',
-        player1: 'வீரர் 1',
-        player2: 'வீரர் 2',
-        gen_paper: 'வினாத்தாள் உருவாக்கு',
-        print_pdf: 'அச்சு / PDF',
-        toggle_key: 'விடைத்தாளை காட்டு/மறை',
-        paper_header: 'க.பொ.த. (உ/த) மாதிரிப் பரீட்சை வினாத்தாள்',
-        ans_key: 'விடைத்தாள் மற்றும் விளக்கங்கள்',
-        pomo_title: 'பொமோடோரோ கவன நேரக் காட்டி',
-        pomo_focus: 'கவனம் (25 நி.)',
-        pomo_break: 'ஓய்வு (5 நி.)',
-        pomo_start: 'தொடங்கு',
-        pomo_pause: 'நிறுத்து',
-        pomo_reset: 'மீட்டமை',
-        pomo_done_cnt: 'முடிந்த அமர்வுகள்',
-        planner_title: '7-நாள் படிப்புத் திட்டம்',
-        add_task: 'சேர்',
-        task_ph: 'புதிய படிப்பு இலக்கை எழுதுங்கள்...',
-        data_mgmt: 'தரவு மேலாண்மை',
-        data_desc: 'உங்கள் அனைத்து முன்னேற்றம் மற்றும் குறிப்புகளும் இந்த சாதனத்தில் தானாக சேமிக்கப்படும்.',
-        export_btn: 'காப்புப் பிரதி எடு (JSON)',
-        import_btn: 'காப்புப் பிரதி ஏற்று (JSON)',
-        reset_btn: 'அனைத்து தரவையும் அழி',
-        saved_toast: 'வெற்றிகரமாக சேமிக்கப்பட்டது ✓',
-        bm_added: 'குறிக்கப்பட்டது ★',
-        bm_removed: 'குறிப்பு நீக்கப்பட்டது',
-        no_subj_warn: 'குறைந்தது ஒரு பாடத்தையாவது தேர்ந்தெடுக்கவும்.',
-        reset_done: 'அனைத்து தரவுகளும் மீட்டமைக்கப்பட்டன.',
-        import_ok: 'தரவு வெற்றிகரமாக மீட்டெடுக்கப்பட்டது!',
-        import_err: 'செல்லுபடியான JSON கோப்பு அல்ல.'
+        nav_dashboard: 'முகப்பு', nav_quiz: 'பயிற்சி வினாடிவினா', nav_battle: 'நேரடி போட்டி',
+        nav_paper: 'பரீட்சை தாள்', nav_planner: 'பகுப்பாய்வு & திட்டம்',
+        welcome_prefix: 'வணக்கம்,', stat_solved: 'தீர்த்தவை', stat_accuracy: 'துல்லியம்', stat_streak: 'நாள் தொடர்',
+        your_subjects: 'உங்கள் உ/த பாடங்கள்', browse_all_5: 'அனைத்து 5 NIE பாடத்திட்டங்கள்',
+        card_battle_title: 'நேரடி போட்டி அறைகள்', card_battle_desc: 'QR குறியீடு மூலம் நண்பர்கள் அல்லது AI உடன் போட்டி.',
+        card_paper_title: 'A4 வினாத்தாள் உருவாக்கி', card_paper_desc: 'அச்சிடக்கூடிய MCQ தாள்கள் & விடைத்தாள் மதிப்பீடு.',
+        card_planner_title: '7-நாள் படிப்புத் திட்டம்', card_planner_desc: 'பலவீனமான பாடங்களுக்கு முன்னுரிமை அட்டவணை.',
+        card_unique_title: 'மீளாத வினா வங்கி', quiz_setup_title: 'பயிற்சி வினா இயந்திரம்',
+        start_quiz_btn: 'வினாடிவினாவைத் தொடங்கு'
       }
     };
 
-    // =========================================================================
-    // 2. STRICT SINHALA & TAMIL SYLLABUS DATA (ALL 5 SUBJECTS)
-    // =========================================================================
-    const SUBJECTS = {
+    // ==================== 3. OFFICIAL NIE A/L SYLLABUS (ALL 5 SUBJECTS) ====================
+    const SYLLABUS = {
       SFT: {
-        color: 'sky',
-        name: { si: 'තාක්ෂණවේදය සඳහා විද්‍යාව (SFT)', ta: 'தொழில்நுட்பவியலுக்கான விஞ்ஞானம் (SFT)' },
+        name: 'Science for Technology', color: 'sky', totalUnits: 25,
         units: [
-          { si: '1. මිනුම් හා SI ඒකක', ta: '1. அளவீடுகள் மற்றும் SI அலகுகள்' },
-          { si: '2. මූලික රසායන විද්‍යාව හා පරමාණුක ව්‍යුහය', ta: '2. அடிப்படை இரசாயனவியல் & அணுக் கட்டமைப்பு' },
-          { si: '3. රසායනික බන්ධන හා ප්‍රතික්‍රියා', ta: '3. இரசாயனப் பிணைப்புகள் & தாக்கங்கள்' },
-          { si: '4. දෛශික හා බල සමතුලිතතාව', ta: '4. காவிகள் & விசைச் சமநிலை' },
-          { si: '5. චලිත විද්‍යාව හා ප්‍රවේගය', ta: '5. இயக்கவியல் & வேகம்' },
-          { si: '6. නිව්ටන්ගේ නියම හා ගම්‍යතාව', ta: '6. நியூட்டனின் விதிகள் & உந்தம்' },
-          { si: '7. කාර්යය, ශක්තිය හා ක්ෂමතාව', ta: '7. வேலை, சக்தி & வலு' },
-          { si: '8. තාපය හා තාප ධාරිතාව', ta: '8. வெப்பம் & வெப்பக் கொள்ளளவு' },
-          { si: '9. තරංග, ධ්වනිය හා ආලෝකය', ta: '9. அலைகள், ஒலி & ஒளி' },
-          { si: '10. ධාරා විද්‍යුතය හා ඕම්ගේ නියමය', ta: '10. ஓட்ட மின்னியல் & ஓமின் விதி' },
-          { si: '11. සංඛ්‍යානය හා දත්ත විශ්ලේෂණය', ta: '11. புள்ளியியல் & தரவுப் பகுப்பாய்வு' },
-          { si: '12. මූලික ජීව විද්‍යාව හා ක්ෂුද්‍රජීවීන්', ta: '12. அடிப்படை உயிரியல் & நுண்ணுயிரிகள்' }
+          '1. Measurements & SI Units', '2. Basic Chemistry & Atomic Structure', '3. Chemical Bonding & Reactions',
+          '4. Vectors & Force Equilibrium', '5. Kinematics & Motion', '6. Newton\'s Laws & Momentum',
+          '7. Work, Energy & Power', '8. Circular & Rotational Motion', '9. Hydrostatics & Fluid Mechanics',
+          '10. Heat, Temperature & Heat Capacity', '11. Waves & Sound', '12. Optics & Light',
+          '13. Electrostatics & Electric Fields', '14. Current Electricity & Ohm\'s Law', '15. Electromagnetism',
+          '16. Organic Chemistry Basics', '17. Polymers & Engineering Materials', '18. Environmental Chemistry',
+          '19. Cell Biology & Microorganisms', '20. Genetics & Biotechnology', '21. Plant Physiology',
+          '22. Basic Algebra & Trigonometry', '23. Calculus for Technology', '24. Statistics & Data Analysis',
+          '25. Probability & Quality Control'
         ]
       },
       ET: {
-        color: 'violet',
-        name: { si: 'ඉංජිනේරු තාක්ෂණවේදය (ET)', ta: 'பொறியியல் தொழில்நுட்பவியல் (ET)' },
+        name: 'Engineering Technology', color: 'violet', totalUnits: 17,
         units: [
-          { si: '1. ඉංජිනේරු ඇඳීම හා CAD', ta: '1. பொறியியல் வரைபடம் & CAD' },
-          { si: '2. වැඩපොළ භාවිතය හා ආරක්ෂාව', ta: '2. பணிமனை நடைமுறை & பாதுகாப்பு' },
-          { si: '3. ඉදිකිරීම් ද්‍රව්‍ය හා කොන්ක්‍රීට්', ta: '3. கட்டுமானப் பொருட்கள் & கொங்கிறீட்' },
-          { si: '4. මැනුම් ශිල්පය හා මට්ටම් කිරීම', ta: '4. நில அளவீடு & மட்டமாக்கல்' },
-          { si: '5. සරල ධාරා පරිපථ (DC)', ta: '5. நேரோட்ட மின்சுற்றுகள் (DC)' },
-          { si: '6. ප්‍රත්‍යාවර්ත ධාරා (AC) හා පරිණාමක', ta: '6. ஆடலோட்ட மின் (AC) & மின்மாற்றிகள்' },
-          { si: '7. ඉලෙක්ට්‍රොනික විද්‍යාව හා ට්‍රාන්සිස්ටර', ta: '7. இலத்திரனியல் & டிரான்சிஸ்டர்கள்' },
-          { si: '8. යාන්ත්‍රික බලය හා දැති රෝද', ta: '8. இயந்திர வலு & பற்சக்கரங்கள்' },
-          { si: '9. තාපගති විද්‍යාව හා එන්ජින්', ta: '9. வெப்ப இயக்கவியல் & எஞ்சின்கள்' },
-          { si: '10. තරල බලය හා හයිඩ්‍රොලික්', ta: '10. திரவ சக்தி & ஹைட்ராலிக்' }
+          '1. Engineering Drawing & CAD', '2. Workshop Practice & Safety', '3. Construction Materials',
+          '4. Surveying & Leveling', '5. Soil Mechanics & Foundations', '6. Structural Elements',
+          '7. DC Circuits & Network Theorems', '8. AC Circuits & Transformers', '9. Electrical Machines',
+          '10. Electronics & Diodes/Transistors', '11. Digital Electronics & Logic', '12. Mechanical Power & Gears',
+          '13. Strength of Materials & Stress', '14. Thermodynamics & Engines', '15. Fluid Power & Hydraulics',
+          '16. Automotive Systems', '17. Industrial Management & Safety'
         ]
       },
       BST: {
-        color: 'emerald',
-        name: { si: 'ජෛව පද්ධති තාක්ෂණවේදය (BST)', ta: 'உயிர்முறைமைகள் தொழில்நுட்பவியல் (BST)' },
+        name: 'Bio Systems Technology', color: 'emerald', totalUnits: 19,
         units: [
-          { si: '1. ජෛව පද්ධති හඳුන්වාදීම', ta: '1. உயிர்முறைமைகள் அறிமுகம்' },
-          { si: '2. ශාක ව්‍යුහය හා කායික විද්‍යාව', ta: '2. தாவர உள்ளமைப்பியல் & உடலியல்' },
-          { si: '3. පාංශු විද්‍යාව හා කළමනාකරණය', ta: '3. மண் அறிவியல் & மேலாண்மை' },
-          { si: '4. වාරිමාර්ග හා ජලවහනය', ta: '4. நீர்ப்பாசனம் & வடிகால்' },
-          { si: '5. පසු අස්වනු තාක්ෂණය', ta: '5. அறுவடைக்குப் பிந்திய தொழில்நுட்பம்' },
-          { si: '6. ආහාර සංරක්ෂණය හා සැකසීම', ta: '6. உணவுப் பாதுகாப்பு & பதனிடல்' },
-          { si: '7. සත්ත්ව පාලනය හා කුකුළු පාලනය', ta: '7. கால்நடை & கோழி வளர்ப்பு' },
-          { si: '8. ජෛව බලශක්තිය හා ජෛව වායුව', ta: '8. உயிர் சக்தி & உயிர்வாயு' }
+          '1. Introduction to Bio Systems', '2. Plant Anatomy & Physiology', '3. Soil Science & Management',
+          '4. Irrigation & Drainage', '5. Crop Production Technologies', '6. Protected Agriculture',
+          '7. Pest & Disease Management', '8. Post-Harvest Technology', '9. Food Chemistry & Nutrition',
+          '10. Food Preservation & Processing', '11. Animal Husbandry & Poultry', '12. Aquaculture & Fisheries',
+          '13. Bio-Energy & Biogas', '14. Waste Management & Composting', '15. Farm Mechanization',
+          '16. Biotechnology in BST', '17. Agricultural Economics', '18. Quality Assurance (SLSI/ISO)',
+          '19. Project Management in BST'
         ]
       },
       ICT: {
-        color: 'amber',
-        name: { si: 'තොරතුරු හා සන්නිවේදන තාක්ෂණය (ICT)', ta: 'தகவல் மற்றும் தொடர்பாடல் தொழில்நுட்பம் (ICT)' },
+        name: 'Information & Communication Technology', color: 'amber', totalUnits: 12,
         units: [
-          { si: '1. ICT සංකල්ප හා පරිගණක හැඳින්වීම', ta: '1. ICT கருத்துருக்கள் & கணினி அறிமுகம்' },
-          { si: '2. දත්ත නිරූපණය හා ද්විමය පද්ධති', ta: '2. தரவுப் பிரதிநிதித்துவம் & இரும முறை' },
-          { si: '3. තර්කන ද්වාර හා බූලියන් වීජ ගණිතය', ta: '3. தர்க்க வாயில்கள் & பூலியன் இயற்கணிதம்' },
-          { si: '4. මෙහෙයුම් පද්ධති (OS)', ta: '4. இயக்க முறைமைகள் (OS)' },
-          { si: '5. දත්ත සන්නිවේදනය හා ජාලකරණය', ta: '5. தரவுத் தொடர்பாடல் & வலையமைப்பு' },
-          { si: '6. දත්ත සමුදා කළමනාකරණය (SQL)', ta: '6. தரவுத்தள மேலாண்மை (SQL)' },
-          { si: '7. ක්‍රමලේඛනය (Python)', ta: '7. நிரலாக்கம் (Python)' },
-          { si: '8. වෙබ් සංවර්ධනය (HTML/CSS/JS)', ta: '8. இணைய மேம்பாடு (HTML/CSS/JS)' }
+          '1. Concept of ICT', '2. Introduction to Computers', '3. Data Representation & Binary',
+          '4. Digital Logic & Gates', '5. Operating Systems', '6. Data Communication & Networking',
+          '7. Systems Analysis & Design', '8. Database Management (SQL)', '9. Programming (Python)',
+          '10. Web Development (HTML/CSS/JS)', '11. Internet of Things (IoT)', '12. ICT in Business & Ethics'
         ]
       },
       AGRI: {
-        color: 'lime',
-        name: { si: 'කෘෂි විද්‍යාව (AGRI)', ta: 'விவசாய விஞ்ஞானம் (AGRI)' },
+        name: 'Agricultural Science', color: 'lime', totalUnits: 9,
         units: [
-          { si: '1. කෘෂි කාලගුණ විද්‍යාව', ta: '1. விவசாய வானிலையியல்' },
-          { si: '2. පසෙහි ගුණාංග හා සාරවත් බව', ta: '2. மண்ணின் பண்புகள் & வளம்' },
-          { si: '3. බීජ තාක්ෂණය හා ප්‍රරෝහණය', ta: '3. விதைத் தொழில்நுட்பம் & முளைத்தல்' },
-          { si: '4. බෝග පෝෂණය හා පොහොර', ta: '4. பயிர் ஊட்டச்சத்து & உரங்கள்' },
-          { si: '5. පළිබෝධ හා රෝග පාලනය', ta: '5. பூச்சி & நோய் கட்டுப்பாடு' },
-          { si: '6. සත්ත්ව පෝෂණය හා FCR', ta: '6. கால்நடை ஊட்டச்சத்து & FCR' }
+          '1. Agricultural Meteorology', '2. Soil Properties & Fertility', '3. Seed Technology & Germination',
+          '4. Crop Nutrition & Fertilizers', '5. Irrigation & Water Management', '6. Weed, Pest & Disease Control',
+          '7. Animal Nutrition & FCR', '8. Farm Management & Economics', '9. Post-Harvest & Storage'
         ]
       }
     };
 
-    // =========================================================================
-    // 3. CURATED CONCEPTUAL QUESTION BANK (STRICT SI + TA)
-    // =========================================================================
-    const CURATED = [
-      {
-        s: 'SFT',
-        q: { si: 'දීප්ති තීව්‍රතාවයේ SI මූලික ඒකකය කුමක්ද?', ta: 'ஒளிச்செறிவின் SI அடிப்படை அலகு எது?' },
-        o: { si: ['ලුමෙන්', 'කැන්ඩෙලා (cd)', 'ලක්ස්', 'වොට් (W)'], ta: ['லுமென்', 'கண்டெலா (cd)', 'லக்ஸ்', 'வாட் (W)'] },
-        a: 1,
-        e: { si: 'SI මූලික ඒකක 7න් දීප්ති තීව්‍රතාව මනින ඒකකය කැන්ඩෙලා (cd) වේ.', ta: '7 SI அடிப்படை அலகுகளில் ஒளிச்செறிவின் அலகு கண்டெலா (cd) ஆகும்.' }
-      },
-      {
-        s: 'ET',
-        q: { si: 'සාමාන්‍ය පෝට්ලන්ඩ් සිමෙන්ති කොන්ක්‍රීට්වල ප්‍රධාන බන්ධන ද්‍රව්‍යය කුමක්ද?', ta: 'சாதாரண போர்ட்லண்ட் சீமெந்து கொங்கிறீட்டின் முக்கிய பிணைப்புப் பொருள் எது?' },
-        o: { si: ['සිලිකා වැලි', 'කැඩූ ගල්', 'සිමෙන්ති පල්පය', 'වතුර පමණි'], ta: ['சிலிக்கா மணல்', 'கருங்கல்', 'சீமெந்து பசை', 'நீர் மட்டும்'] },
-        a: 2,
-        e: { si: 'සිමෙන්ති සහ ජලය ප්‍රතික්‍රියා කර සෑදෙන පල්පය මඟින් වැලි සහ ගල් එකට බැඳේ.', ta: 'சீமெந்து மற்றும் நீர் இணைந்து உருவாகும் பசை மணல், கற்களைப் பிணைக்கிறது.' }
-      },
-      {
-        s: 'BST',
-        q: { si: 'කිරි 72°C දක්වා තත්පර 15ක් රත් කර ක්ෂණිකව සිසිල් කිරීමේ ක්‍රමය කුමක්ද?', ta: 'பாலை 72°C இல் 15 வினாடிகள் சூடாக்கி விரைவாக குளிர்விக்கும் முறை எது?' },
-        o: { si: ['ජීවාණුහරණය', 'HTST පැස්ටරීකරණය', 'ශීතකරණය', 'පැසවීම'], ta: ['கிருமி நீக்கம்', 'HTST பாஸ்டுரைசேஷன்', 'உறைபனி', 'நொதித்தல்'] },
-        a: 1,
-        e: { si: 'HTST පැස්ටරීකරණය මඟින් කිරිවල පෝෂණය ආරක්ෂා කරමින් හානිකර බැක්ටීරියා විනාශ කරයි.', ta: 'HTST பாஸ்டுரைசேஷன் ஊட்டச்சத்தை பாதுகாத்து தீங்கு விளைவிக்கும் கிருமிகளை அழிக்கிறது.' }
-      },
-      {
-        s: 'ICT',
-        q: { si: 'IP ලිපිනයන් සහ මාර්ගගත කිරීම (Routing) සිදු කරන OSI ස්තරය කුමක්ද?', ta: 'IP முகவரி மற்றும் Routing செய்யும் OSI அடுக்கு எது?' },
-        o: { si: ['භෞතික ස්තරය', 'දත්ත සම්බන්ධක ස්තරය', 'ජාල ස්තරය (Layer 3)', 'ප්‍රවාහන ස්තරය'], ta: ['பௌதீக அடுக்கு', 'தரவு இணைப்பு அடுக்கு', 'வலையமைப்பு அடுக்கு (Layer 3)', 'போக்குவரத்து அடுக்கு'] },
-        a: 2,
-        e: { si: 'OSI ආකෘතියේ 3 වන ස්තරය වන ජාල ස්තරය IP ලිපින භාවිත කර දත්ත පැකට් යොමු කරයි.', ta: 'OSI மாதிரியின் 3ஆம் அடுக்கான வலையமைப்பு அடுக்கு IP முகவரிகள் மூலம் தரவுகளை அனுப்புகிறது.' }
-      },
-      {
-        s: 'AGRI',
-        q: { si: 'ශ්‍රී ලංකාවේ බොහෝ එළවළු බෝග සඳහා සුදුසුම පසෙහි pH පරාසය කුමක්ද?', ta: 'பெரும்பாலான இலங்கை காய்கறிப் பயிர்களுக்கு உகந்த மண் pH வீச்சு எது?' },
-        o: { si: ['3.0 – 4.0', '5.5 – 6.8', '8.5 – 9.5', '10.0 – 11.0'], ta: ['3.0 – 4.0', '5.5 – 6.8', '8.5 – 9.5', '10.0 – 11.0'] },
-        a: 1,
-        e: { si: 'මදක් ආම්ලික හෝ උදාසීන පස (pH 5.5–6.8) ශාකවලට පෝෂක උරාගැනීමට හොඳම තත්ත්වයයි.', ta: 'சற்று அமில அல்லது நடுநிலை மண் (pH 5.5–6.8) தாவர ஊட்டச்சத்திற்கு மிகவும் உகந்தது.' }
-      }
-    ];
-
-    const FLASHCARDS = [
-      { f: { si: 'ඕම්ගේ නියමය (Ohm)', ta: 'ஓமின் விதி (Ohm)' }, b: { si: 'V = I × R (වෝල්ටීයතාව = ධාරාව × ප්‍රතිරෝධය)', ta: 'V = I × R (மின்னழுத்தம் = மின்னோட்டம் × தடை)' } },
-      { f: { si: 'චාලක ශක්තිය (KE)', ta: 'இயக்கச் சக்தி (KE)' }, b: { si: 'KE = ½ m v² (m = ස්කන්ධය, v = ප්‍රවේගය)', ta: 'KE = ½ m v² (m = திணிவு, v = வேகம்)' } },
-      { f: { si: 'DNA හි භෂ්ම යුගල', ta: 'DNA காரச் சோடிகள்' }, b: { si: 'A සමඟ T සහ G සමඟ C යුගල වේ.', ta: 'A உடன் T மற்றும் G உடன் C இணைகிறது.' } },
-      { f: { si: 'NAND තර්කන ද්වාරය', ta: 'NAND தர்க்க வாயில்' }, b: { si: 'AND ද්වාරයේ ප්‍රතිඵලයේ ප්‍රතිලෝමය වේ.', ta: 'AND வாயிலின் வெளியீட்டின் தலைகீழ் ஆகும்.' } },
-      { f: { si: 'FCR (ආහාර පරිවර්තන අනුපාතය)', ta: 'FCR (தீவன மாற்ற விகிதம்)' }, b: { si: 'FCR = ලබා දුන් ආහාර බර ÷ ලැබූ බර වැඩිවීම', ta: 'FCR = வழங்கிய தீவன எடை ÷ பெற்ற எடை அதிகரிப்பு' } },
-      { f: { si: 'TCP/IP ප්‍රොටෝකෝලය', ta: 'TCP/IP நெறிமுறை' }, b: { si: 'අන්තර්ජාලයේ විශ්වාසදායක දත්ත හුවමාරුව සඳහා භාවිත වේ.', ta: 'இணையத்தில் நம்பகமான தரவுப் பரிமாற்றத்திற்குப் பயன்படுகிறது.' } }
-    ];
-
-    const FORMULAS = [
-      { cat: { si: 'විද්‍යුතය (SFT/ET)', ta: 'மின்னியல் (SFT/ET)' }, items: ['V = I × R', 'P = V × I = I² R', 'R(ශ්‍රේණි) = R₁ + R₂', '1/R(සමාන්තර) = 1/R₁ + 1/R₂'] },
-      { cat: { si: 'චලිතය හා බලය (SFT)', ta: 'இயக்கம் & விசை (SFT)' }, items: ['v = u + a t', 's = u t + ½ a t²', 'F = m × a', 'W = F × s'] },
-      { cat: { si: 'තාපය (SFT)', ta: 'வெப்பம் (SFT)' }, items: ['Q = m × c × Δθ', 'P = Q / t'] },
-      { cat: { si: 'කෘෂි / BST', ta: 'விவசாயம் / BST' }, items: ['ප්‍රරෝහණ % = (ප්‍රරෝහිත / මුළු) × 100', 'FCR = ආහාර බර / බර වැඩිවීම'] }
-    ];
-
-    // =========================================================================
-    // 4. PROCEDURAL GENERATORS (SVG CIRCUITS, LOGIC GATES, MATH) IN SI & TA
-    // =========================================================================
-    function hashStr(str) {
+    // ==================== 4. NON-REPEATING PROCEDURAL + CURATED QUESTION ENGINE ====================
+    function simpleHash(str) {
       let h = 2166136261 >>> 0;
       for (let i = 0; i < str.length; i++) {
         h ^= str.charCodeAt(i);
         h = Math.imul(h, 16777619);
       }
-      return 'H-' + (h >>> 0).toString(36).toUpperCase();
+      return 'TM-' + (h >>> 0).toString(36).toUpperCase();
     }
 
-    function circuitSVG(r1, r2, mode) {
+    const CURATED_BANK = [
+      {
+        subject: 'SFT', unit: '1. Measurements & SI Units',
+        q: { en: 'Which of the following is the SI base unit of luminous intensity?', si: 'දීප්ති තීව්‍රතාවයේ SI මූලික ඒකකය කුමක්ද?', ta: 'ஒளிச்செறிவின் SI அடிப்படை அலகு எது?' },
+        opts: { en: ['Lumen', 'Candela', 'Lux', 'Watt'], si: ['ලුමෙන්', 'කැන්ඩෙලා', 'ලක්ස්', 'වොට්'], ta: ['லுமென்', 'கண்டெலா', 'லக்ஸ்', 'வாட்'] },
+        ans: 1,
+        steps: 'There are 7 SI base units: m, kg, s, A, K, mol, and cd (Candela for luminous intensity).',
+        tip: 'Think of a Candle → Candela.',
+        sl: 'Used by SLSI when testing LED street lamp brightness across Sri Lanka.'
+      },
+      {
+        subject: 'ET', unit: '3. Construction Materials',
+        q: { en: 'What is the main binding material used in standard Portland cement concrete?', si: 'සාමාන්‍ය පෝට්ලන්ඩ් සිමෙන්ති කොන්ක්‍රීට්වල ප්‍රධාන බන්ධන ද්‍රව්‍යය කුමක්ද?', ta: 'சாதாரண போர்ட்லண்ட் சீமெந்து கொங்கிறீட்டின் முக்கிய பிணைப்புப் பொருள் எது?' },
+        opts: { en: ['Silica sand', 'Crushed aggregate', 'Cement paste', 'Water only'], si: ['සිලිකා වැලි', 'කැඩූ ගල්', 'සිමෙන්ති පල්පය', 'ජලය පමණි'], ta: ['சிலிக்கா மணல்', 'கருங்கல்', 'சீமெந்து பசை', 'நீர் மட்டும்'] },
+        ans: 2,
+        steps: 'Portland cement reacts with water (hydration) to form a paste that binds sand and coarse aggregate together.',
+        tip: 'Hydration = Cement + Water → Glue.',
+        sl: 'Used in Sri Lankan bridge decks and high-rise columns in Colombo.'
+      },
+      {
+        subject: 'BST', unit: '10. Food Preservation & Processing',
+        q: { en: 'Which method preserves milk by heating to 72°C for 15 seconds and rapidly cooling?', si: 'කිරි 72°C දක්වා තත්පර 15ක් රත් කර ක්ෂණිකව සිසිල් කිරීමේ ක්‍රමය කුමක්ද?', ta: 'பாலை 72°C இல் 15 வினாடிகள் சூடாக்கி விரைவாக குளிர்விக்கும் முறை எது?' },
+        opts: { en: ['Sterilization', 'HTST Pasteurization', 'Freezing', 'Fermentation'], si: ['ජීවාණුහරණය', 'HTST පැස්ටරීකරණය', 'ශීතකරණය', 'පැසවීම'], ta: ['கிருமி நீக்கம்', 'HTST பாஸ்டுரைசேஷன்', 'உறைபனி', 'நொதித்தல்'] },
+        ans: 1,
+        steps: 'High Temperature Short Time (HTST) pasteurization kills pathogens while keeping nutrients intact.',
+        tip: 'HTST = 72°C / 15 sec.',
+        sl: 'Applied in Sri Lankan dairy factories like Highland and Pelwatte.'
+      },
+      {
+        subject: 'ICT', unit: '6. Data Communication & Networking',
+        q: { en: 'Which OSI layer is responsible for logical addressing (IP) and routing?', si: 'IP ලිපිනයන් සහ Routing සිදු කරන OSI ස්තරය කුමක්ද?', ta: 'IP முகவரி மற்றும் Routing செய்யும் OSI அடுக்கு எது?' },
+        opts: { en: ['Physical Layer', 'Data Link Layer', 'Network Layer', 'Transport Layer'], si: ['භෞතික ස්තරය', 'දත්ත සම්බන්ධක ස්තරය', 'ජාල ස්තරය', 'ප්‍රවාහන ස්තරය'], ta: ['பௌதீக அடுக்கு', 'தரவு இணைப்பு அடுக்கு', 'வலையமைப்பு அடுக்கு', 'போக்குவரத்து அடுக்கு'] },
+        ans: 2,
+        steps: 'Layer 3 (Network Layer) handles IP addressing and packet forwarding across networks.',
+        tip: 'Routers live on Layer 3.',
+        sl: 'SLT & Dialog fiber routers route Sri Lankan traffic using Layer 3 IP.'
+      },
+      {
+        subject: 'AGRI', unit: '2. Soil Properties & Fertility',
+        q: { en: 'Which soil pH range is generally optimal for most Sri Lankan highland vegetable crops?', si: 'ශ්‍රී ලංකාවේ බොහෝ එළවළු බෝග සඳහා සුදුසුම පසෙහි pH පරාසය කුමක්ද?', ta: 'பெரும்பாலான இலங்கை காய்கறிப் பயிர்களுக்கு உகந்த மண் pH வீச்சு எது?' },
+        opts: { en: ['3.0 – 4.0', '5.5 – 6.8', '8.5 – 9.5', '10.0 – 11.0'], si: ['3.0 – 4.0', '5.5 – 6.8', '8.5 – 9.5', '10.0 – 11.0'], ta: ['3.0 – 4.0', '5.5 – 6.8', '8.5 – 9.5', '10.0 – 11.0'] },
+        ans: 1,
+        steps: 'Slightly acidic to neutral soil (pH 5.5–6.8) maximizes nutrient availability for plants.',
+        tip: 'Just below neutral 7.0.',
+        sl: 'In Nuwara Eliya, farmers apply Dolomite lime to raise acidic soil pH.'
+      }
+    ];
+
+    function makeCircuitSVG(r1, r2, mode) {
       if (mode === 'series') {
-        return `<svg viewBox="0 0 320 84" class="w-full max-w-xs h-auto rounded-xl bg-slate-950/70 border border-slate-700/60 p-2 mx-auto">
-          <path d="M20 42 H70 M125 42 H195 M250 42 H300" stroke="#38bdf8" stroke-width="3" fill="none"/>
-          <rect x="70" y="26" width="55" height="32" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
-          <text x="97" y="47" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">${r1}Ω</text>
-          <rect x="195" y="26" width="55" height="32" rx="5" fill="#1e293b" stroke="#a78bfa" stroke-width="2.5"/>
-          <text x="222" y="47" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">${r2}Ω</text>
+        return `<svg viewBox="0 0 320 90" class="w-full max-w-xs h-auto bg-slate-950/60 rounded-xl border border-slate-700/60 p-2">
+          <path d="M20 45 H70 M120 45 H180 M230 45 H300" stroke="#38bdf8" stroke-width="3" fill="none"/>
+          <rect x="70" y="30" width="50" height="30" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+          <text x="95" y="50" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">${r1}Ω</text>
+          <rect x="180" y="30" width="50" height="30" rx="4" fill="#1e293b" stroke="#a78bfa" stroke-width="2.5"/>
+          <text x="205" y="50" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">${r2}Ω</text>
+          <text x="160" y="80" fill="#94a3b8" font-size="10" text-anchor="middle">Series Circuit</text>
         </svg>`;
       }
-      return `<svg viewBox="0 0 320 106" class="w-full max-w-xs h-auto rounded-xl bg-slate-950/70 border border-slate-700/60 p-2 mx-auto">
-        <path d="M20 53 H85 M85 24 V82 M85 24 H132 M188 24 H235 M85 82 H132 M188 82 H235 M235 24 V82 M235 53 H300" stroke="#38bdf8" stroke-width="3" fill="none"/>
-        <rect x="132" y="10" width="56" height="28" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
-        <text x="160" y="29" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">${r1}Ω</text>
-        <rect x="132" y="68" width="56" height="28" rx="5" fill="#1e293b" stroke="#a78bfa" stroke-width="2.5"/>
-        <text x="160" y="87" fill="#fff" font-size="12" text-anchor="middle" font-weight="bold">${r2}Ω</text>
+      return `<svg viewBox="0 0 320 110" class="w-full max-w-xs h-auto bg-slate-950/60 rounded-xl border border-slate-700/60 p-2">
+        <path d="M20 55 H80 M80 25 V85 M80 25 H130 M180 25 H240 M80 85 H130 M180 85 H240 M240 25 V85 M240 55 H300" stroke="#38bdf8" stroke-width="3" fill="none"/>
+        <rect x="130" y="10" width="50" height="28" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="155" y="29" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">${r1}Ω</text>
+        <rect x="130" y="70" width="50" height="28" rx="4" fill="#1e293b" stroke="#a78bfa" stroke-width="2.5"/>
+        <text x="155" y="89" fill="#f8fafc" font-size="11" text-anchor="middle" font-weight="bold">${r2}Ω</text>
       </svg>`;
     }
 
-    function gateSVG(gate, a, b) {
-      return `<svg viewBox="0 0 260 92" class="w-full max-w-xs h-auto rounded-xl bg-slate-950/70 border border-slate-700/60 p-2 mx-auto">
-        <line x1="25" y1="32" x2="86" y2="32" stroke="#38bdf8" stroke-width="3"/>
-        <line x1="25" y1="60" x2="86" y2="60" stroke="#a78bfa" stroke-width="3"/>
-        <rect x="86" y="18" width="88" height="56" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="3"/>
-        <text x="130" y="51" fill="#fff" font-size="14" text-anchor="middle" font-weight="bold">${gate}</text>
-        <line x1="174" y1="46" x2="232" y2="46" stroke="#10b981" stroke-width="3"/>
-        <text x="12" y="36" fill="#38bdf8" font-size="12" font-weight="bold">${a}</text>
-        <text x="12" y="64" fill="#a78bfa" font-size="12" font-weight="bold">${b}</text>
-        <text x="240" y="50" fill="#10b981" font-size="13" font-weight="bold">?</text>
+    function makeLogicGateSVG(gate, a, b) {
+      return `<svg viewBox="0 0 260 100" class="w-full max-w-xs h-auto bg-slate-950/60 rounded-xl border border-slate-700/60 p-2">
+        <line x1="20" y1="35" x2="85" y2="35" stroke="#38bdf8" stroke-width="3"/>
+        <line x1="20" y1="65" x2="85" y2="65" stroke="#a78bfa" stroke-width="3"/>
+        <rect x="85" y="22" width="90" height="56" rx="14" fill="#1e293b" stroke="#10b981" stroke-width="3"/>
+        <text x="130" y="55" fill="#f8fafc" font-size="14" text-anchor="middle" font-weight="bold">${gate}</text>
+        <line x1="175" y1="50" x2="240" y2="50" stroke="#10b981" stroke-width="3"/>
+        <text x="14" y="39" fill="#38bdf8" font-size="11" font-weight="bold">${a}</text>
+        <text x="14" y="69" fill="#a78bfa" font-size="11" font-weight="bold">${b}</text>
+        <text x="245" y="54" fill="#10b981" font-size="12" font-weight="bold">?</text>
       </svg>`;
     }
 
-    function makeProceduralQ(subject, lang) {
+    function generateProceduralQuestion(subject, unitFilter, seedOffset = 0) {
       const r = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-      let q = '', opts = [], ans = 0, exp = '', svg = null;
+      const units = SYLLABUS[subject].units;
+      const chosenUnit = (unitFilter && unitFilter !== 'ALL') ? unitFilter : units[r(0, units.length - 1)];
+
+      let qText, opts, ans, steps, tip, sl, diagram = null;
 
       if (subject === 'SFT') {
-        const t = r(0, 2);
-        if (t === 0) {
-          const I = r(2, 10), R = r(3, 20), V = I * R;
-          q = lang === 'si'
-            ? `${R} Ω ප්‍රතිරෝධකයක් හරහා ${I} A ධාරාවක් ගලයි. එය හරහා වෝල්ටීයතාව (V) කොපමණද?`
-            : `${R} Ω தடையினூடாக ${I} A மின்னோட்டம் செல்கிறது. அதன் குறுக்கே உள்ள மின்னழுத்தம் (V) என்ன?`;
+        const type = r(0, 4);
+        if (type === 0) { // Ohm's Law
+          const I = r(2, 12), R = r(3, 25), V = I * R;
+          qText = `A resistor of ${R} Ω carries a steady current of ${I} A. What is the potential difference (voltage) across it?`;
           opts = [`${V} V`, `${V + R} V`, `${Math.max(1, V - I)} V`, `${I + R} V`];
-          exp = lang === 'si'
-            ? `ඕම්ගේ නියමය: V = I × R = ${I} × ${R} = ${V} V.`
-            : `ஓமின் விதி: V = I × R = ${I} × ${R} = ${V} V.`;
-        } else if (t === 1) {
-          const u = r(0, 8), a = r(2, 6), tm = r(3, 10), v = u + a * tm;
-          q = lang === 'si'
-            ? `වස්තුවක් ${u} m/s ප්‍රවේගයෙන් ආරම්භ කර ${a} m/s² ත්වරණයෙන් ${tm} s ක් ගමන් කරයි. අවසාන ප්‍රවේගය කීයද?`
-            : `ஒரு பொருள் ${u} m/s வேகத்தில் தொடங்கி ${a} m/s² ஆர்முடுகலுடன் ${tm} s இயங்குகிறது. இறுதி வேகம் என்ன?`;
-          opts = [`${v} m/s`, `${v + a} m/s`, `${u + tm} m/s`, `${v + 4} m/s`];
-          exp = lang === 'si'
-            ? `v = u + at = ${u} + (${a} × ${tm}) = ${v} m/s.`
-            : `v = u + at = ${u} + (${a} × ${tm}) = ${v} m/s.`;
-        } else {
-          const F = r(10, 50), s = r(2, 12), W = F * s;
-          q = lang === 'si'
-            ? `${F} N බලයක් යොදා වස්තුවක් බලයේ දිශාවට ${s} m ක් ගෙන ගියේ නම් කළ කාර්යය කොපමණද?`
-            : `${F} N விசை கொண்டு ஒரு பொருளை விசையின் திசையில் ${s} m நகர்த்தினால் செய்யப்பட்ட வேலை என்ன?`;
-          opts = [`${W} J`, `${F + s} J`, `${W + 15} J`, `${Math.max(2, W - F)} J`];
-          exp = lang === 'si'
-            ? `කාර්යය (W) = F × s = ${F} × ${s} = ${W} J.`
-            : `வேலை (W) = F × s = ${F} × ${s} = ${W} J.`;
+          ans = 0;
+          steps = `Using Ohm's Law: V = I × R = ${I} × ${R} = ${V} V.`;
+          tip = 'V = IR (Very Important Rule).';
+          sl = 'Used when sizing voltage drops in domestic wiring across Sri Lanka.';
+        } else if (type === 1) { // Kinematics
+          const u = r(0, 10), a = r(2, 8), t = r(3, 12), v = u + a * t;
+          qText = `A vehicle starts at ${u} m/s and accelerates uniformly at ${a} m/s² for ${t} s. Find its final velocity.`;
+          opts = [`${v} m/s`, `${v + a} m/s`, `${u + t} m/s`, `${v + 5} m/s`];
+          ans = 0;
+          steps = `Using v = u + at → v = ${u} + (${a} × ${t}) = ${v} m/s.`;
+          tip = 'Always identify u, a, t before substituting.';
+          sl = 'Applies to braking and acceleration tests on the Southern Expressway.';
+        } else if (type === 2) { // Heat capacity
+          const m = r(1, 5), dT = r(10, 40), c = 4200, Q = m * c * dT;
+          qText = `Calculate the heat energy required to raise the temperature of ${m} kg of water by ${dT} °C (c = 4200 J/kg·°C).`;
+          opts = [`${(Q / 1000).toFixed(0)} kJ`, `${(Q / 2000).toFixed(0)} kJ`, `${((Q + 4200) / 1000).toFixed(0)} kJ`, `${(m * dT * 2)} kJ`];
+          ans = 0;
+          steps = `Q = m × c × Δθ = ${m} × 4200 × ${dT} = ${Q} J = ${(Q / 1000).toFixed(0)} kJ.`;
+          tip = 'Divide Joules by 1000 to convert to kJ.';
+          sl = 'Basis for calculating energy in solar water heaters in Sri Lanka.';
+        } else if (type === 3) { // Work
+          const F = r(10, 60), s = r(4, 15), W = F * s;
+          qText = `A constant force of ${F} N moves a box ${s} m in the direction of the force. How much work is done?`;
+          opts = [`${W} J`, `${F + s} J`, `${W + 20} J`, `${Math.max(1, W - F)} J`];
+          ans = 0;
+          steps = `Work (W) = Force (F) × Distance (s) = ${F} × ${s} = ${W} J.`;
+          tip = '1 Joule = 1 Newton-meter.';
+          sl = 'Used to evaluate crane lifting work at Colombo Port.';
+        } else { // Statistics mean
+          const a = r(10, 30), b = r(10, 30), c = r(10, 30), d = r(10, 30);
+          const sum = a + b + c + d;
+          const mean = (sum / 4).toFixed(2);
+          qText = `Find the arithmetic mean of the dataset: ${a}, ${b}, ${c}, ${d}.`;
+          opts = [`${mean}`, `${(sum / 3).toFixed(2)}`, `${(Number(mean) + 2.5).toFixed(2)}`, `${(Number(mean) - 1.5).toFixed(2)}`];
+          ans = 0;
+          steps = `Mean = (${a}+${b}+${c}+${d}) / 4 = ${sum} / 4 = ${mean}.`;
+          tip = 'Sum of values ÷ Total count.';
+          sl = 'Used in factory quality control sampling.';
         }
       } else if (subject === 'ET') {
-        const mode = r(0, 1) === 0 ? 'series' : 'parallel';
-        if (mode === 'series') {
-          const r1 = r(4, 18), r2 = r(6, 22), eq = r1 + r2;
-          svg = circuitSVG(r1, r2, 'series');
-          q = lang === 'si'
-            ? `ඉහත ශ්‍රේණිගත පරිපථයේ සමතුල්‍ය ප්‍රතිරෝධය කොපමණද? (${r1} Ω, ${r2} Ω)`
-            : `மேலுள்ள தொடர் மின்சுற்றின் சமவலுத் தடை என்ன? (${r1} Ω, ${r2} Ω)`;
-          opts = [`${eq} Ω`, `${Math.round((r1 * r2) / eq)} Ω`, `${eq + 4} Ω`, `${Math.abs(r1 - r2) + 1} Ω`];
-          exp = lang === 'si'
-            ? `ශ්‍රේණිගතව: R = R₁ + R₂ = ${r1} + ${r2} = ${eq} Ω.`
-            : `தொடர் இணைப்பு: R = R₁ + R₂ = ${r1} + ${r2} = ${eq} Ω.`;
-        } else {
-          const r1 = r(2, 10) * 2, r2 = r1;
-          svg = circuitSVG(r1, r2, 'parallel');
-          q = lang === 'si'
-            ? `ඉහත සමාන්තරගත පරිපථයේ සමතුල්‍ය ප්‍රතිරෝධය කීයද? (${r1} Ω || ${r2} Ω)`
-            : `மேலுள்ள சமாந்தர மின்சுற்றின் சமவலுத் தடை என்ன? (${r1} Ω || ${r2} Ω)`;
+        const type = r(0, 3);
+        if (type === 0) { // Series resistors SVG
+          const r1 = r(4, 20), r2 = r(6, 24), eq = r1 + r2;
+          diagram = makeCircuitSVG(r1, r2, 'series');
+          qText = `Calculate the equivalent resistance of the series circuit shown above (${r1} Ω and ${r2} Ω).`;
+          opts = [`${eq} Ω`, `${((r1 * r2) / (r1 + r2)).toFixed(1)} Ω`, `${eq + 4} Ω`, `${Math.abs(r1 - r2)} Ω`];
+          ans = 0;
+          steps = `In series, R_eq = R1 + R2 = ${r1} + ${r2} = ${eq} Ω.`;
+          tip = 'Series adds directly.';
+          sl = 'Old decorative Vesak bulb strings used series wiring.';
+        } else if (type === 1) { // Parallel resistors SVG
+          const r1 = r(2, 12) * 2, r2 = r1;
+          diagram = makeCircuitSVG(r1, r2, 'parallel');
+          qText = `Find the equivalent resistance of the parallel circuit shown above (${r1} Ω || ${r2} Ω).`;
           opts = [`${r1 / 2} Ω`, `${r1 * 2} Ω`, `${r1} Ω`, `${r1 + 2} Ω`];
-          exp = lang === 'si'
-            ? `සමාන ප්‍රතිරෝධක 2ක් සමාන්තරගත විට R = ${r1} ÷ 2 = ${r1 / 2} Ω.`
-            : `சமமான 2 தடைகள் சமாந்தரமாக இணைக்கப்படின் R = ${r1} ÷ 2 = ${r1 / 2} Ω.`;
+          ans = 0;
+          steps = `For two equal resistors in parallel, R_eq = R / 2 = ${r1} / 2 = ${r1 / 2} Ω.`;
+          tip = 'Parallel always reduces total resistance.';
+          sl = 'Domestic sockets in Sri Lankan homes are wired in parallel.';
+        } else if (type === 2) { // Gear ratio
+          const z1 = r(10, 20), z2 = z1 * r(2, 4);
+          qText = `A driver gear with ${z1} teeth meshes with a driven gear having ${z2} teeth. What is the gear ratio (Driven / Driver)?`;
+          opts = [`${z2 / z1} : 1`, `1 : ${z2 / z1}`, `${z1 + z2} : 1`, `${z2 / z1 + 1} : 1`];
+          ans = 0;
+          steps = `Gear Ratio = Driven Teeth / Driver Teeth = ${z2} / ${z1} = ${z2 / z1}:1.`;
+          tip = 'Driven over Driver.';
+          sl = 'Used in motorcycle and three-wheeler gearboxes.';
+        } else { // Transformer
+          const v1 = 230, n1 = 1000, n2 = r(2, 8) * 50;
+          const v2 = ((v1 * n2) / n1).toFixed(1);
+          qText = `An ideal transformer has N₁=${n1}, N₂=${n2}, and primary voltage V₁=${v1} V. Find secondary voltage V₂.`;
+          opts = [`${v2} V`, `${(v2 * 2).toFixed(1)} V`, `${(v1 - 50)} V`, `${(v2 / 2).toFixed(1)} V`];
+          ans = 0;
+          steps = `V₂ = V₁ × (N₂ / N₁) = ${v1} × (${n2} / ${n1}) = ${v2} V.`;
+          tip = 'Step-down if N₂ < N₁.';
+          sl = 'Used by CEB substations converting 33 kV to 230 V domestic supply.';
         }
       } else if (subject === 'ICT') {
-        if (r(0, 1) === 0) {
-          const dec = r(6, 45), bin = dec.toString(2);
-          q = lang === 'si'
-            ? `දශම සංඛ්‍යාව ${dec} හි ද්විමය (Binary) අගය කුමක්ද?`
-            : `தசம எண் ${dec} இன் இரும (Binary) மதிப்பு என்ன?`;
+        const type = r(0, 2);
+        if (type === 0) { // Binary conversion
+          const dec = r(5, 63);
+          const bin = dec.toString(2);
+          qText = `Convert the decimal number ${dec} to its binary equivalent.`;
           opts = [bin, (dec + 1).toString(2), (dec - 1).toString(2), (dec + 2).toString(2)];
-          exp = lang === 'si'
-            ? `${dec} නොකඩවා 2න් බෙදා ශේෂයන් යට සිට ඉහළට ලියන්න → ${bin}.`
-            : `${dec} ஐ தொடர்ந்து 2 ஆல் வகுத்து மீதிகளைக் கீழிருந்து மேலாக எழுதுக → ${bin}.`;
-        } else {
-          const gates = ['AND', 'OR', 'NAND', 'NOR', 'XOR'];
-          const g = gates[r(0, gates.length - 1)];
+          ans = 0;
+          steps = `Repeatedly divide ${dec} by 2 and read remainders bottom-up → ${bin}₂.`;
+          tip = 'Check place values: 32, 16, 8, 4, 2, 1.';
+          sl = 'Foundational for microcontroller & IoT projects in A/L ICT.';
+        } else if (type === 1) { // Logic gate SVG
+          const gates = ['AND', 'OR', 'XOR', 'NAND'];
+          const gate = gates[r(0, gates.length - 1)];
           const a = r(0, 1), b = r(0, 1);
-          const out = g === 'AND' ? (a & b) : g === 'OR' ? (a | b) : g === 'XOR' ? (a ^ b) : g === 'NAND' ? ((a & b) ? 0 : 1) : ((a | b) ? 0 : 1);
-          svg = gateSVG(g, a, b);
-          q = lang === 'si'
-            ? `A=${a} සහ B=${b} වන විට ඉහත ${g} තර්කන ද්වාරයේ ප්‍රතිදානය කුමක්ද?`
-            : `A=${a} மற்றும் B=${b} எனில் மேலுள்ள ${g} தர்க்க வாயிலின் வெளியீடு என்ன?`;
-          opts = [String(out), String(out ^ 1), '2', '-1'];
-          exp = lang === 'si'
-            ? `${g} ද්වාරයට (${a}, ${b}) ලබා දුන් විට සත්‍යතා වගුව අනුව ප්‍රතිදානය ${out} වේ.`
-            : `${g} வாயிலுக்கு (${a}, ${b}) வழங்கும்போது மெய்மை அட்டவணைப்படி வெளியீடு ${out} ஆகும்.`;
+          let out = 0;
+          if (gate === 'AND') out = a & b;
+          else if (gate === 'OR') out = a | b;
+          else if (gate === 'XOR') out = a ^ b;
+          else if (gate === 'NAND') out = (a & b) ? 0 : 1;
+          diagram = makeLogicGateSVG(gate, a, b);
+          qText = `Determine the output of the ${gate} gate shown above when A=${a} and B=${b}.`;
+          opts = [String(out), String(out ^ 1), 'Undefined', 'High-Z'];
+          ans = 0;
+          steps = `For ${gate} gate with inputs (${a}, ${b}), the truth table output is ${out}.`;
+          tip = 'Remember NAND is the exact inverse of AND.';
+          sl = 'Used in automated security alarm circuits.';
+        } else { // Python tracing
+          const x = r(2, 9), y = r(2, 6);
+          const res = x * y + x;
+          qText = `What is printed by the Python code: x=${x}; y=${y}; print(x*y + x) ?`;
+          opts = [String(res), String(res + y), String(x + y), String(x * y)];
+          ans = 0;
+          steps = `Python follows precedence: (${x} * ${y}) + ${x} = ${x * y} + ${x} = ${res}.`;
+          tip = 'Multiply before adding.';
+          sl = 'Python is the official programming language for G.C.E. A/L ICT.';
         }
-      } else {
-        const total = r(2, 5) * 20, germ = r(Math.floor(total * 0.65), total - 2);
-        const pct = ((germ / total) * 100).toFixed(1);
-        q = lang === 'si'
-          ? `පරීක්ෂා කළ වී බීජ ${total} න් ${germ} ක් ප්‍රරෝහණය විය. ප්‍රරෝහණ ප්‍රතිශතය කීයද?`
-          : `சோதிக்கப்பட்ட ${total} நெல் விதைகளில் ${germ} முளைத்தன. முளைத்தல் சதவீதம் என்ன?`;
-        opts = [`${pct}%`, `${(Number(pct) - 6).toFixed(1)}%`, `${Math.min(100, Number(pct) + 5).toFixed(1)}%`, `${(germ / 2).toFixed(1)}%`];
-        exp = lang === 'si'
-          ? `ප්‍රරෝහණ % = (${germ} ÷ ${total}) × 100 = ${pct}%.`
-          : `முளைத்தல் % = (${germ} ÷ ${total}) × 100 = ${pct}%.`;
+      } else { // BST & AGRI
+        const type = r(0, 2);
+        if (type === 0) { // Seed Germination %
+          const total = r(2, 5) * 20;
+          const germ = r(Math.floor(total * 0.6), total - 2);
+          const pct = ((germ / total) * 100).toFixed(1);
+          qText = `Out of ${total} tested rice seeds, ${germ} germinated successfully. What is the germination percentage?`;
+          opts = [`${pct}%`, `${(Number(pct) - 8).toFixed(1)}%`, `${Math.min(100, Number(pct) + 5).toFixed(1)}%`, `${(germ / 2).toFixed(1)}%`];
+          ans = 0;
+          steps = `Germination % = (Germinated / Total) × 100 = (${germ}/${total}) × 100 = ${pct}%.`;
+          tip = 'Part over Whole × 100.';
+          sl = 'Department of Agriculture requires ≥85% germination for certified paddy seed.';
+        } else if (type === 1) { // Moisture content %
+          const wet = r(50, 120), dry = r(30, wet - 10);
+          const mc = (((wet - dry) / wet) * 100).toFixed(1);
+          qText = `A grain sample weighs ${wet} g wet and ${dry} g after oven drying. Calculate wet-basis moisture content %.`;
+          opts = [`${mc}%`, `${(((wet - dry) / dry) * 100).toFixed(1)}%`, `${(Number(mc) + 10).toFixed(1)}%`, `${dry}%`];
+          ans = 0;
+          steps = `MC% = ((Wet - Dry) / Wet) × 100 = ((${wet}-${dry})/${wet}) × 100 = ${mc}%.`;
+          tip = 'Wet-basis divides by the wet weight.';
+          sl = 'Paddy is dried to ~14% moisture before storage in Sri Lanka.';
+        } else { // FCR
+          const feed = r(20, 60), gain = r(10, 25);
+          const fcr = (feed / gain).toFixed(2);
+          qText = `A poultry flock consumed ${feed} kg of feed and gained ${gain} kg live weight. Calculate the Feed Conversion Ratio (FCR).`;
+          opts = [fcr, (gain / feed).toFixed(2), (Number(fcr) + 0.8).toFixed(2), String(feed - gain)];
+          ans = 0;
+          steps = `FCR = Feed Consumed / Weight Gain = ${feed} / ${gain} = ${fcr}.`;
+          tip = 'Lower FCR = more efficient farm.';
+          sl = 'Used by broiler farms in Kurunegala to maximize profit.';
+        }
       }
 
-      const correctVal = opts[0];
+      // Shuffle options while preserving correct index
+      const correctStr = opts[ans];
       const shuffled = [...opts].sort(() => Math.random() - 0.5);
+      const newAns = shuffled.indexOf(correctStr);
+      const hash = simpleHash(`${subject}|${qText}|${correctStr}`);
+
       return {
-        hash: hashStr(subject + '|' + q + '|' + correctVal),
-        s: subject,
-        q, opts: shuffled, a: shuffled.indexOf(correctVal),
-        e: exp, svg
+        hash, subject, unit: chosenUnit,
+        q: qText, opts: shuffled, ans: newAns,
+        steps, tip, sl, diagram
       };
     }
 
-    // =========================================================================
-    // 5. DEFAULT STATE & 100% LOCALSTORAGE AUTO-SAVE ENGINE
-    // =========================================================================
-    const defaultState = () => ({
-      profile: null, // null triggers mandatory Onboarding Modal on first visit
-      lang: 'si',
-      theme: 'dark',
-      xp: 0,
-      streak: 1,
-      lastVisit: new Date().toISOString().slice(0, 10),
-      dailyGoal: 10,
-      dailyDone: 0,
-      solved: 0,
-      correct: 0,
+    function getUniqueQuestions(subject, unitFilter, count) {
+      const results = [];
+      const lang = state.profile.lang || 'en';
+
+      // First try curated questions matching subject
+      CURATED_BANK.filter(c => c.subject === subject).forEach(c => {
+        if (results.length >= count) return;
+        const hash = simpleHash(`${c.subject}|${c.q.en}`);
+        if (!state.seenHashes.has(hash)) {
+          results.push({
+            hash, subject: c.subject, unit: c.unit,
+            q: c.q[lang] || c.q.en,
+            opts: c.opts[lang] || c.opts.en,
+            ans: c.ans, steps: c.steps, tip: c.tip, sl: c.sl, diagram: null
+          });
+        }
+      });
+
+      // Fill remaining with procedural non-repeating questions
+      let attempts = 0;
+      while (results.length < count && attempts < count * 8) {
+        attempts++;
+        const q = generateProceduralQuestion(subject, unitFilter, attempts);
+        if (!state.seenHashes.has(q.hash) && !results.some(r => r.hash === q.hash)) {
+          results.push(q);
+        }
+      }
+      return results;
+    }
+
+    // ==================== 5. APPLICATION STATE ====================
+    const state = {
+      profile: { name: 'Student', year: '2026', lang: 'en', core: 'ET', third: 'ICT' },
+      xp: 0, streak: 1, solved: 0, correct: 0,
       subjectStats: { SFT: { s: 0, c: 0 }, ET: { s: 0, c: 0 }, BST: { s: 0, c: 0 }, ICT: { s: 0, c: 0 }, AGRI: { s: 0, c: 0 } },
-      seenHashes: [],
-      wrongBank: [],
-      bookmarks: [],
-      unitStatus: {}, // { 'SFT-0': 0|1|2 }
-      unitNotes: {},  // { 'SFT-0': '...' }
-      planner: [
-        { day: '1', text: 'SFT: ඕම්ගේ නියමය MCQ 10', done: false },
-        { day: '2', text: 'ET/BST: සටහන් පුනරීක්ෂණය', done: false },
-        { day: '3', text: 'ICT/AGRI: ආදර්ශ ප්‍රශ්න පත්‍රය', done: false }
-      ],
-      pomoSessions: 0
-    });
+      weakPoints: [],
+      studyPlan: [],
+      seenHashes: new Set(),
+      // Active Quiz
+      quiz: { questions: [], index: 0, score: 0, timerId: null, timeLeft: 0, answered: false },
+      // Active Paper
+      paper: { questions: [], keyVisible: false },
+      // Active Battle
+      battle: { mode: 'ai', code: '', questions: [], index: 0, turn: 0, players: [], unsub: null }
+    };
 
-    let S = defaultState();
-    let currentView = 'dashboard';
-    let quiz = { list: [], idx: 0, score: 0, answered: false, mode: 'inst', timerId: null, timeLeft: 0 };
-    let battle = { mode: 'ai', list: [], idx: 0, turn: 0, players: [] };
-    let paper = { list: [], showKey: false };
-    let pomo = { mode: 'focus', secs: 1500, running: false, id: null };
-    let activeSyllSubj = 'SFT';
+    // ==================== 6. CORE APP CONTROLLER ====================
+    window.app = {
+      init() {
+        this.applyTranslations();
+        this.populateQuizUnits();
+        this.rebuildStudyPlan(false);
+        this.navigate('dashboard');
+        this.checkAutoJoinQR();
+        initCloudSync();
+      },
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          S = { ...defaultState(), ...parsed };
-          const today = new Date().toISOString().slice(0, 10);
-          if (S.lastVisit !== today) {
-            S.dailyDone = 0;
-            S.streak = (S.streak || 0) + 1;
-            S.lastVisit = today;
+      toast(msg, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const colors = {
+          info: 'border-sky-500/40 bg-slate-900/95 text-sky-200',
+          success: 'border-emerald-500/40 bg-slate-900/95 text-emerald-200',
+          error: 'border-rose-500/40 bg-slate-900/95 text-rose-200',
+          warning: 'border-amber-500/40 bg-slate-900/95 text-amber-200'
+        };
+        const el = document.createElement('div');
+        el.className = `toast-enter pointer-events-auto rounded-2xl border px-4 py-3 text-xs font-semibold shadow-xl flex items-center gap-2.5 ${colors[type] || colors.info}`;
+        el.innerHTML = `<i class="fa-solid fa-circle-info"></i><span>${msg}</span>`;
+        container.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.3s'; setTimeout(() => el.remove(), 300); }, 3200);
+      },
+
+      navigate(view) {
+        document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+        const target = document.getElementById(`view-${view}`);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          const active = b.dataset.nav === view;
+          b.className = active
+            ? 'nav-btn px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 bg-sky-500/20 text-sky-300 border border-sky-500/30 transition'
+            : 'nav-btn px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 text-slate-400 hover:text-white transition';
+        });
+        document.querySelectorAll('.mob-nav-btn').forEach(b => {
+          b.className = b.dataset.nav === view
+            ? 'mob-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-[10px] font-bold text-sky-400'
+            : 'mob-nav-btn flex flex-col items-center gap-1 px-3 py-1 rounded-xl text-[10px] font-semibold text-slate-400';
+        });
+
+        if (view === 'dashboard') this.renderDashboard();
+        if (view === 'planner') this.renderAnalyticsAndPlan();
+      },
+
+      setLanguage(lang) {
+        state.profile.lang = lang;
+        document.getElementById('quick-lang-select').value = lang;
+        this.applyTranslations();
+        this.renderDashboard();
+        saveCloudProfile();
+        this.toast(`Language switched to ${lang === 'si' ? 'සිංහල' : lang === 'ta' ? 'தமிழ்' : 'English'}`, 'success');
+      },
+
+      applyTranslations() {
+        const dict = I18N[state.profile.lang] || I18N.en;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.dataset.i18n;
+          if (dict[k]) el.textContent = dict[k];
+        });
+        document.getElementById('quick-lang-select').value = state.profile.lang;
+      },
+
+      // ---- Dashboard ----
+      renderDashboard() {
+        document.getElementById('dash-student-name').textContent = state.profile.name;
+        document.getElementById('header-avatar').textContent = (state.profile.name || 'S')[0].toUpperCase();
+        document.getElementById('header-xp').textContent = `${state.xp} XP`;
+        document.getElementById('dash-exam-year').textContent = state.profile.year;
+        document.getElementById('dash-medium-label').textContent = state.profile.lang === 'si' ? 'Sinhala Medium' : state.profile.lang === 'ta' ? 'Tamil Medium' : 'English Medium';
+        document.getElementById('dash-stream-combo').textContent = `SFT • ${state.profile.core} • ${state.profile.third}`;
+        document.getElementById('dash-stat-solved').textContent = state.solved;
+        document.getElementById('dash-stat-accuracy').textContent = state.solved ? `${Math.round((state.correct / state.solved) * 100)}%` : '0%';
+        document.getElementById('dash-stat-streak').textContent = `${state.streak} 🔥`;
+        document.getElementById('dash-seen-count').textContent = state.seenHashes.size;
+
+        const chosen = ['SFT', state.profile.core, state.profile.third];
+        const grid = document.getElementById('dash-subjects-grid');
+        grid.innerHTML = chosen.map(code => {
+          const s = SYLLABUS[code];
+          const st = state.subjectStats[code] || { s: 0, c: 0 };
+          const pct = st.s ? Math.round((st.c / st.s) * 100) : 0;
+          const circ = 2 * Math.PI * 30;
+          const offset = circ - (pct / 100) * circ;
+          const weakCount = state.weakPoints.filter(w => w.subject === code).length;
+          return `
+            <div class="glass glass-hover rounded-3xl p-5 flex flex-col justify-between gap-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">${code}</span>
+                  <h4 class="font-bold text-base text-white mt-2">${s.name}</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">${s.totalUnits} NIE Units • ${st.s} / 1,200+ solved</p>
+                </div>
+                <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                  <svg class="w-16 h-16" viewBox="0 0 72 72">
+                    <circle cx="36" cy="36" r="30" stroke="rgba(148,163,184,0.18)" stroke-width="6" fill="none"/>
+                    <circle class="ring-progress" cx="36" cy="36" r="30" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/>
+                  </svg>
+                  <span class="absolute text-xs font-extrabold text-white">${pct}%</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-700/60">
+                <span class="text-rose-300 font-semibold">${weakCount} weak topic${weakCount === 1 ? '' : 's'}</span>
+                <div class="flex gap-2">
+                  <button onclick="app.openSyllabusBrowser('${code}')" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition">Syllabus</button>
+                  <button onclick="app.quickStartSubject('${code}')" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold transition">Start Quiz</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      },
+
+      quickStartSubject(code) {
+        document.getElementById('quiz-subject-select').value = code;
+        this.populateQuizUnits();
+        this.navigate('quiz');
+      },
+
+      // ---- Modals ----
+      openProfileModal() {
+        document.getElementById('prof-name').value = state.profile.name;
+        document.getElementById('prof-year').value = state.profile.year;
+        document.getElementById('prof-lang').value = state.profile.lang;
+        document.getElementById('prof-core').value = state.profile.core;
+        document.getElementById('prof-third').value = state.profile.third;
+        document.getElementById('modal-profile').classList.remove('hidden');
+      },
+      saveProfile() {
+        state.profile.name = document.getElementById('prof-name').value.trim() || 'Student';
+        state.profile.year = document.getElementById('prof-year').value;
+        state.profile.lang = document.getElementById('prof-lang').value;
+        state.profile.core = document.getElementById('prof-core').value;
+        state.profile.third = document.getElementById('prof-third').value;
+        this.closeModal('modal-profile');
+        this.applyTranslations();
+        this.renderDashboard();
+        saveCloudProfile();
+        this.toast('Profile saved!', 'success');
+      },
+      openSettingsModal() {
+        document.getElementById('settings-seen-count').textContent = state.seenHashes.size;
+        document.getElementById('modal-settings').classList.remove('hidden');
+      },
+      resetSeenHistory() {
+        state.seenHashes.clear();
+        document.getElementById('settings-seen-count').textContent = '0';
+        this.renderDashboard();
+        saveCloudProfile();
+        this.toast('Seen question history reset!', 'success');
+      },
+      closeModal(id) {
+        document.getElementById(id).classList.add('hidden');
+      },
+      openSyllabusBrowser(activeCode = 'SFT') {
+        const tabs = document.getElementById('syllabus-subject-tabs');
+        tabs.innerHTML = Object.keys(SYLLABUS).map(c =>
+          `<button onclick="app.openSyllabusBrowser('${c}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${c === activeCode ? 'bg-sky-500 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">${c} (${SYLLABUS[c].totalUnits})</button>`
+        ).join('');
+        const list = document.getElementById('syllabus-units-list');
+        list.innerHTML = SYLLABUS[activeCode].units.map(u => `
+          <div class="flex items-center justify-between gap-3 bg-slate-900/80 border border-slate-700/60 rounded-xl px-4 py-3">
+            <span class="text-sm font-medium text-slate-200">${u}</span>
+            <button onclick="app.practiceUnit('${activeCode}', '${u.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-white text-xs font-bold border border-sky-500/30 transition">
+              Practice
+            </button>
+          </div>
+        `).join('');
+        document.getElementById('modal-syllabus').classList.remove('hidden');
+      },
+      practiceUnit(code, unit) {
+        this.closeModal('modal-syllabus');
+        document.getElementById('quiz-subject-select').value = code;
+        this.populateQuizUnits();
+        document.getElementById('quiz-unit-select').value = unit;
+        this.navigate('quiz');
+        this.startQuiz();
+      },
+
+      // ---- Quiz Engine ----
+      populateQuizUnits() {
+        const code = document.getElementById('quiz-subject-select').value;
+        const sel = document.getElementById('quiz-unit-select');
+        sel.innerHTML = `<option value="ALL">All Units (Mixed Practice)</option>` +
+          SYLLABUS[code].units.map(u => `<option value="${u}">${u}</option>`).join('');
+      },
+      startQuiz() {
+        const subject = document.getElementById('quiz-subject-select').value;
+        const unit = document.getElementById('quiz-unit-select').value;
+        const count = parseInt(document.getElementById('quiz-count-select').value, 10);
+        const timerSec = parseInt(document.getElementById('quiz-timer-select').value, 10);
+
+        state.quiz.questions = getUniqueQuestions(subject, unit, count);
+        state.quiz.index = 0;
+        state.quiz.score = 0;
+        state.quiz.answered = false;
+
+        document.getElementById('quiz-setup-panel').classList.add('hidden');
+        document.getElementById('quiz-summary-panel').classList.add('hidden');
+        document.getElementById('quiz-active-panel').classList.remove('hidden');
+
+        clearInterval(state.quiz.timerId);
+        const tDisp = document.getElementById('quiz-timer-display');
+        if (timerSec > 0) {
+          state.quiz.timeLeft = timerSec;
+          tDisp.classList.remove('hidden');
+          this.updateTimerDisplay();
+          state.quiz.timerId = setInterval(() => {
+            state.quiz.timeLeft--;
+            this.updateTimerDisplay();
+            if (state.quiz.timeLeft <= 0) {
+              clearInterval(state.quiz.timerId);
+              this.finishQuiz();
+            }
+          }, 1000);
+        } else {
+          tDisp.classList.add('hidden');
+        }
+        this.renderQuizQuestion();
+      },
+      updateTimerDisplay() {
+        const m = String(Math.floor(state.quiz.timeLeft / 60)).padStart(2, '0');
+        const s = String(state.quiz.timeLeft % 60).padStart(2, '0');
+        document.getElementById('quiz-timer-display').textContent = `${m}:${s}`;
+      },
+      renderQuizQuestion() {
+        const q = state.quiz.questions[state.quiz.index];
+        state.quiz.answered = false;
+        document.getElementById('quiz-progress-badge').textContent = `Q ${state.quiz.index + 1} / ${state.quiz.questions.length}`;
+        document.getElementById('quiz-unit-badge').textContent = `${q.subject} • ${q.unit}`;
+        document.getElementById('quiz-question-text').textContent = q.q;
+
+        const diagEl = document.getElementById('quiz-question-diagram');
+        if (q.diagram) { diagEl.innerHTML = q.diagram; diagEl.classList.remove('hidden'); }
+        else { diagEl.classList.add('hidden'); }
+
+        document.getElementById('quiz-explanation-box').classList.add('hidden');
+        document.getElementById('quiz-remedial-box').classList.add('hidden');
+
+        const optsEl = document.getElementById('quiz-options-container');
+        optsEl.innerHTML = q.opts.map((opt, idx) => `
+          <button onclick="app.selectQuizOption(${idx})" class="quiz-opt-btn w-full text-left px-5 py-3.5 rounded-2xl bg-slate-900/70 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-medium text-sm flex items-center gap-3 transition">
+            <span class="w-7 h-7 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('');
+      },
+      selectQuizOption(idx) {
+        if (state.quiz.answered) return;
+        state.quiz.answered = true;
+        const q = state.quiz.questions[state.quiz.index];
+        const isCorrect = idx === q.ans;
+
+        state.seenHashes.add(q.hash);
+        state.solved++;
+        state.subjectStats[q.subject].s++;
+        if (isCorrect) {
+          state.quiz.score++;
+          state.correct++;
+          state.subjectStats[q.subject].c++;
+          state.xp += 20;
+        } else {
+          if (!state.weakPoints.some(w => w.subject === q.subject && w.unit === q.unit)) {
+            state.weakPoints.push({ subject: q.subject, unit: q.unit });
           }
         }
-      } catch (e) { console.warn('Load failed', e); }
-    }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
-        const pill = document.getElementById('autosave-pill');
-        if (pill) {
-          pill.textContent = T[S.lang].autosaved;
-          pill.classList.add('scale-105');
-          setTimeout(() => pill.classList.remove('scale-105'), 220);
+        document.querySelectorAll('.quiz-opt-btn').forEach((btn, i) => {
+          btn.disabled = true;
+          if (i === q.ans) btn.className = 'w-full text-left px-5 py-3.5 rounded-2xl bg-emerald-500/20 border border-emerald-500 text-emerald-200 font-bold text-sm flex items-center gap-3';
+          else if (i === idx && !isCorrect) btn.className = 'w-full text-left px-5 py-3.5 rounded-2xl bg-rose-500/20 border border-rose-500 text-rose-200 font-semibold text-sm flex items-center gap-3';
+        });
+
+        document.getElementById('quiz-feedback-title').innerHTML = isCorrect
+          ? `<span class="text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i> Correct! +20 XP</span>`
+          : `<span class="text-rose-400"><i class="fa-solid fa-circle-xmark mr-1"></i> Incorrect — Review & Master</span>`;
+        document.getElementById('quiz-hash-tag').textContent = q.hash;
+        document.getElementById('quiz-exp-steps').textContent = q.steps;
+        document.getElementById('quiz-exp-tip').textContent = q.tip;
+        document.getElementById('quiz-exp-sl').textContent = q.sl;
+        document.getElementById('quiz-explanation-box').classList.remove('hidden');
+
+        if (!isCorrect) {
+          const rem = getUniqueQuestions(q.subject, q.unit, 3);
+          const remEl = document.getElementById('quiz-remedial-content');
+          remEl.innerHTML = rem.map((rq, ri) => `
+            <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800 text-xs space-y-1.5">
+              <p class="font-semibold text-slate-200">Drill ${ri + 1}: ${rq.q}</p>
+              <div class="text-emerald-400 font-medium">Answer: ${rq.opts[rq.ans]}</div>
+            </div>
+          `).join('');
+          document.getElementById('quiz-remedial-box').classList.remove('hidden');
         }
-      } catch (e) { console.warn('Save failed', e); }
-    }
 
-    // =========================================================================
-    // 6. MAIN CONTROLLER (TM)
-    // =========================================================================
-    window.TM = {
-      init() {
-        loadState();
-        this.applyTheme();
-        this.applyStaticChrome();
-        if (!S.profile) {
-          this.openProfileModal(true);
+        document.getElementById('quiz-next-btn').textContent = (state.quiz.index === state.quiz.questions.length - 1) ? 'Finish Quiz' : 'Next Question →';
+        saveCloudProfile();
+      },
+      nextQuizQuestion() {
+        if (state.quiz.index < state.quiz.questions.length - 1) {
+          state.quiz.index++;
+          this.renderQuizQuestion();
         } else {
-          this.render();
+          this.finishQuiz();
         }
       },
-
-      t(key) { return (T[S.lang] && T[S.lang][key]) || T.si[key] || key; },
-
-      toast(msg, type = 'ok') {
-        const box = document.getElementById('toast-box');
-        const el = document.createElement('div');
-        const cls = type === 'err' ? 'bg-rose-900/95 border-rose-500 text-rose-100' : 'bg-slate-900/95 border-emerald-500 text-emerald-200';
-        el.className = `pointer-events-auto rounded-2xl border px-4 py-2.5 text-xs font-bold shadow-xl ${cls}`;
-        el.textContent = msg;
-        box.appendChild(el);
-        setTimeout(() => el.remove(), 2800);
+      finishQuiz() {
+        clearInterval(state.quiz.timerId);
+        document.getElementById('quiz-active-panel').classList.add('hidden');
+        document.getElementById('quiz-summary-panel').classList.remove('hidden');
+        const total = state.quiz.questions.length;
+        const pct = total ? Math.round((state.quiz.score / total) * 100) : 0;
+        document.getElementById('sum-score').textContent = `${state.quiz.score}/${total}`;
+        document.getElementById('sum-pct').textContent = `${pct}%`;
+        document.getElementById('sum-xp').textContent = `+${state.quiz.score * 20}`;
+        if (pct >= 70 && typeof confetti === 'function') confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+        this.renderDashboard();
+      },
+      quitQuiz() {
+        clearInterval(state.quiz.timerId);
+        this.resetQuizView();
+      },
+      resetQuizView() {
+        document.getElementById('quiz-active-panel').classList.add('hidden');
+        document.getElementById('quiz-summary-panel').classList.add('hidden');
+        document.getElementById('quiz-setup-panel').classList.remove('hidden');
+      },
+      speakCurrentQuestion() {
+        if (!('speechSynthesis' in window)) return this.toast('Read aloud not supported in this browser.', 'warning');
+        const q = state.quiz.questions[state.quiz.index];
+        if (!q) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(`${q.q}. Options: ${q.opts.map((o, i) => `${i + 1}: ${o}`).join(', ')}`);
+        window.speechSynthesis.speak(u);
+      },
+      startVoiceAnswer() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) return this.toast('Voice answer not supported in this browser.', 'warning');
+        const rec = new SR();
+        rec.lang = 'en-US';
+        this.toast('Listening... Say 1, 2, 3, or 4', 'info');
+        rec.onresult = (e) => {
+          const txt = e.results[0][0].transcript.toLowerCase();
+          if (txt.includes('1') || txt.includes('one') || txt.includes('a')) this.selectQuizOption(0);
+          else if (txt.includes('2') || txt.includes('two') || txt.includes('b')) this.selectQuizOption(1);
+          else if (txt.includes('3') || txt.includes('three') || txt.includes('c')) this.selectQuizOption(2);
+          else if (txt.includes('4') || txt.includes('four') || txt.includes('d')) this.selectQuizOption(3);
+          else this.toast(`Heard "${txt}". Try saying 1, 2, 3, or 4.`, 'warning');
+        };
+        rec.start();
       },
 
-      applyTheme() {
-        document.documentElement.classList.toggle('dark', S.theme === 'dark');
-        document.documentElement.lang = S.lang;
+      // ---- Live Battle Rooms ----
+      switchBattleTab(tab) {
+        document.getElementById('battle-tab-create').classList.toggle('hidden', tab !== 'create');
+        document.getElementById('battle-tab-join').classList.toggle('hidden', tab !== 'join');
+        document.getElementById('btab-create').className = tab === 'create' ? 'px-4 py-2 rounded-lg text-xs font-bold bg-sky-500 text-white transition' : 'px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+        document.getElementById('btab-join').className = tab === 'join' ? 'px-4 py-2 rounded-lg text-xs font-bold bg-sky-500 text-white transition' : 'px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+      },
+      async createLiveRoom() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let code = '';
+        for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+        const subject = document.getElementById('battle-subject').value;
+        const count = parseInt(document.getElementById('battle-qcount').value, 10);
+        const questions = getUniqueQuestions(subject, 'ALL', count);
+
+        state.battle = { mode: 'live', code, questions, index: 0, turn: 0, players: [{ id: 'me', name: state.profile.name, score: 0 }] };
+
+        document.getElementById('battle-qr-empty').classList.add('hidden');
+        document.getElementById('battle-qr-active').classList.remove('hidden');
+        document.getElementById('battle-room-code-display').textContent = code;
+
+        const qrContainer = document.getElementById('battle-qrcode');
+        qrContainer.innerHTML = '';
+        const joinUrl = `${window.location.origin}${window.location.pathname}?room=${code}`;
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(qrContainer, { text: joinUrl, width: 150, height: 150 });
+        }
+
+        this.renderLobbyPlayers();
+
+        if (db && currentUser) {
+          try {
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'battles', code);
+            await setDoc(roomRef, {
+              host: currentUser.uid, subject, status: 'lobby', questions,
+              players: { [currentUser.uid]: { name: state.profile.name, score: 0 } }
+            });
+            state.battle.unsub = onSnapshot(roomRef, (snap) => {
+              if (!snap.exists()) return;
+              const d = snap.data();
+              state.battle.players = Object.entries(d.players || {}).map(([id, p]) => ({ id, name: p.name, score: p.score || 0 }));
+              this.renderLobbyPlayers();
+              if (d.status === 'started' && document.getElementById('battle-arena-panel').classList.contains('hidden')) {
+                this.launchBattleArena();
+              }
+              this.renderArenaLeaderboard();
+            }, (err) => console.warn(err));
+          } catch (e) { console.warn('Room sync offline fallback'); }
+        }
+        this.toast(`Live Room ${code} created! Share the QR code.`, 'success');
+      },
+      renderLobbyPlayers() {
+        document.getElementById('battle-lobby-players').innerHTML = state.battle.players.map(p =>
+          `<span class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-sky-300"><i class="fa-solid fa-user mr-1"></i>${p.name}</span>`
+        ).join('');
+      },
+      copyBattleLink() {
+        const url = `${window.location.origin}${window.location.pathname}?room=${state.battle.code}`;
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        this.toast('Join link copied to clipboard!', 'success');
+      },
+      async joinLiveRoom(codeOverride) {
+        const code = (codeOverride || document.getElementById('join-room-input').value).trim().toUpperCase();
+        if (code.length < 4) return this.toast('Enter a valid 6-character room code.', 'warning');
+        if (db && currentUser) {
+          try {
+            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'battles', code);
+            const snap = await getDoc(roomRef);
+            if (!snap.exists()) return this.toast(`Room ${code} not found.`, 'error');
+            const d = snap.data();
+            await updateDoc(roomRef, { [`players.${currentUser.uid}`]: { name: state.profile.name, score: 0 } });
+            state.battle = { mode: 'live', code, questions: d.questions || [], index: 0, turn: 0, players: [] };
+            this.toast(`Joined Live Room ${code}!`, 'success');
+            this.launchBattleArena();
+            return;
+          } catch (e) { console.warn(e); }
+        }
+        this.toast('Live server unavailable. Launching Solo vs AI Battle instead!', 'warning');
+        this.startAIBattle();
+      },
+      checkAutoJoinQR() {
+        const params = new URLSearchParams(window.location.search);
+        const room = params.get('room');
+        if (room) {
+          this.navigate('battle');
+          this.switchBattleTab('join');
+          document.getElementById('join-room-input').value = room.toUpperCase();
+          this.joinLiveRoom(room);
+        }
+      },
+      async startHostedBattle() {
+        if (db && currentUser && state.battle.code) {
+          try {
+            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'battles', state.battle.code), { status: 'started' });
+          } catch (e) {}
+        }
+        this.launchBattleArena();
+      },
+      startAIBattle() {
+        const subject = document.getElementById('battle-subject').value;
+        state.battle = {
+          mode: 'ai', code: 'AI-MATCH',
+          questions: getUniqueQuestions(subject, 'ALL', 5),
+          index: 0, turn: 0,
+          players: [
+            { id: 'me', name: state.profile.name, score: 0 },
+            { id: 'ai1', name: 'Nethmi AI', score: 0 },
+            { id: 'ai2', name: 'Kasun AI', score: 0 }
+          ]
+        };
+        this.launchBattleArena();
+      },
+      startPassAndPlay() {
+        const subject = document.getElementById('battle-subject').value;
+        state.battle = {
+          mode: 'p2p', code: 'LOCAL-2P',
+          questions: getUniqueQuestions(subject, 'ALL', 6),
+          index: 0, turn: 0,
+          players: [
+            { id: 'p1', name: 'Player 1', score: 0 },
+            { id: 'p2', name: 'Player 2', score: 0 }
+          ]
+        };
+        this.launchBattleArena();
+      },
+      launchBattleArena() {
+        document.getElementById('battle-hub-panel').classList.add('hidden');
+        document.getElementById('battle-podium-panel').classList.add('hidden');
+        document.getElementById('battle-arena-panel').classList.remove('hidden');
+        document.getElementById('arena-mode-badge').textContent = state.battle.mode.toUpperCase();
+        this.renderBattleQuestion();
+        this.renderArenaLeaderboard();
+      },
+      renderBattleQuestion() {
+        const q = state.battle.questions[state.battle.index];
+        if (!q) return this.finishBattle();
+        document.getElementById('arena-progress').textContent = `Q ${state.battle.index + 1} / ${state.battle.questions.length}`;
+        const turnEl = document.getElementById('arena-turn-indicator');
+        if (state.battle.mode === 'p2p') {
+          turnEl.classList.remove('hidden');
+          turnEl.textContent = `${state.battle.players[state.battle.turn].name}'s Turn`;
+        } else turnEl.classList.add('hidden');
+
+        document.getElementById('arena-question-text').textContent = q.q;
+        const diag = document.getElementById('arena-diagram');
+        if (q.diagram) { diag.innerHTML = q.diagram; diag.classList.remove('hidden'); }
+        else diag.classList.add('hidden');
+
+        document.getElementById('arena-options').innerHTML = q.opts.map((opt, idx) =>
+          `<button onclick="app.answerBattle(${idx})" class="w-full text-left px-5 py-3.5 rounded-2xl bg-slate-900 hover:bg-sky-500/20 border border-slate-700 hover:border-sky-500 text-sm font-semibold text-white transition flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-slate-800 text-xs font-bold flex items-center justify-center">${idx + 1}</span> ${opt}
+          </button>`
+        ).join('');
+      },
+      answerBattle(idx) {
+        const q = state.battle.questions[state.battle.index];
+        const correct = idx === q.ans;
+        if (state.battle.mode === 'p2p') {
+          if (correct) state.battle.players[state.battle.turn].score += 100;
+          state.battle.turn = (state.battle.turn + 1) % 2;
+        } else {
+          const me = state.battle.players.find(p => p.id === 'me' || p.id === currentUser?.uid) || state.battle.players[0];
+          if (correct && me) me.score += 100;
+          if (state.battle.mode === 'ai') {
+            if (Math.random() > 0.3) state.battle.players[1].score += 100;
+            if (Math.random() > 0.4) state.battle.players[2].score += 100;
+          }
+        }
+        this.renderArenaLeaderboard();
+        state.battle.index++;
+        if (state.battle.index >= state.battle.questions.length) this.finishBattle();
+        else this.renderBattleQuestion();
+      },
+      renderArenaLeaderboard() {
+        const sorted = [...state.battle.players].sort((a, b) => b.score - a.score);
+        document.getElementById('arena-leaderboard').innerHTML = sorted.map((p, i) => `
+          <div class="flex items-center justify-between bg-slate-900/80 border border-slate-700/60 rounded-xl px-3.5 py-2.5 text-sm">
+            <span class="font-bold text-slate-200">${i === 0 ? '👑' : i === 1 ? '🥈' : '🥉'} ${p.name}</span>
+            <span class="font-mono font-extrabold text-amber-400">${p.score}</span>
+          </div>
+        `).join('');
+      },
+      finishBattle() {
+        document.getElementById('battle-arena-panel').classList.add('hidden');
+        document.getElementById('battle-podium-panel').classList.remove('hidden');
+        const sorted = [...state.battle.players].sort((a, b) => b.score - a.score);
+        document.getElementById('podium-standings').innerHTML = sorted.slice(0, 3).map((p, i) => `
+          <div class="glass rounded-2xl p-5 min-w-[140px] border ${i === 0 ? 'border-amber-400/60 scale-105' : 'border-slate-700'}">
+            <div class="text-3xl mb-2">${i === 0 ? '👑' : i === 1 ? '🥈' : '🥉'}</div>
+            <div class="font-bold text-white">${p.name}</div>
+            <div class="text-lg font-extrabold text-sky-400 mt-1">${p.score} pts</div>
+          </div>
+        `).join('');
+        if (typeof confetti === 'function') confetti({ particleCount: 140, spread: 90, origin: { y: 0.6 } });
+      },
+      exitBattle() {
+        if (state.battle.unsub) state.battle.unsub();
+        document.getElementById('battle-arena-panel').classList.add('hidden');
+        document.getElementById('battle-podium-panel').classList.add('hidden');
+        document.getElementById('battle-hub-panel').classList.remove('hidden');
       },
 
-      toggleTheme() {
-        S.theme = S.theme === 'dark' ? 'light' : 'dark';
-        this.applyTheme();
-        saveState();
-      },
+      // ---- Exam Paper Generator & Smart Grader ----
+      generateExamPaper() {
+        const subject = document.getElementById('paper-subject').value;
+        const count = parseInt(document.getElementById('paper-count').value, 10);
+        state.paper.questions = getUniqueQuestions(subject, 'ALL', count);
+        state.paper.keyVisible = false;
+        document.getElementById('sheet-subject-title').textContent = `${subject} — ${SYLLABUS[subject].name}`;
+        document.getElementById('sheet-time').textContent = `${count * 2} Minutes`;
+        document.getElementById('sheet-answer-key').classList.add('hidden');
 
-      setLang(lang) {
-        S.lang = lang;
-        if (S.profile) S.profile.lang = lang;
-        document.documentElement.lang = lang;
-        this.applyStaticChrome();
-        saveState();
-        this.render();
-      },
-
-      applyStaticChrome() {
-        document.getElementById('brand-sub').textContent = this.t('brand_sub');
-        document.getElementById('autosave-pill').textContent = this.t('autosaved');
-        document.getElementById('theme-btn-lbl').textContent = this.t('theme');
-        document.getElementById('edit-prof-lbl').textContent = this.t('edit_prof');
-        document.getElementById('xp-pill').innerHTML = `<i class="fa-solid fa-star"></i> ${S.xp} XP`;
-
-        const bSi = document.getElementById('lang-si');
-        const bTa = document.getElementById('lang-ta');
-        bSi.className = S.lang === 'si' ? 'px-3 py-1.5 text-xs font-bold bg-sky-500 text-white' : 'px-3 py-1.5 text-xs font-bold opacity-70 hover:opacity-100';
-        bTa.className = S.lang === 'ta' ? 'px-3 py-1.5 text-xs font-bold bg-sky-500 text-white' : 'px-3 py-1.5 text-xs font-bold opacity-70 hover:opacity-100';
-
-        const navItems = [
-          ['dashboard', 'fa-house', 'nav_dashboard'],
-          ['syllabus', 'fa-book-open', 'nav_syllabus'],
-          ['quiz', 'fa-bolt', 'nav_quiz'],
-          ['flash', 'fa-clone', 'nav_flash'],
-          ['battle', 'fa-trophy', 'nav_battle'],
-          ['paper', 'fa-print', 'nav_paper'],
-          ['planner', 'fa-clock', 'nav_planner'],
-          ['settings', 'fa-gear', 'nav_settings']
-        ];
-
-        document.getElementById('sidebar-nav').innerHTML = navItems.map(([id, icon, key]) => `
-          <button onclick="TM.nav('${id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold transition ${currentView === id ? 'bg-sky-500/20 text-sky-400 border border-sky-500/30' : 'opacity-75 hover:opacity-100 hover:bg-slate-500/10'}">
-            <i class="fa-solid ${icon} w-5 text-center"></i> <span>${this.t(key)}</span>
-          </button>
+        document.getElementById('sheet-questions-list').innerHTML = state.paper.questions.map((q, i) => `
+          <div class="exam-question-card bg-slate-900/50 border border-slate-700/60 rounded-2xl p-4 space-y-2">
+            <p class="font-semibold text-white"><strong>${i + 1}.</strong> ${q.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-4 text-xs text-slate-300">
+              ${q.opts.map((o, oi) => `<div>(${oi + 1}) ${o}</div>`).join('')}
+            </div>
+          </div>
         `).join('');
 
-        document.getElementById('mobile-nav').innerHTML = navItems.slice(0, 5).map(([id, icon, key]) => `
-          <button onclick="TM.nav('${id}')" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-bold ${currentView === id ? 'text-sky-400' : 'opacity-65'}">
-            <i class="fa-solid ${icon} text-base"></i><span class="truncate max-w-[60px]">${this.t(key)}</span>
-          </button>
-        `).join('');
+        document.getElementById('sheet-key-list').innerHTML = state.paper.questions.map((q, i) =>
+          `<div class="bg-slate-900/70 rounded-lg px-3 py-2 border border-slate-800"><strong class="text-emerald-400">Q${i + 1}: (${q.ans + 1})</strong> — ${q.steps}</div>`
+        ).join('');
 
-        const titleKey = navItems.find(n => n[0] === currentView)?.[2] || 'nav_dashboard';
-        document.getElementById('page-title').textContent = this.t(titleKey);
+        this.toast(`Generated ${count} MCQ A4 model paper!`, 'success');
+      },
+      togglePaperAnswerKey() {
+        state.paper.keyVisible = !state.paper.keyVisible;
+        document.getElementById('sheet-answer-key').classList.toggle('hidden', !state.paper.keyVisible);
+        document.getElementById('btn-toggle-key').innerHTML = state.paper.keyVisible
+          ? `<i class="fa-solid fa-eye-slash mr-1"></i> Hide Answer Key`
+          : `<i class="fa-solid fa-key mr-1"></i> Show Answer Key & Solutions`;
+      },
+      gradePaperAnswers() {
+        if (!state.paper.questions.length) return this.toast('Generate an exam paper first!', 'warning');
+        const raw = document.getElementById('grader-input').value.split(',').map(s => parseInt(s.trim(), 10));
+        let correct = 0;
+        state.paper.questions.forEach((q, i) => {
+          if (raw[i] === q.ans + 1) correct++;
+        });
+        const total = state.paper.questions.length;
+        const pct = Math.round((correct / total) * 100);
+        const grade = pct >= 75 ? 'A' : pct >= 65 ? 'B' : pct >= 55 ? 'C' : pct >= 35 ? 'S' : 'F';
+        const z = ((pct - 45) / 18).toFixed(2);
+        const res = document.getElementById('grader-result');
+        res.classList.remove('hidden');
+        res.innerHTML = `
+          <div class="bg-slate-900 rounded-xl p-3 text-center border border-slate-700"><div class="text-xl font-extrabold text-sky-400">${correct}/${total}</div><div class="text-[11px] text-slate-400">Score</div></div>
+          <div class="bg-slate-900 rounded-xl p-3 text-center border border-slate-700"><div class="text-xl font-extrabold text-emerald-400">${pct}%</div><div class="text-[11px] text-slate-400">Percentage</div></div>
+          <div class="bg-slate-900 rounded-xl p-3 text-center border border-slate-700"><div class="text-xl font-extrabold text-amber-400">${grade}</div><div class="text-[11px] text-slate-400">Est. A/L Grade</div></div>
+          <div class="bg-slate-900 rounded-xl p-3 text-center border border-slate-700"><div class="text-xl font-extrabold text-violet-400">${z > 0 ? '+' : ''}${z}</div><div class="text-[11px] text-slate-400">Est. Z-Score</div></div>
+        `;
       },
 
-      nav(view) {
-        currentView = view;
-        this.applyStaticChrome();
-        this.render();
-      },
+      // ---- Analytics, Weak Points & 7-Day Study Planner ----
+      renderAnalyticsAndPlan() {
+        document.getElementById('ana-total').textContent = state.solved;
+        document.getElementById('ana-acc').textContent = state.solved ? `${Math.round((state.correct / state.solved) * 100)}%` : '0%';
+        document.getElementById('ana-weak-count').textContent = state.weakPoints.length;
 
-      // ---- Onboarding / Profile ----
-      openProfileModal(firstTime = false) {
-        const modal = document.getElementById('onboarding-modal');
-        modal.classList.remove('hidden');
-        const lang = S.lang;
-        document.getElementById('ob-lang').value = lang;
-        document.getElementById('ob-name').value = S.profile?.name || '';
-        document.getElementById('ob-year').value = S.profile?.year || '2026';
-        this.previewOnboardingLang(lang);
-      },
+        const wpEl = document.getElementById('weak-points-list');
+        if (!state.weakPoints.length) {
+          wpEl.innerHTML = `<p class="text-sm text-emerald-400 py-4"><i class="fa-solid fa-circle-check mr-1"></i> No weak topics yet! Complete a quiz to track areas for improvement.</p>`;
+        } else {
+          wpEl.innerHTML = state.weakPoints.map(w => `
+            <div class="flex items-center justify-between gap-3 bg-slate-900/80 border border-rose-500/30 rounded-xl p-3.5">
+              <div>
+                <div class="text-xs font-bold text-rose-300">${w.subject}</div>
+                <div class="text-sm font-semibold text-white">${w.unit}</div>
+              </div>
+              <button onclick="app.practiceUnit('${w.subject}', '${w.unit.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold transition">
+                Fix Weak Topic
+              </button>
+            </div>
+          `).join('');
+        }
 
-      previewOnboardingLang(lang) {
-        S.lang = lang;
-        document.getElementById('ob-title').textContent = this.t('ob_title');
-        document.getElementById('ob-sub').textContent = this.t('ob_sub');
-        document.getElementById('ob-name-lbl').textContent = this.t('ob_name');
-        document.getElementById('ob-name').placeholder = this.t('ob_name_ph');
-        document.getElementById('ob-lang-lbl').textContent = this.t('ob_lang');
-        document.getElementById('ob-year-lbl').textContent = this.t('ob_year');
-        document.getElementById('ob-subj-lbl').textContent = this.t('ob_subj');
-        document.getElementById('ob-save-btn').textContent = this.t('ob_btn');
-
-        const selected = S.profile?.subjects || ['SFT', 'ET', 'ICT'];
-        document.getElementById('ob-subjects-grid').innerHTML = Object.keys(SUBJECTS).map(code => `
-          <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-500/30 bg-slate-900/40 cursor-pointer hover:border-sky-500/60 transition">
-            <input type="checkbox" value="${code}" class="ob-subj-cb w-4 h-4 accent-sky-500" ${selected.includes(code) ? 'checked' : ''} />
-            <span class="text-xs font-bold">${SUBJECTS[code].name[lang]}</span>
+        const spEl = document.getElementById('study-plan-list');
+        spEl.innerHTML = state.studyPlan.map((item, idx) => `
+          <label class="flex items-center gap-3 bg-slate-900/80 border border-slate-700/60 rounded-xl p-3 cursor-pointer hover:border-sky-500/40 transition">
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="app.togglePlanDay(${idx})" class="w-4 h-4 accent-emerald-500 rounded" />
+            <div class="flex-1 ${item.done ? 'line-through opacity-50' : ''}">
+              <div class="text-xs font-bold text-sky-400">${item.day}</div>
+              <div class="text-xs text-slate-200">${item.task}</div>
+            </div>
+            <span class="text-[10px] font-bold text-amber-400">+25 XP</span>
           </label>
         `).join('');
       },
-
-      saveOnboarding() {
-        const name = document.getElementById('ob-name').value.trim() || (S.lang === 'si' ? 'ශිෂ්‍යයා' : 'மாணவர்');
-        const lang = document.getElementById('ob-lang').value;
-        const year = document.getElementById('ob-year').value;
-        const subjects = Array.from(document.querySelectorAll('.ob-subj-cb:checked')).map(c => c.value);
-        if (!subjects.length) return this.toast(this.t('no_subj_warn'), 'err');
-
-        S.lang = lang;
-        S.profile = { name, lang, year, subjects };
-        activeSyllSubj = subjects[0];
-        document.getElementById('onboarding-modal').classList.add('hidden');
-        this.applyStaticChrome();
-        saveState();
-        this.toast(this.t('saved_toast'));
-        this.render();
-      },
-
-      // ---- Main Renderer ----
-      render() {
-        const root = document.getElementById('app-view');
-        if (currentView === 'dashboard') root.innerHTML = this.viewDashboard();
-        else if (currentView === 'syllabus') root.innerHTML = this.viewSyllabus();
-        else if (currentView === 'quiz') root.innerHTML = this.viewQuizSetup();
-        else if (currentView === 'flash') root.innerHTML = this.viewFlashAndFormula();
-        else if (currentView === 'battle') root.innerHTML = this.viewBattleHub();
-        else if (currentView === 'paper') root.innerHTML = this.viewPaper();
-        else if (currentView === 'planner') root.innerHTML = this.viewPlanner();
-        else if (currentView === 'settings') root.innerHTML = this.viewSettings();
-      },
-
-      // ---- 1. Dashboard ----
-      viewDashboard() {
-        const p = S.profile || { name: '—', year: '2026', subjects: ['SFT', 'ET', 'ICT'] };
-        const examDate = new Date(`${p.year}-08-01T08:30:00+05:30`);
-        const daysLeft = Math.max(0, Math.ceil((examDate - new Date()) / 86400000));
-        const acc = S.solved ? Math.round((S.correct / S.solved) * 100) : 0;
-        const level = Math.floor(S.xp / 200) + 1;
-        const goalPct = Math.min(100, Math.round((S.dailyDone / S.dailyGoal) * 100));
-
-        return `
-          <div class="glass rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div class="space-y-2">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> ${this.t('autosaved')}
-              </div>
-              <h2 class="text-2xl sm:text-3xl font-extrabold">${this.t('welcome')}, <span class="text-sky-400">${p.name}</span>!</h2>
-              <p class="text-xs sm:text-sm opacity-75">${p.year} • ${p.subjects.join(' • ')}</p>
-            </div>
-            <div class="bg-gradient-to-br from-sky-500/20 to-violet-600/20 border border-sky-500/30 rounded-2xl p-4 text-center min-w-[170px]">
-              <div class="text-[11px] font-bold opacity-80">${this.t('exam_cd')}</div>
-              <div class="text-3xl font-extrabold text-sky-400 mt-1">${daysLeft}</div>
-              <div class="text-xs font-bold">${this.t('days')}</div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div class="glass rounded-2xl p-4">
-              <div class="text-xs opacity-70 font-bold">${this.t('xp')} / ${this.t('level')}</div>
-              <div class="text-xl font-extrabold text-amber-400 mt-1">${S.xp} • L${level}</div>
-            </div>
-            <div class="glass rounded-2xl p-4">
-              <div class="text-xs opacity-70 font-bold">${this.t('streak')}</div>
-              <div class="text-xl font-extrabold text-rose-400 mt-1">${S.streak} 🔥</div>
-            </div>
-            <div class="glass rounded-2xl p-4">
-              <div class="text-xs opacity-70 font-bold">${this.t('solved')}</div>
-              <div class="text-xl font-extrabold text-sky-400 mt-1">${S.solved}</div>
-            </div>
-            <div class="glass rounded-2xl p-4">
-              <div class="text-xs opacity-70 font-bold">${this.t('accuracy')}</div>
-              <div class="text-xl font-extrabold text-emerald-400 mt-1">${acc}%</div>
-            </div>
-          </div>
-
-          <div class="glass rounded-3xl p-5 space-y-2.5">
-            <div class="flex justify-between text-xs font-bold">
-              <span>${this.t('daily_goal')}</span>
-              <span class="text-sky-400">${S.dailyDone} / ${S.dailyGoal}</span>
-            </div>
-            <div class="h-3 rounded-full bg-slate-500/20 overflow-hidden">
-              <div class="h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-400 transition-all" style="width:${goalPct}%"></div>
-            </div>
-          </div>
-
-          <div class="space-y-3">
-            <h3 class="font-extrabold text-base">${this.t('subj_mastery')}</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              ${p.subjects.map(code => {
-                const st = S.subjectStats[code] || { s: 0, c: 0 };
-                const pct = st.s ? Math.round((st.c / st.s) * 100) : 0;
-                return `
-                  <div class="glass rounded-2xl p-5 space-y-3">
-                    <div class="flex items-start justify-between gap-2">
-                      <div class="font-bold text-sm leading-snug">${SUBJECTS[code].name[S.lang]}</div>
-                      <span class="text-xs font-extrabold text-sky-400">${pct}%</span>
-                    </div>
-                    <div class="h-2 rounded-full bg-slate-500/20 overflow-hidden">
-                      <div class="h-full bg-sky-500 rounded-full" style="width:${pct}%"></div>
-                    </div>
-                    <div class="flex justify-between items-center text-[11px]">
-                      <span class="opacity-70">${st.s} ${this.t('solved')}</span>
-                      <button onclick="TM.startQuiz('${code}','inst',5)" class="px-3 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-bold">${this.t('start_quiz')}</button>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <button onclick="TM.startQuiz(null,'wrong',10)" class="glass rounded-2xl p-4 text-left hover:border-rose-500/50 transition">
-              <i class="fa-solid fa-rotate-left text-rose-400 text-xl"></i>
-              <div class="font-bold text-sm mt-2">${this.t('mistakes_review')}</div>
-              <div class="text-xs opacity-70">${S.wrongBank.length}</div>
-            </button>
-            <button onclick="TM.startQuiz(null,'bm',10)" class="glass rounded-2xl p-4 text-left hover:border-amber-500/50 transition">
-              <i class="fa-solid fa-bookmark text-amber-400 text-xl"></i>
-              <div class="font-bold text-sm mt-2">${this.t('bookmarks')}</div>
-              <div class="text-xs opacity-70">${S.bookmarks.length}</div>
-            </button>
-            <button onclick="TM.nav('flash')" class="glass rounded-2xl p-4 text-left hover:border-violet-500/50 transition">
-              <i class="fa-solid fa-clone text-violet-400 text-xl"></i>
-              <div class="font-bold text-sm mt-2">${this.t('nav_flash')}</div>
-            </button>
-            <button onclick="TM.nav('paper')" class="glass rounded-2xl p-4 text-left hover:border-emerald-500/50 transition">
-              <i class="fa-solid fa-print text-emerald-400 text-xl"></i>
-              <div class="font-bold text-sm mt-2">${this.t('nav_paper')}</div>
-            </button>
-          </div>
-        `;
-      },
-
-      // ---- 2. Syllabus Tracker & Personal Notes ----
-      viewSyllabus() {
-        const list = S.profile?.subjects || Object.keys(SUBJECTS);
-        if (!list.includes(activeSyllSubj)) activeSyllSubj = list[0];
-        const subj = SUBJECTS[activeSyllSubj];
-        return `
-          <div class="flex flex-wrap gap-2">
-            ${Object.keys(SUBJECTS).map(c => `
-              <button onclick="TM.switchSyll('${c}')" class="px-4 py-2 rounded-xl text-xs font-bold transition ${c === activeSyllSubj ? 'bg-sky-500 text-white' : 'glass opacity-80 hover:opacity-100'}">${c}</button>
-            `).join('')}
-          </div>
-          <h2 class="text-lg font-extrabold">${subj.name[S.lang]}</h2>
-          <div class="space-y-3">
-            ${subj.units.map((u, i) => {
-              const key = `${activeSyllSubj}-${i}`;
-              const st = S.unitStatus[key] || 0;
-              const note = S.unitNotes[key] || '';
-              return `
-                <div class="glass rounded-2xl p-4 space-y-3">
-                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                    <div class="font-bold text-sm">${u[S.lang]}</div>
-                    <select onchange="TM.setUnitStatus('${key}', this.value)" class="rounded-xl px-3 py-1.5 text-xs font-bold bg-slate-900/60 border border-slate-500/30">
-                      <option value="0" ${st === 0 ? 'selected' : ''}>${this.t('status_0')}</option>
-                      <option value="1" ${st === 1 ? 'selected' : ''}>${this.t('status_1')}</option>
-                      <option value="2" ${st === 2 ? 'selected' : ''}>${this.t('status_2')}</option>
-                    </select>
-                  </div>
-                  <textarea oninput="TM.saveUnitNote('${key}', this.value)" rows="2" placeholder="${this.t('note_ph')}" class="w-full rounded-xl p-3 text-xs bg-slate-900/40 border border-slate-500/25 focus:ring-2 focus:ring-sky-500 outline-none">${note}</textarea>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
-      },
-      switchSyll(c) { activeSyllSubj = c; this.render(); },
-      setUnitStatus(key, val) { S.unitStatus[key] = parseInt(val, 10); saveState(); this.toast(this.t('saved_toast')); },
-      saveUnitNote(key, val) { S.unitNotes[key] = val; saveState(); },
-
-      // ---- 3. Smart Quiz Engine ----
-      viewQuizSetup() {
-        const subjs = S.profile?.subjects || Object.keys(SUBJECTS);
-        return `
-          <div class="glass rounded-3xl p-6 sm:p-8 space-y-5 max-w-2xl mx-auto">
-            <h2 class="text-xl font-extrabold flex items-center gap-2"><i class="fa-solid fa-bolt text-amber-400"></i> ${this.t('nav_quiz')}</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold mb-1.5 opacity-80">${this.t('select_subj')}</label>
-                <select id="qz-subj" class="w-full rounded-xl px-3.5 py-3 text-sm bg-slate-900/60 border border-slate-500/30">
-                  ${subjs.map(c => `<option value="${c}">${SUBJECTS[c].name[S.lang]}</option>`).join('')}
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold mb-1.5 opacity-80">${this.t('q_count')}</label>
-                <select id="qz-cnt" class="w-full rounded-xl px-3.5 py-3 text-sm bg-slate-900/60 border border-slate-500/30">
-                  <option value="5">5</option>
-                  <option value="10" selected>10</option>
-                  <option value="15">15</option>
-                </select>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <button onclick="TM.startQuiz(document.getElementById('qz-subj').value,'inst',Number(document.getElementById('qz-cnt').value))" class="py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm transition">${this.t('quiz_mode_inst')}</button>
-              <button onclick="TM.startQuiz(document.getElementById('qz-subj').value,'time',Number(document.getElementById('qz-cnt').value))" class="py-3 rounded-2xl bg-violet-500 hover:bg-violet-400 text-white font-bold text-sm transition">${this.t('quiz_mode_time')}</button>
-              <button onclick="TM.startQuiz(null,'wrong',10)" class="py-3 rounded-2xl glass hover:border-rose-500/60 font-bold text-xs">${this.t('quiz_mode_wrong')} (${S.wrongBank.length})</button>
-              <button onclick="TM.startQuiz(null,'bm',10)" class="py-3 rounded-2xl glass hover:border-amber-500/60 font-bold text-xs">${this.t('quiz_mode_bm')} (${S.bookmarks.length})</button>
-            </div>
-          </div>
-        `;
-      },
-
-      buildQuestions(subj, cnt) {
-        const out = [];
-        CURATED.filter(c => !subj || c.s === subj).forEach(c => {
-          out.push({
-            hash: hashStr(c.s + c.q.si),
-            s: c.s, q: c.q[S.lang], opts: c.o[S.lang], a: c.a, e: c.e[S.lang], svg: null
-          });
+      rebuildStudyPlan(toast = true) {
+        const days = ['Day 1 (Mon)', 'Day 2 (Tue)', 'Day 3 (Wed)', 'Day 4 (Thu)', 'Day 5 (Fri)', 'Day 6 (Sat)', 'Day 7 (Sun)'];
+        const subjects = ['SFT', state.profile.core, state.profile.third];
+        state.studyPlan = days.map((day, i) => {
+          const weak = state.weakPoints[i];
+          return {
+            day,
+            task: weak ? `Fix Weak Topic: ${weak.subject} — ${weak.unit}` : `${subjects[i % 3]}: Complete 10 Non-Repeating MCQs & review solutions`,
+            done: false
+          };
         });
-        let guard = 0;
-        while (out.length < cnt && guard < cnt * 8) {
-          guard++;
-          const q = makeProceduralQ(subj || 'SFT', S.lang);
-          if (!out.some(x => x.hash === q.hash)) out.push(q);
+        this.renderAnalyticsAndPlan();
+        if (toast) this.toast('7-Day Study Plan updated!', 'success');
+      },
+      togglePlanDay(idx) {
+        const item = state.studyPlan[idx];
+        item.done = !item.done;
+        if (item.done) {
+          state.xp += 25;
+          if (typeof confetti === 'function') confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 } });
+          this.toast('Task completed! +25 XP', 'success');
         }
-        return out.slice(0, cnt);
-      },
-
-      startQuiz(subj, mode, cnt) {
-        clearInterval(quiz.timerId);
-        let list = [];
-        if (mode === 'wrong') list = [...S.wrongBank];
-        else if (mode === 'bm') list = [...S.bookmarks];
-        else list = this.buildQuestions(subj, cnt);
-
-        if (!list.length) return this.toast(this.t('no_items'), 'err');
-        quiz = { list, idx: 0, score: 0, answered: false, mode, timerId: null, timeLeft: mode === 'time' ? list.length * 45 : 0 };
-        currentView = 'quiz';
-        this.applyStaticChrome();
-        this.renderQuizActive();
-        if (mode === 'time') {
-          quiz.timerId = setInterval(() => {
-            quiz.timeLeft--;
-            const el = document.getElementById('qz-timer');
-            if (el) el.textContent = `${String(Math.floor(quiz.timeLeft/60)).padStart(2,'0')}:${String(quiz.timeLeft%60).padStart(2,'0')}`;
-            if (quiz.timeLeft <= 0) this.finishQuiz();
-          }, 1000);
-        }
-      },
-
-      renderQuizActive() {
-        const q = quiz.list[quiz.idx];
-        const isBm = S.bookmarks.some(b => b.hash === q.hash);
-        quiz.answered = false;
-        document.getElementById('app-view').innerHTML = `
-          <div class="glass rounded-3xl p-6 sm:p-8 space-y-5 max-w-3xl mx-auto">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-400 text-xs font-bold">${quiz.idx + 1} / ${quiz.list.length} • ${q.s}</span>
-              <div class="flex items-center gap-2">
-                ${quiz.mode === 'time' ? `<span id="qz-timer" class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-400 text-xs font-mono font-bold">00:00</span>` : ''}
-                <button onclick="TM.toggleBookmark()" class="w-9 h-9 rounded-xl glass flex items-center justify-center ${isBm ? 'text-amber-400' : 'opacity-60'}"><i class="fa-solid fa-bookmark"></i></button>
-              </div>
-            </div>
-            ${q.svg || ''}
-            <h3 class="text-base sm:text-lg font-bold leading-relaxed">${q.q}</h3>
-            <div id="qz-opts" class="grid grid-cols-1 gap-2.5">
-              ${q.opts.map((o, i) => `
-                <button onclick="TM.answerQuiz(${i})" class="qz-opt w-full text-left px-4 py-3.5 rounded-2xl glass hover:border-sky-500/60 text-sm font-semibold flex items-center gap-3 transition">
-                  <span class="w-7 h-7 rounded-lg bg-slate-500/20 text-xs font-extrabold flex items-center justify-center shrink-0">${i + 1}</span>
-                  <span>${o}</span>
-                </button>
-              `).join('')}
-            </div>
-            <div id="qz-exp" class="hidden rounded-2xl p-4 bg-slate-900/70 border border-slate-500/30 space-y-2 text-sm">
-              <div id="qz-fb" class="font-extrabold"></div>
-              <div class="text-xs opacity-90"><strong>${this.t('explanation')}:</strong> ${q.e}</div>
-              <div class="pt-2 flex justify-end">
-                <button onclick="TM.nextQuiz()" class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs">${quiz.idx === quiz.list.length - 1 ? this.t('finish_quiz') : this.t('next_q')}</button>
-              </div>
-            </div>
-          </div>
-        `;
-      },
-
-      toggleBookmark() {
-        const q = quiz.list[quiz.idx];
-        const i = S.bookmarks.findIndex(b => b.hash === q.hash);
-        if (i >= 0) { S.bookmarks.splice(i, 1); this.toast(this.t('bm_removed')); }
-        else { S.bookmarks.push(q); this.toast(this.t('bm_added')); }
-        saveState();
-        this.renderQuizActive();
-      },
-
-      answerQuiz(i) {
-        if (quiz.answered) return;
-        quiz.answered = true;
-        const q = quiz.list[quiz.idx];
-        const ok = i === q.a;
-        S.solved++;
-        S.dailyDone++;
-        if (!S.subjectStats[q.s]) S.subjectStats[q.s] = { s: 0, c: 0 };
-        S.subjectStats[q.s].s++;
-        if (!S.seenHashes.includes(q.hash)) S.seenHashes.push(q.hash);
-
-        if (ok) {
-          quiz.score++;
-          S.correct++;
-          S.subjectStats[q.s].c++;
-          S.xp += 20;
-          S.wrongBank = S.wrongBank.filter(w => w.hash !== q.hash);
-        } else if (!S.wrongBank.some(w => w.hash === q.hash)) {
-          S.wrongBank.push(q);
-        }
-        saveState();
-        document.getElementById('xp-pill').innerHTML = `<i class="fa-solid fa-star"></i> ${S.xp} XP`;
-
-        document.querySelectorAll('.qz-opt').forEach((b, idx) => {
-          b.disabled = true;
-          if (idx === q.a) b.className = 'w-full text-left px-4 py-3.5 rounded-2xl bg-emerald-500/20 border border-emerald-500 text-emerald-300 text-sm font-bold flex items-center gap-3';
-          else if (idx === i && !ok) b.className = 'w-full text-left px-4 py-3.5 rounded-2xl bg-rose-500/20 border border-rose-500 text-rose-300 text-sm font-semibold flex items-center gap-3';
-        });
-        document.getElementById('qz-fb').innerHTML = ok ? `<span class="text-emerald-400">${this.t('correct_msg')}</span>` : `<span class="text-rose-400">${this.t('wrong_msg')}</span>`;
-        document.getElementById('qz-exp').classList.remove('hidden');
-      },
-
-      nextQuiz() {
-        if (quiz.idx < quiz.list.length - 1) { quiz.idx++; this.renderQuizActive(); }
-        else this.finishQuiz();
-      },
-
-      finishQuiz() {
-        clearInterval(quiz.timerId);
-        const pct = Math.round((quiz.score / quiz.list.length) * 100);
-        if (pct >= 70 && typeof confetti === 'function') confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
-        document.getElementById('app-view').innerHTML = `
-          <div class="glass rounded-3xl p-8 text-center space-y-5 max-w-md mx-auto">
-            <div class="text-5xl">🎉</div>
-            <h2 class="text-2xl font-extrabold">${this.t('quiz_done')}</h2>
-            <div class="text-4xl font-extrabold text-sky-400">${quiz.score} / ${quiz.list.length} (${pct}%)</div>
-            <button onclick="TM.nav('quiz')" class="px-6 py-3 rounded-2xl bg-sky-500 text-white font-bold text-sm">${this.t('new_quiz')}</button>
-          </div>
-        `;
-      },
-
-      // ---- 4. Flashcards & Formula Sheet ----
-      viewFlashAndFormula() {
-        return `
-          <h2 class="text-lg font-extrabold">${this.t('flashcards')}</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${FLASHCARDS.map(c => `
-              <div class="flip-wrap cursor-pointer" onclick="this.classList.toggle('flipped')">
-                <div class="flip-inner">
-                  <div class="flip-face glass rounded-3xl p-6 flex flex-col items-center justify-center text-center gap-2">
-                    <div class="font-extrabold text-base text-sky-400">${c.f[S.lang]}</div>
-                    <div class="text-[11px] opacity-60">${this.t('tap_flip')}</div>
-                  </div>
-                  <div class="flip-face flip-back glass rounded-3xl p-6 flex items-center justify-center text-center border border-emerald-500/40 bg-emerald-500/10">
-                    <div class="font-bold text-sm">${c.b[S.lang]}</div>
-                  </div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-          <h2 class="text-lg font-extrabold pt-4">${this.t('formulas')}</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            ${FORMULAS.map(f => `
-              <div class="glass rounded-2xl p-5 space-y-2.5">
-                <div class="text-xs font-bold text-violet-400 uppercase">${f.cat[S.lang]}</div>
-                <div class="space-y-1.5 font-mono text-sm font-bold">
-                  ${f.items.map(it => `<div class="px-3 py-2 rounded-xl bg-slate-900/50 border border-slate-500/20">${it}</div>`).join('')}
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      },
-
-      // ---- 5. Offline Battle Mode (AI & 2-Player) ----
-      viewBattleHub() {
-        return `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
-            <button onclick="TM.startBattle('ai')" class="glass rounded-3xl p-8 text-center space-y-3 hover:border-sky-500/60 transition">
-              <i class="fa-solid fa-robot text-4xl text-sky-400"></i>
-              <div class="font-extrabold text-lg">${this.t('battle_ai')}</div>
-            </button>
-            <button onclick="TM.startBattle('p2p')" class="glass rounded-3xl p-8 text-center space-y-3 hover:border-emerald-500/60 transition">
-              <i class="fa-solid fa-people-arrows text-4xl text-emerald-400"></i>
-              <div class="font-extrabold text-lg">${this.t('battle_2p')}</div>
-            </button>
-          </div>
-        `;
-      },
-      startBattle(mode) {
-        const subj = (S.profile?.subjects || ['SFT'])[0];
-        battle = {
-          mode, list: this.buildQuestions(subj, 6), idx: 0, turn: 0,
-          players: mode === 'ai'
-            ? [{ name: S.profile?.name || this.t('player1'), score: 0 }, { name: S.lang === 'si' ? 'නෙත්මි AI' : 'நேத்மி AI', score: 0 }]
-            : [{ name: this.t('player1'), score: 0 }, { name: this.t('player2'), score: 0 }]
-        };
-        this.renderBattle();
-      },
-      renderBattle() {
-        const q = battle.list[battle.idx];
-        if (!q) {
-          if (typeof confetti === 'function') confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
-          const sorted = [...battle.players].sort((a, b) => b.score - a.score);
-          document.getElementById('app-view').innerHTML = `
-            <div class="glass rounded-3xl p-8 text-center space-y-4 max-w-md mx-auto">
-              <div class="text-5xl">👑</div>
-              <div class="text-2xl font-extrabold">${sorted[0].name}</div>
-              <div class="space-y-2">${sorted.map(p => `<div class="flex justify-between px-4 py-2 rounded-xl bg-slate-900/50 font-bold"><span>${p.name}</span><span class="text-amber-400">${p.score}</span></div>`).join('')}</div>
-              <button onclick="TM.nav('battle')" class="px-6 py-2.5 rounded-xl bg-sky-500 text-white font-bold text-sm">${this.t('nav_battle')}</button>
-            </div>
-          `;
-          return;
-        }
-        document.getElementById('app-view').innerHTML = `
-          <div class="glass rounded-3xl p-6 space-y-4 max-w-2xl mx-auto">
-            <div class="flex justify-between text-xs font-bold">
-              <span class="text-amber-400">${this.t('turn_of')} ${battle.players[battle.turn].name}</span>
-              <span>${battle.idx + 1} / ${battle.list.length}</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2 text-xs font-bold">
-              ${battle.players.map(p => `<div class="px-3 py-2 rounded-xl bg-slate-900/50 flex justify-between"><span>${p.name}</span><span class="text-sky-400">${p.score}</span></div>`).join('')}
-            </div>
-            ${q.svg || ''}
-            <h3 class="font-bold text-base">${q.q}</h3>
-            <div class="grid gap-2">
-              ${q.opts.map((o, i) => `<button onclick="TM.ansBattle(${i})" class="w-full text-left px-4 py-3 rounded-xl glass hover:border-sky-500 font-semibold text-sm">${i+1}. ${o}</button>`).join('')}
-            </div>
-          </div>
-        `;
-      },
-      ansBattle(i) {
-        const q = battle.list[battle.idx];
-        if (i === q.a) battle.players[battle.turn].score += 100;
-        if (battle.mode === 'ai') {
-          if (Math.random() > 0.35) battle.players[1].score += 100;
-        } else {
-          battle.turn = (battle.turn + 1) % 2;
-        }
-        battle.idx++;
-        this.renderBattle();
-      },
-
-      // ---- 6. Printable A4 Exam Paper Generator ----
-      viewPaper() {
-        const subjs = S.profile?.subjects || Object.keys(SUBJECTS);
-        return `
-          <div class="glass rounded-3xl p-5 flex flex-wrap gap-3 items-center no-print">
-            <select id="pp-subj" class="rounded-xl px-3.5 py-2.5 text-sm bg-slate-900/60 border border-slate-500/30">
-              ${subjs.map(c => `<option value="${c}">${SUBJECTS[c].name[S.lang]}</option>`).join('')}
-            </select>
-            <button onclick="TM.genPaper()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm">${this.t('gen_paper')}</button>
-            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl glass font-bold text-sm"><i class="fa-solid fa-print mr-1"></i> ${this.t('print_pdf')}</button>
-            <button onclick="TM.togglePaperKey()" class="px-4 py-2.5 rounded-xl glass font-bold text-xs text-sky-400">${this.t('toggle_key')}</button>
-          </div>
-          <div id="paper-sheet" class="glass rounded-3xl p-6 sm:p-10 space-y-5">
-            <div class="text-center border-b border-slate-500/30 pb-4">
-              <h2 class="text-xl font-extrabold">${this.t('paper_header')}</h2>
-            </div>
-            <div id="pp-body" class="space-y-4">
-              ${paper.list.map((q, i) => `
-                <div class="paper-q border border-slate-500/25 rounded-2xl p-4 space-y-2">
-                  <div class="font-bold text-sm">${i + 1}. ${q.q}</div>
-                  ${q.svg || ''}
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs pl-3">
-                    ${q.opts.map((o, oi) => `<div>(${oi + 1}) ${o}</div>`).join('')}
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-            <div id="pp-key" class="${paper.showKey ? '' : 'hidden'} border-t border-slate-500/30 pt-4 space-y-2">
-              <h3 class="font-extrabold text-emerald-400">${this.t('ans_key')}</h3>
-              ${paper.list.map((q, i) => `<div class="text-xs"><strong>${i+1}: (${q.a+1})</strong> — ${q.e}</div>`).join('')}
-            </div>
-          </div>
-        `;
-      },
-      genPaper() {
-        const s = document.getElementById('pp-subj').value;
-        paper.list = this.buildQuestions(s, 10);
-        paper.showKey = false;
-        this.render();
-      },
-      togglePaperKey() { paper.showKey = !paper.showKey; this.render(); },
-
-      // ---- 7. Pomodoro Timer & 7-Day Study Planner ----
-      viewPlanner() {
-        const mm = String(Math.floor(pomo.secs / 60)).padStart(2, '0');
-        const ss = String(pomo.secs % 60).padStart(2, '0');
-        return `
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div class="glass rounded-3xl p-6 text-center space-y-4">
-              <h2 class="font-extrabold text-lg">${this.t('pomo_title')}</h2>
-              <div class="flex justify-center gap-2">
-                <button onclick="TM.setPomo('focus')" class="px-4 py-1.5 rounded-xl text-xs font-bold ${pomo.mode === 'focus' ? 'bg-sky-500 text-white' : 'glass'}">${this.t('pomo_focus')}</button>
-                <button onclick="TM.setPomo('break')" class="px-4 py-1.5 rounded-xl text-xs font-bold ${pomo.mode === 'break' ? 'bg-emerald-500 text-white' : 'glass'}">${this.t('pomo_break')}</button>
-              </div>
-              <div id="pomo-disp" class="text-6xl font-mono font-extrabold text-sky-400 py-2">${mm}:${ss}</div>
-              <div class="flex justify-center gap-2">
-                <button onclick="TM.togglePomo()" class="px-6 py-2.5 rounded-xl bg-sky-500 text-white font-bold text-sm">${pomo.running ? this.t('pomo_pause') : this.t('pomo_start')}</button>
-                <button onclick="TM.resetPomo()" class="px-4 py-2.5 rounded-xl glass font-bold text-sm">${this.t('pomo_reset')}</button>
-              </div>
-              <div class="text-xs opacity-75">${this.t('pomo_done_cnt')}: <strong>${S.pomoSessions}</strong></div>
-            </div>
-
-            <div class="glass rounded-3xl p-6 space-y-4">
-              <h2 class="font-extrabold text-lg">${this.t('planner_title')}</h2>
-              <div class="flex gap-2">
-                <input id="pl-input" type="text" placeholder="${this.t('task_ph')}" class="flex-1 rounded-xl px-3.5 py-2 text-sm bg-slate-900/50 border border-slate-500/30 outline-none" />
-                <button onclick="TM.addTask()" class="px-4 py-2 rounded-xl bg-emerald-500 text-white font-bold text-xs">${this.t('add_task')}</button>
-              </div>
-              <div class="space-y-2">
-                ${S.planner.map((tk, i) => `
-                  <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/40 border border-slate-500/20 cursor-pointer">
-                    <input type="checkbox" ${tk.done ? 'checked' : ''} onchange="TM.toggleTask(${i})" class="w-4 h-4 accent-emerald-500" />
-                    <span class="flex-1 text-sm ${tk.done ? 'line-through opacity-50' : ''}">${tk.text}</span>
-                    <button onclick="TM.delTask(${i})" class="text-rose-400 text-xs"><i class="fa-solid fa-trash"></i></button>
-                  </label>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-        `;
-      },
-      setPomo(m) { clearInterval(pomo.id); pomo = { mode: m, secs: m === 'focus' ? 1500 : 300, running: false, id: null }; this.render(); },
-      resetPomo() { this.setPomo(pomo.mode); },
-      togglePomo() {
-        if (pomo.running) { clearInterval(pomo.id); pomo.running = false; }
-        else {
-          pomo.running = true;
-          pomo.id = setInterval(() => {
-            pomo.secs--;
-            const d = document.getElementById('pomo-disp');
-            if (d) d.textContent = `${String(Math.floor(pomo.secs/60)).padStart(2,'0')}:${String(pomo.secs%60).padStart(2,'0')}`;
-            if (pomo.secs <= 0) {
-              clearInterval(pomo.id);
-              pomo.running = false;
-              if (pomo.mode === 'focus') { S.pomoSessions++; S.xp += 30; saveState(); }
-              if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 60 });
-              this.render();
-            }
-          }, 1000);
-        }
-        this.render();
-      },
-      addTask() {
-        const v = document.getElementById('pl-input').value.trim();
-        if (!v) return;
-        S.planner.push({ day: String(S.planner.length + 1), text: v, done: false });
-        saveState(); this.render();
-      },
-      toggleTask(i) { S.planner[i].done = !S.planner[i].done; saveState(); this.render(); },
-      delTask(i) { S.planner.splice(i, 1); saveState(); this.render(); },
-
-      // ---- 8. Settings & Data Management ----
-      viewSettings() {
-        return `
-          <div class="glass rounded-3xl p-6 sm:p-8 space-y-5 max-w-xl mx-auto">
-            <h2 class="text-xl font-extrabold flex items-center gap-2"><i class="fa-solid fa-database text-sky-400"></i> ${this.t('data_mgmt')}</h2>
-            <p class="text-sm opacity-80">${this.t('data_desc')}</p>
-            <div class="grid grid-cols-1 gap-3">
-              <button onclick="TM.exportBackup()" class="py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm flex items-center justify-center gap-2">
-                <i class="fa-solid fa-download"></i> ${this.t('export_btn')}
-              </button>
-              <button onclick="document.getElementById('import-json-input').click()" class="py-3.5 rounded-2xl glass hover:border-emerald-500/60 font-bold text-sm flex items-center justify-center gap-2">
-                <i class="fa-solid fa-upload"></i> ${this.t('import_btn')}
-              </button>
-              <button onclick="TM.resetAllData()" class="py-3.5 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-400 font-bold text-sm flex items-center justify-center gap-2">
-                <i class="fa-solid fa-trash"></i> ${this.t('reset_btn')}
-              </button>
-            </div>
-          </div>
-        `;
-      },
-      exportBackup() {
-        const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `TechMaster_AL_Backup_${new Date().toISOString().slice(0,10)}.json`;
-        a.click();
-      },
-      importBackup(e) {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(reader.result);
-            S = { ...defaultState(), ...parsed };
-            saveState();
-            this.applyTheme();
-            this.applyStaticChrome();
-            this.toast(this.t('import_ok'));
-            this.nav('dashboard');
-          } catch { this.toast(this.t('import_err'), 'err'); }
-        };
-        reader.readAsText(file);
-      },
-      resetAllData() {
-        localStorage.removeItem(STORAGE_KEY);
-        S = defaultState();
-        this.applyStaticChrome();
-        this.toast(this.t('reset_done'));
-        this.openProfileModal(true);
+        this.renderAnalyticsAndPlan();
+        document.getElementById('header-xp').textContent = `${state.xp} XP`;
+        saveCloudProfile();
       }
     };
 
-    window.addEventListener('DOMContentLoaded', () => TM.init());
-  })();
+    window.addEventListener('DOMContentLoaded', () => app.init());
   </script>
 </body>
 </html>
