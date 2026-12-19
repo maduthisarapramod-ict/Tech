@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechMaster A/L — 100% Free Sri Lankan A/L Technology Stream Platform</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Noto Sans Sinhala, Noto Sans Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', '"Noto Sans Sinhala"', '"Noto Sans Tamil"', 'sans-serif'],
+          },
+          colors: {
+            navy: { 950: '#060a14', 900: '#0b1120', 800: '#111827', 700: '#1e293b' }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Font Awesome & Confetti -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+    }
+    .glass-card-hover {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(52, 211, 153, 0.45);
+      box-shadow: 0 16px 36px -12px rgba(16, 185, 129, 0.18);
+    }
+    .bg-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(110px);
+      opacity: 0.2;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      header, nav, .no-print, #toast-container, .bg-orb { display: none !important; }
+      #printable-paper {
+        display: block !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      #printable-paper * { color: #000000 !important; border-color: #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Ambient Orbs -->
+  <div class="bg-orb w-96 h-96 bg-emerald-500 top-[-6rem] left-[-6rem]"></div>
+  <div class="bg-orb w-96 h-96 bg-cyan-500 bottom-[-6rem] right-[-6rem]"></div>
+  <div class="bg-orb w-72 h-72 bg-amber-500 top-[42%] left-[46%]"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 glass-card border-b border-slate-800/80 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <button onclick="navigate('dashboard')" class="flex items-center gap-2.5 text-left group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 via-cyan-400 to-amber-400 p-[2px]">
+          <div class="w-full h-full bg-navy-900 rounded-[10px] flex items-center justify-center">
+            <i class="fa-solid fa-microchip text-emerald-400 text-lg group-hover:scale-110 transition-transform"></i>
+          </div>
+        </div>
+        <div>
+          <div class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-emerald-300 via-cyan-300 to-amber-200 bg-clip-text text-transparent">
+            TechMaster A/L
+          </div>
+          <div class="text-[10px] text-emerald-400/90 font-semibold -mt-0.5 hidden sm:block">100% Free • Offline 1200+ Engine</div>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-900/70 p-1 rounded-xl border border-slate-800">
+        <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+          <i class="fa-solid fa-house text-xs"></i> <span data-i18n="navDashboard">Dashboard</span>
+        </button>
+        <button onclick="navigate('quiz')" data-nav="quiz" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+          <i class="fa-solid fa-bolt text-xs"></i> <span data-i18n="navQuiz">Quiz Engine</span>
+        </button>
+        <button onclick="navigate('rooms')" data-nav="rooms" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+          <i class="fa-solid fa-users text-xs"></i> <span data-i18n="navRooms">Battle Rooms</span>
+        </button>
+        <button onclick="navigate('papers')" data-nav="papers" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+          <i class="fa-solid fa-file-lines text-xs"></i> <span data-i18n="navPapers">Exam Papers</span>
+        </button>
+        <button onclick="navigate('practicals')" data-nav="practicals" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+          <i class="fa-solid fa-cube text-xs"></i> <span>3D Practicals</span>
+        </button>
+        <button onclick="navigate('analytics')" data-nav="analytics" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2">
+          <i class="fa-solid fa-chart-line text-xs"></i> <span data-i18n="navAnalytics">Planner & Stats</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center bg-slate-900/90 border border-slate-700/80 rounded-xl p-1 text-xs font-semibold">
+          <button onclick="setLanguage('si')" id="lang-si" class="lang-btn px-2 py-1 rounded-lg transition-all">සිංහල</button>
+          <button onclick="setLanguage('en')" id="lang-en" class="lang-btn px-2 py-1 rounded-lg transition-all">EN</button>
+          <button onclick="setLanguage('ta')" id="lang-ta" class="lang-btn px-2 py-1 rounded-lg transition-all">தமிழ்</button>
+        </div>
+        <button onclick="openSettingsModal()" title="Engine Settings" class="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 flex items-center justify-center transition-all">
+          <i class="fa-solid fa-gear text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="lg:hidden flex items-center justify-around border-t border-slate-800/80 px-2 py-1.5 bg-navy-900/95">
+      <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[11px]"><i class="fa-solid fa-house"></i><span data-i18n="navDashboard">Home</span></button>
+      <button onclick="navigate('quiz')" data-nav="quiz" class="nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[11px]"><i class="fa-solid fa-bolt"></i><span data-i18n="navQuiz">Quiz</span></button>
+      <button onclick="navigate('rooms')" data-nav="rooms" class="nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[11px]"><i class="fa-solid fa-users"></i><span data-i18n="navRooms">Battle</span></button>
+      <button onclick="navigate('papers')" data-nav="papers" class="nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[11px]"><i class="fa-solid fa-file-lines"></i><span data-i18n="navPapers">Papers</span></button>
+      <button onclick="navigate('practicals')" data-nav="practicals" class="nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[11px]"><i class="fa-solid fa-cube"></i><span>3D Lab</span></button>
+      <button onclick="navigate('analytics')" data-nav="analytics" class="nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[11px]"><i class="fa-solid fa-chart-line"></i><span data-i18n="navAnalytics">Stats</span></button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-root" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-20"></main>
+
+  <!-- Onboarding / Profile Modal -->
+  <div id="onboarding-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4 overflow-y-auto">
+    <div class="glass-card rounded-3xl max-w-2xl w-full overflow-hidden border border-emerald-500/30 animate-pop my-auto">
+      <div class="p-6 bg-gradient-to-r from-emerald-950/90 via-navy-900 to-cyan-950/80 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-2">
+            <i class="fa-solid fa-bolt"></i> 100% Free • Zero API Key Required
+          </span>
+          <h2 class="text-2xl font-extrabold text-white" data-i18n="onboardingTitle">Welcome to TechMaster A/L</h2>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1" data-i18n="onboardingSub">Personalize your Sri Lankan A/L Technology Stream dashboard.</p>
+        </div>
+        <button id="close-onboarding-btn" onclick="closeOnboardingModal()" class="hidden w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="saveOnboarding(event)" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="labelName">Student Name</label>
+            <input type="text" id="ob-name" required placeholder="e.g., Kavindu Perera" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="labelYear">A/L Exam Year</label>
+            <select id="ob-year" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+              <option value="2026">2026 A/L</option>
+              <option value="2027" selected>2027 A/L</option>
+              <option value="2028">2028 A/L</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="labelLang">Medium / Language</label>
+          <div class="grid grid-cols-3 gap-2">
+            <label class="cursor-pointer"><input type="radio" name="ob-lang" value="si" class="peer hidden" /><div class="p-2 rounded-xl border border-slate-700 bg-slate-900 text-center text-sm font-semibold peer-checked:border-emerald-400 peer-checked:bg-emerald-500/15 peer-checked:text-emerald-300">සිංහල</div></label>
+            <label class="cursor-pointer"><input type="radio" name="ob-lang" value="en" class="peer hidden" checked /><div class="p-2 rounded-xl border border-slate-700 bg-slate-900 text-center text-sm font-semibold peer-checked:border-emerald-400 peer-checked:bg-emerald-500/15 peer-checked:text-emerald-300">English</div></label>
+            <label class="cursor-pointer"><input type="radio" name="ob-lang" value="ta" class="peer hidden" /><div class="p-2 rounded-xl border border-slate-700 bg-slate-900 text-center text-sm font-semibold peer-checked:border-emerald-400 peer-checked:bg-emerald-500/15 peer-checked:text-emerald-300">தமிழ்</div></label>
+          </div>
+        </div>
+        <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between text-sm">
+          <span class="font-bold text-emerald-200"><i class="fa-solid fa-atom mr-2"></i>SFT — Science for Technology</span>
+          <span class="text-xs font-bold text-emerald-400">Mandatory</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="labelCoreTech">Core Tech (Choose 1)</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer"><input type="radio" name="ob-core" value="ET" class="peer hidden" checked /><div class="p-2.5 rounded-xl border border-slate-700 bg-slate-900 text-center text-xs font-bold peer-checked:border-cyan-400 peer-checked:bg-cyan-500/15 peer-checked:text-cyan-300">ET</div></label>
+              <label class="cursor-pointer"><input type="radio" name="ob-core" value="BST" class="peer hidden" /><div class="p-2.5 rounded-xl border border-slate-700 bg-slate-900 text-center text-xs font-bold peer-checked:border-emerald-400 peer-checked:bg-emerald-500/15 peer-checked:text-emerald-300">BST</div></label>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="labelThirdSub">3rd Subject (Choose 1)</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="cursor-pointer"><input type="radio" name="ob-third" value="ICT" class="peer hidden" checked /><div class="p-2.5 rounded-xl border border-slate-700 bg-slate-900 text-center text-xs font-bold peer-checked:border-amber-400 peer-checked:bg-amber-500/15 peer-checked:text-amber-300">ICT</div></label>
+              <label class="cursor-pointer"><input type="radio" name="ob-third" value="AGRI" class="peer hidden" /><div class="p-2.5 rounded-xl border border-slate-700 bg-slate-900 text-center text-xs font-bold peer-checked:border-lime-400 peer-checked:bg-lime-500/15 peer-checked:text-lime-300">Agriculture</div></label>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 via-cyan-500 to-emerald-500 text-slate-950 font-extrabold text-sm">
+          <i class="fa-solid fa-rocket mr-1"></i> <span data-i18n="btnStartJourney">Launch My Dashboard</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Optional Settings Modal (Free Built-in Engine vs Optional Gemini API Key) -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 space-y-4 border border-slate-700 animate-pop">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-bold text-white flex items-center gap-2"><i class="fa-solid fa-gear text-emerald-400"></i> Question Engine Settings</h3>
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200">
+        <strong>Active Mode:</strong> 100% Free Built-in 1200+ Engine (Works offline, zero API key needed).
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1">Optional: Your Free Google AI Studio Gemini Key</label>
+        <input type="password" id="settings-gemini-key" placeholder="Leave blank to use Built-in 1200+ Engine" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+        <p class="text-[11px] text-slate-400 mt-1">If provided, extra custom AI questions can be generated. If blank or offline, the app seamlessly uses the built-in 1200+ engine.</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="saveSettings()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Save Settings</button>
+        <button onclick="resetSeenHistory()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 text-slate-300 font-semibold text-xs border border-slate-700">Reset Seen Qs</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. TRILINGUAL UI DICTIONARY (SI | EN | TA)
+    // =========================================================================
+    const I18N = {
+      en: {
+        navDashboard: "Dashboard", navQuiz: "Quiz Engine", navRooms: "Battle Rooms", navPapers: "Exam Papers", navAnalytics: "Planner & Stats",
+        onboardingTitle: "Welcome to TechMaster A/L", onboardingSub: "Personalize your Sri Lankan A/L Technology Stream dashboard.",
+        labelName: "Student Name", labelYear: "A/L Exam Year", labelLang: "Medium / Language", labelCoreTech: "Core Tech (Choose 1)",
+        labelThirdSub: "3rd Subject (Choose 1)", btnStartJourney: "Launch My Dashboard", heroGreeting: "Welcome back,",
+        heroSub: "100% Free Offline-Ready Engine • Master 1,200+ unique non-repeating A/L MCQs per subject.",
+        editProfile: "Edit Subjects", mcqsSolved: "MCQs Solved", weakTopics: "Weak Topics", startQuiz: "Start Quiz", viewSyllabus: "Syllabus",
+        quizConfigTitle: "1200+ Non-Repeating Quiz Engine", selectSubject: "Subject", selectUnit: "Syllabus Unit", allSubject: "All Units (Full Syllabus)",
+        questionCount: "Question Count", timerMode: "A/L Exam Timer", generateQuizBtn: "Generate Fresh Non-Repeating Quiz",
+        skipQuestion: "Skip", nextQuestion: "Next Question", finishQuiz: "Finish & View Results", correctBanner: "Brilliant! Correct Answer!",
+        wrongTitle: "Let's master this concept:", memoryTip: "Memory Tip", realWorldEx: "Real-World Example",
+        remedialTitle: "3 Quick Follow-Up Checks", skipRemedial: "Skip Checks", voiceMcq: "Voice Answer", readAloud: "Read Aloud",
+        roomsTitle: "Live Classroom & Friends Battle Rooms", papersTitle: "Offline A/L Exam Paper Generator & Grader",
+        analyticsTitle: "Weak-Point Analytics & Auto 7-Day Planner", genDayPlan: "Generate 7-Day Plan", practiceWeak: "Fix Weak Topic"
+      },
+      si: {
+        navDashboard: "මුල් පිටුව", navQuiz: "ප්‍රශ්නාවලිය", navRooms: "තරඟ කාමර", navPapers: "ප්‍රශ්න පත්‍ර", navAnalytics: "සැලැස්ම",
+        onboardingTitle: "TechMaster A/L වෙත සාදරයෙන් පිළිගනිමු", onboardingSub: "ඔබේ උසස් පෙළ තාක්ෂණවේදය විෂයයන් තෝරාගන්න.",
+        labelName: "ශිෂ්‍යයාගේ නම", labelYear: "විභාග වර්ෂය", labelLang: "භාෂාව", labelCoreTech: "මූලික තාක්ෂණ විෂයය",
+        labelThirdSub: "3 වන විෂයය", btnStartJourney: "අධ්‍යයන පුවරුව අරඹන්න", heroGreeting: "ආයුබෝවන්,",
+        heroSub: "100% නොමිලේ • API Key අවශ්‍ය නැත • එක් විෂයකට ප්‍රශ්න 1,200+ බැගින් පුහුණු වන්න.",
+        editProfile: "විෂයයන් වෙනස් කරන්න", mcqsSolved: "විසඳූ ප්‍රශ්න", weakTopics: "දුර්වල පාඩම්", startQuiz: "ප්‍රශ්නාවලිය", viewSyllabus: "විෂය නිර්දේශය",
+        quizConfigTitle: "1200+ නොමිලේ ප්‍රශ්නාවලි එන්ජිම", selectSubject: "විෂයය", selectUnit: "ඒකකය", allSubject: "සම්පූර්ණ විෂය නිර්දේශය",
+        questionCount: "ප්‍රශ්න ගණන", timerMode: "විභාග කාල ගණකය", generateQuizBtn: "නව ප්‍රශ්නාවලියක් සාදන්න",
+        skipQuestion: "මඟහරින්න", nextQuestion: "ඊළඟ ප්‍රශ්නය", finishQuiz: "ප්‍රතිඵල බලන්න", correctBanner: "විශිෂ්ටයි! නිවැරදි පිළිතුර!",
+        wrongTitle: "මෙම සංකල්පය හොඳින් ඉගෙන ගනිමු:", memoryTip: "මතක තබා ගැනීමේ ක්‍රමය", realWorldEx: "ප්‍රායෝගික උදාහරණය",
+        remedialTitle: "කෙටි පුහුණු ප්‍රශ්න 3ක්", skipRemedial: "මඟහරින්න", voiceMcq: "කටහඬින් පිළිතුරු", readAloud: "කියවන්න",
+        roomsTitle: "පන්ති කාමර සහ මිතුරු තරඟ", papersTitle: "උසස් පෙළ ප්‍රශ්න පත්‍ර සහ පරීක්ෂාව",
+        analyticsTitle: "දුර්වල පාඩම් සහ දින 7 අධ්‍යයන සැලැස්ම", genDayPlan: "දින 7 සැලැස්ම සාදන්න", practiceWeak: "පුහුණු වන්න"
+      },
+      ta: {
+        navDashboard: "முகப்பு", navQuiz: "வினாடி வினா", navRooms: "போட்டி அறை", navPapers: "வினாத்தாள்கள்", navAnalytics: "திட்டமிடல்",
+        onboardingTitle: "TechMaster A/L-க்கு வரவேற்கிறோம்", onboardingSub: "உங்கள் உயர்தர தொழில்நுட்ப பாடங்களைத் தேர்ந்தெடுக்கவும்.",
+        labelName: "மாணவர் பெயர்", labelYear: "பரீட்சை ஆண்டு", labelLang: "மொழி", labelCoreTech: "முதன்மை பாடம்",
+        labelThirdSub: "3வது பாடம்", btnStartJourney: "தொடங்குக", heroGreeting: "வணக்கம்,",
+        heroSub: "100% இலவசம் • API Key தேவையில்லை • ஒரு பாடத்திற்கு 1,200+ வினாக்கள்.",
+        editProfile: "பாடங்களை மாற்று", mcqsSolved: "தீர்க்கப்பட்டவை", weakTopics: "பலவீனமானவை", startQuiz: "வினாடி வினா", viewSyllabus: "பாடத்திட்டம்",
+        quizConfigTitle: "1200+ இலவச வினாடி வினா இயந்திரம்", selectSubject: "பாடம்", selectUnit: "அலகு", allSubject: "முழுப் பாடத்திட்டம்",
+        questionCount: "வினாக்களின் எண்ணிக்கை", timerMode: "பரீட்சை நேரக்கணிப்பி", generateQuizBtn: "புதிய வினாடி வினாவை உருவாக்கு",
+        skipQuestion: "தவிர்", nextQuestion: "அடுத்த வினா", finishQuiz: "முடிவுகளைக் காண்க", correctBanner: "அருமை! சரியான விடை!",
+        wrongTitle: "இந்தக் கருத்தை நன்கு புரிந்துகொள்வோம்:", memoryTip: "நினைவகக் குறிப்பு", realWorldEx: "நடைமுறை உதாரணம்",
+        remedialTitle: "3 விரைவு பயிற்சி வினாக்கள்", skipRemedial: "தவிர்", voiceMcq: "குரல் விடை", readAloud: "வாசிக்கவும்",
+        roomsTitle: "வகுப்பறை & நண்பர்கள் போட்டி", papersTitle: "உயர்தர வினாத்தாள் & திருத்தம்",
+        analyticsTitle: "பகுப்பாய்வு & 7-நாள் கற்றல் திட்டம்", genDayPlan: "7-நாள் திட்டத்தை உருவாக்கு", practiceWeak: "பயிற்சி செய்"
+      }
+    };
+    function t(key) {
+      const lang = state.profile?.lang || 'en';
+      return I18N[lang]?.[key] || I18N.en[key] || key;
+    }
+
+    // =========================================================================
+    // 2. OFFICIAL NIE A/L SYLLABUS STRUCTURE (ALL 5 SUBJECTS)
+    // =========================================================================
+    const SYLLABUS = {
+      SFT: {
+        code: "SFT", name: "Science for Technology", icon: "fa-atom", color: "emerald",
+        units: [
+          "1. Measurements & Instruments", "2. Force, Kinematics & Work", "3. Electricity & Ohm's Law",
+          "4. Heat & Specific Heat Capacity", "5. Chemistry: Molarity, pH & Organic", "6. Fluids, Density & Pressure",
+          "7. Descriptive Statistics & Math", "8. Microorganisms & Biomolecules", "9. Polymers & Environment"
+        ]
+      },
+      ET: {
+        code: "ET", name: "Engineering Technology", icon: "fa-gears", color: "cyan",
+        units: [
+          "1. Electrical Circuits (Series/Parallel)", "2. Mechanical Stress & Strain", "3. Gear Ratio & Power Transmission",
+          "4. Transformers & AC Circuits", "5. Building Construction & Concrete", "6. Electronics & Logic Gates",
+          "7. Automobile Technology", "8. Surveying & Levelling", "9. Workplace Safety & Standards"
+        ]
+      },
+      BST: {
+        code: "BST", name: "Bio Systems Technology", icon: "fa-seedling", color: "emerald",
+        units: [
+          "1. Seed Germination & Propagation", "2. Soil Science, pH & Fertilizers", "3. Crop Spacing & Plant Population",
+          "4. Food Preservation & Moisture %", "5. Irrigation Efficiency & Water", "6. Fermentation & Bio-Energy",
+          "7. Controlled Environment Agriculture", "8. Post-Harvest & Cold Chain", "9. Aquaculture & Livestock"
+        ]
+      },
+      ICT: {
+        code: "ICT", name: "Information & Comm. Technology", icon: "fa-laptop-code", color: "amber",
+        units: [
+          "1. Number Systems & Binary/Hex", "2. Logic Gates & Boolean Algebra", "3. Networking, IPv4 & OSI Model",
+          "4. Python Programming & Tracing", "5. Database & SQL Queries", "6. Data Storage & Representation",
+          "7. Operating Systems", "8. Web Development & IoT"
+        ]
+      },
+      AGRI: {
+        code: "AGRI", name: "Agricultural Science", icon: "fa-tractor", color: "lime",
+        units: [
+          "1. Crop Density & Spacing", "2. Fertilizer Dosage & Nutrition", "3. Soil Texture & Porosity %",
+          "4. Farm Economics & Profit", "5. Sri Lankan Agro-Ecological Zones", "6. Livestock & Feed Conversion (FCR)",
+          "7. Pest & Disease Management", "8. Plant Propagation & Breeding"
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 3. CURATED TRILINGUAL CONCEPTUAL QUESTION BANK (ALL 5 SUBJECTS)
+    // =========================================================================
+    const CURATED_BANK = {
+      SFT: [
+        {
+          id: "sft_c1", unit: "1. Measurements & Instruments",
+          q: { en: "What is the least count of a standard metric Micrometer Screw Gauge?", si: "සම්මත මයික්‍රොමීටර ඉස්කුරුප්පු ආමානයක කුඩාම මිනුම කීයද?", ta: "சாதாரண நுண்மானி திருகுக் கணிப்பியின் இழிவெண்ணிக்கை யாது?" },
+          opts: { en: ["0.1 mm", "0.01 mm", "0.001 mm", "0.02 mm"], si: ["0.1 mm", "0.01 mm", "0.001 mm", "0.02 mm"], ta: ["0.1 mm", "0.01 mm", "0.001 mm", "0.02 mm"] },
+          ans: 1,
+          sol: { en: "Pitch (0.5 mm) / 50 circular scale divisions = 0.01 mm.", si: "අන්තරාලය (0.5 mm) / වෘත්තාකාර පරිමාණ කොටස් 50 = 0.01 mm.", ta: "புரியிடைத்தூரம் (0.5 mm) / 50 பிரிவுகள் = 0.01 mm." },
+          tip: { en: "Vernier = 0.1 mm, Micrometer = 0.01 mm (10x more precise).", si: "වර්නියර් = 0.1 mm, මයික්‍රොමීටර් = 0.01 mm.", ta: "வேணியர் = 0.1 mm, நுண்மானி = 0.01 mm." },
+          ex: { en: "Measuring thickness of a thin copper wire in an electrical lab.", si: "විදුලි රැහැනක විෂ්කම්භය මැනීම.", ta: "மெல்லிய செப்புக் கம்பியின் தடிமனை அளவிடுதல்." }
+        },
+        {
+          id: "sft_c2", unit: "5. Chemistry: Molarity, pH & Organic",
+          q: { en: "Which functional group is present in Carboxylic Acids?", si: "කාබොක්සිලික් අම්ලවල අඩංගු ක්‍රියාකාරී කාණ්ඩය කුමක්ද?", ta: "கார்பாக்சிலிக் அமிலங்களில் உள்ள தொழிற்பாட்டுக் கூட்டம் எது?" },
+          opts: { en: ["-OH", "-CHO", "-COOH", "-NH2"], si: ["-OH", "-CHO", "-COOH", "-NH2"], ta: ["-OH", "-CHO", "-COOH", "-NH2"] },
+          ans: 2,
+          sol: { en: "Carboxylic acids contain the carboxyl group (-COOH), e.g., Ethanoic acid (CH3COOH).", si: "කාබොක්සිලික් අම්ලවල -COOH කාණ්ඩය අඩංගු වේ (උදා: විනාකිරි).", ta: "கார்பாக்சிலிக் அமிலங்கள் -COOH கூட்டத்தைக் கொண்டுள்ளன." },
+          tip: { en: "COOH = Carboxylic Acid (think Vinegar / Ethanoic acid).", si: "COOH = කාබොක්සිලික් අම්ලය.", ta: "COOH = கார்பாக்சிலிக் அமிலம்." },
+          ex: { en: "Acetic acid in Sri Lankan coconut vinegar.", si: "පොල් විනාකිරිවල ඇති ඇසිටික් අම්ලය.", ta: "தென்னை வினிகரில் உள்ள அசிட்டிக் அமிலம்." }
+        },
+        {
+          id: "sft_c3", unit: "8. Microorganisms & Biomolecules",
+          q: { en: "Which microorganism is primarily used in the industrial production of bread and ethanol?", si: "පාන් සහ එතනෝල් නිෂ්පාදනයේදී ප්‍රධාන වශයෙන් භාවිතා කරන ක්ෂුද්‍රජීවියා කවුද?", ta: "பாண் மற்றும் எத்தனோல் உற்பத்தியில் முதன்மையாகப் பயன்படும் நுண்ணங்கி எது?" },
+          opts: { en: ["Lactobacillus", "Saccharomyces cerevisiae (Yeast)", "Rhizobium", "Penicillium"], si: ["ලැක්ටොබැසිලස්", "සැකරොමයිසිස් සෙරෙවිසියේ (යීස්ට්)", "රයිසෝබියම්", "පෙනිසිලියම්"], ta: ["லாக்டோபேசிலஸ்", "சக்காரோமைசஸ் செரிவிசியே (ஈஸ்ட்)", "ரைசோபியம்", "பெனிசிலியம்"] },
+          ans: 1,
+          sol: { en: "Yeast (Saccharomyces cerevisiae) performs anaerobic fermentation producing CO2 (raises dough) and ethanol.", si: "යීස්ට් නිර්වායු පැසවීම මගින් CO2 සහ එතනෝල් නිපදවයි.", ta: "ஈஸ்ட் காற்றின்றிய நொதித்தல் மூலம் CO2 மற்றும் எத்தனோலை உருவாக்குகிறது." },
+          tip: { en: "Yeast = Bakery & Brewery.", si: "යීස්ට් = බේකරි සහ පැසවීම.", ta: "ஈஸ்ட் = பேக்கரி மற்றும் நொதித்தல்." },
+          ex: { en: "Making Sri Lankan hoppers (Appa) and bakery bread.", si: "ආප්ප සහ පාන් සෑදීමේදී පිටි පිපීම.", ta: "ஆப்பம் மற்றும் பாண் தயாரிப்பு." }
+        }
+      ],
+      ET: [
+        {
+          id: "et_c1", unit: "7. Automobile Technology",
+          q: { en: "What is the correct order of strokes in a 4-stroke internal combustion engine?", si: "සිව්පහර අභ්‍යන්තර දහන එන්ජිමක පහරවල් සිදුවන නිවැරදි පිළිවෙල කුමක්ද?", ta: "நான்கு வீச்சு உள் எரி இயந்திரத்தின் சரியான வரிசை எது?" },
+          opts: { en: ["Intake -> Compression -> Power -> Exhaust", "Compression -> Intake -> Power -> Exhaust", "Intake -> Power -> Compression -> Exhaust", "Power -> Exhaust -> Intake -> Compression"], si: ["චූෂණ -> සම්පීඩන -> බල -> පිටාර", "සම්පීඩන -> චූෂණ -> බල -> පිටාර", "චූෂණ -> බල -> සම්පීඩන -> පිටාර", "බල -> පිටාර -> චූෂණ -> සම්පීඩන"], ta: ["உள்ளிழுப்பு -> அமுக்கம் -> வலு -> வெளியேற்றல்", "அமுக்கம் -> உள்ளிழுப்பு -> வலு -> வெளியேற்றல்", "உள்ளிழுப்பு -> வலு -> அமுக்கம் -> வெளியேற்றல்", "வலு -> வெளியேற்றல் -> உள்ளிழுப்பு -> அமுக்கம்"] },
+          ans: 0,
+          sol: { en: "The 4 strokes are Intake (suction), Compression, Power (expansion), and Exhaust.", si: "චූෂණ, සම්පීඩන, බල සහ පිටාර පහරවල් පිළිවෙලින් සිදුවේ.", ta: "உள்ளிழுப்பு, அமுக்கம், வலு, வெளியேற்றல் என்பதே சரியான வரிசை." },
+          tip: { en: "Remember: Suck, Squeeze, Bang, Blow!", si: "මතක තබා ගන්න: චූ - ස - බ - පි.", ta: "நினைவில் கொள்க: உ - அ - வ - வெ." },
+          ex: { en: "Standard petrol car and motorcycle engines in Sri Lanka.", si: "මෝටර් රථ සහ යතුරුපැදි එන්ජින්.", ta: "கார் மற்றும் மோட்டார் சைக்கிள் இயந்திரங்கள்." }
+        },
+        {
+          id: "et_c2", unit: "9. Workplace Safety & Standards",
+          q: { en: "Which device protects humans from electric shock by detecting earth leakage current?", si: "භූ කාන්දු ධාරාවක් හඳුනාගෙන මිනිසුන් විදුලි සැර වැදීමෙන් ආරක්ෂා කරන උපකරණය කුමක්ද?", ta: "புவி கசிவு மின்னோட்டத்தைக் கண்டறிந்து மின் அதிர்ச்சியிலிருந்து பாதுகாக்கும் சாதனம் எது?" },
+          opts: { en: ["MCB", "RCCB / Trip Switch", "Main Isolator", "Energy Meter"], si: ["MCB", "RCCB / ට්‍රිප් ස්විචය", "ප්‍රධාන ස්විචය", "විදුලි මීටරය"], ta: ["MCB", "RCCB / டிரிப் சுவிட்ச்", "பிரதான சுவிட்ச்", "மின்மானி"] },
+          ans: 1,
+          sol: { en: "RCCB (Residual Current Circuit Breaker) trips within milliseconds when earth leakage exceeds 30 mA.", si: "RCCB මගින් 30 mA ඉක්මවන භූ කාන්දුවකදී විදුලිය විසන්ධි කරයි.", ta: "RCCB 30 mA-க்கு மேல் கசிவு ஏற்படும்போது மின்சாரத்தைத் துண்டிக்கும்." },
+          tip: { en: "MCB protects Wires/Equipment; RCCB protects Humans.", si: "MCB = වයර් ආරක්ෂාව; RCCB = මිනිස් ජීවිත ආරක්ෂාව.", ta: "MCB = கம்பி பாதுகாப்பு; RCCB = மனித பாதுகாப்பு." },
+          ex: { en: "Domestic wiring distribution board in Sri Lankan homes.", si: "නිවසේ විදුලි පුවරුවේ ඇති ට්‍රිප් ස්විචය.", ta: "வீட்டு மின் விநியோகப் பலகையில் உள்ள டிரிப் சுவிட்ச்." }
+        }
+      ],
+      BST: [
+        {
+          id: "bst_c1", unit: "2. Soil Science, pH & Fertilizers",
+          q: { en: "Which Great Soil Group is most dominant in the Dry Zone of Sri Lanka?", si: "ශ්‍රී ලංකාවේ වියළි කලාපයේ වඩාත්ම ප්‍රමුඛ ප්‍රධාන පස් කාණ්ඩය කුමක්ද?", ta: "இலங்கையின் உலர் வலயத்தில் அதிகம் காணப்படும் மண் வகை எது?" },
+          opts: { en: ["Reddish Brown Earth (RBE)", "Red Yellow Podzolic (RYP)", "Bog & Half Bog Soil", "Latosols"], si: ["රතු දුඹුරු පස (RBE)", "රතු කහ පොඩ්සොලික් පස (RYP)", "වගුරු පස", "ලැටසෝල් පස"], ta: ["செங்கபில மண் (RBE)", "செம்மஞ்சள் பொட்சோலிக் (RYP)", "சதுப்பு நில மண்", "லாடோசோல்"] },
+          ans: 0,
+          sol: { en: "Reddish Brown Earth (RBE) covers the largest extent of Sri Lanka's Dry Zone (Anuradhapura, Polonnaruwa).", si: "රතු දුඹුරු පස (RBE) වියළි කලාපයේ ප්‍රධානතම පස් වර්ගයයි.", ta: "செங்கபில மண் (RBE) இலங்கையின் உலர் வலயத்தில் அதிகம் உள்ளது." },
+          tip: { en: "Dry Zone = RBE; Wet Zone = RYP.", si: "වියළි කලාපය = RBE; තෙත් කලාපය = RYP.", ta: "உலர் வலயம் = RBE; ஈர வலயம் = RYP." },
+          ex: { en: "Upland cultivation of maize, chilli, and onions in Anuradhapura.", si: "අනුරාධපුරයේ බඩඉරිඟු සහ මිරිස් වගාව.", ta: "அனுராதபுரத்தில் சோளம் மற்றும் மிளகாய் செய்கை." }
+        },
+        {
+          id: "bst_c2", unit: "4. Food Preservation & Moisture %",
+          q: { en: "What is the standard temperature and time for HTST (High Temperature Short Time) milk pasteurization?", si: "HTST කිරි පැස්ටරීකරණය සඳහා සම්මත උෂ්ණත්වය සහ කාලය කුමක්ද?", ta: "HTST பால் பாஸ்ச்சரைசேஷனுக்கான தரநிலை வெப்பநிலை மற்றும் நேரம் எது?" },
+          opts: { en: ["63°C for 30 min", "72°C for 15 seconds", "100°C for 10 min", "135°C for 2 seconds"], si: ["63°C විනාඩි 30", "72°C තත්පර 15", "100°C විනාඩි 10", "135°C තත්පර 2"], ta: ["63°C 30 நிமிடம்", "72°C 15 வினாடிகள்", "100°C 10 நிமிடம்", "135°C 2 வினாடிகள்"] },
+          ans: 1,
+          sol: { en: "HTST pasteurization heats milk to 72°C for 15 seconds to destroy pathogens while preserving flavor.", si: "HTST ක්‍රමයේදී 72°C උෂ්ණත්වයේ තත්පර 15ක් රත් කරයි.", ta: "HTST முறையில் 72°C இல் 15 வினாடிகள் சூடாக்கப்படும்." },
+          tip: { en: "LTLT = 63°C/30m, HTST = 72°C/15s, UHT = 135°C/2s.", si: "HTST = 72°C තත්පර 15.", ta: "HTST = 72°C / 15 வினாடிகள்." },
+          ex: { en: "Fresh milk packets sold in Sri Lankan supermarkets.", si: "සුපිරි වෙළඳසැල්වල ඇති පැස්ටරීකරණය කළ කිරි.", ta: "பல்பொருள் அங்காடிகளில் விற்கப்படும் பாஸ்ச்சரைஸ் பால்." }
+        }
+      ],
+      ICT: [
+        {
+          id: "ict_c1", unit: "3. Networking, IPv4 & OSI Model",
+          q: { en: "Which layer of the OSI model is responsible for logical addressing (IP) and routing?", si: "තාර්කික ලිපිනකරණය (IP) සහ මාර්ගගත කිරීම (Routing) සිදුකරන OSI ස්තරය කුමක්ද?", ta: "தர்க்க முகவரியிடல் (IP) மற்றும் வழிப்படுத்தலுக்குப் பொறுப்பான OSI அடுக்கு எது?" },
+          opts: { en: ["Data Link Layer (Layer 2)", "Network Layer (Layer 3)", "Transport Layer (Layer 4)", "Session Layer (Layer 5)"], si: ["දත්ත සබැඳි ස්තරය (Layer 2)", "ජාල ස්තරය (Layer 3)", "ප්‍රවාහන ස්තරය (Layer 4)", "සැසි ස්තරය (Layer 5)"], ta: ["தரவு இணைப்பு அடுக்கு (Layer 2)", "வலையமைப்பு அடுக்கு (Layer 3)", "போக்குவரத்து அடுக்கு (Layer 4)", "அமர்வு அடுக்கு (Layer 5)"] },
+          ans: 1,
+          sol: { en: "Layer 3 (Network Layer) handles IP addressing and packet routing via routers.", si: "3 වන ස්තරය වන ජාල ස්තරය (Network Layer) IP ලිපින සහ Routing සිදුකරයි.", ta: "வலையமைப்பு அடுக்கு (Layer 3) IP முகவரியிடலைக் கையாளுகிறது." },
+          tip: { en: "Layer 2 = MAC (Switch), Layer 3 = IP (Router).", si: "Layer 2 = MAC, Layer 3 = IP.", ta: "Layer 2 = MAC, Layer 3 = IP." },
+          ex: { en: "Home Wi-Fi router forwarding packets to Google servers.", si: "නිවසේ රවුටරය හරහා අන්තර්ජාලයට දත්ත යැවීම.", ta: "வீட்டு ரவுட்டர் இணையத்திற்கு தரவு அனுப்புதல்." }
+        },
+        {
+          id: "ict_c2", unit: "5. Database & SQL Queries",
+          q: { en: "Which SQL clause is used to filter rows returned by a SELECT query?", si: "SELECT විමසුමකින් ලැබෙන පේළි පෙරීමට (filter) භාවිතා කරන SQL වගන්තිය කුමක්ද?", ta: "SELECT வினவலில் வரிசைகளை வடிகட்டப் பயன்படும் SQL பிரிவு எது?" },
+          opts: { en: ["ORDER BY", "GROUP BY", "WHERE", "FROM"], si: ["ORDER BY", "GROUP BY", "WHERE", "FROM"], ta: ["ORDER BY", "GROUP BY", "WHERE", "FROM"] },
+          ans: 2,
+          sol: { en: "The WHERE clause filters records based on a specified condition.", si: "WHERE වගන්තිය මගින් කොන්දේසියකට අනුව දත්ත පෙරා ගනී.", ta: "WHERE பிரிவு நிபந்தனையின் அடிப்படையில் தரவை வடிகட்டுகிறது." },
+          tip: { en: "SELECT columns FROM table WHERE condition.", si: "WHERE = කොන්දේසිය අනුව පෙරීම.", ta: "WHERE = நிபந்தனை வடிகட்டல்." },
+          ex: { en: "SELECT * FROM students WHERE stream = 'Tech';", si: "තාක්ෂණවේදය සිසුන් පමණක් තෝරාගැනීම.", ta: "தொழில்நுட்ப மாணவர்களை மட்டும் தேர்ந்தெடுத்தல்." }
+        }
+      ],
+      AGRI: [
+        {
+          id: "agri_c1", unit: "5. Sri Lankan Agro-Ecological Zones",
+          q: { en: "What is the annual rainfall threshold that defines the Wet Zone of Sri Lanka?", si: "ශ්‍රී ලංකාවේ තෙත් කලාපය නිර්වචනය කරන වාර්ෂික වර්ෂාපතන සීමාව කුමක්ද?", ta: "இலங்கையின் ஈர வலயத்தை வரையறுக்கும் வருடாந்த மழைவீழ்ச்சி அளவு யாது?" },
+          opts: { en: ["< 1750 mm", "1750 mm - 2500 mm", "> 2500 mm", "> 5000 mm"], si: ["< 1750 mm", "1750 mm - 2500 mm", "> 2500 mm", "> 5000 mm"], ta: ["< 1750 mm", "1750 mm - 2500 mm", "> 2500 mm", "> 5000 mm"] },
+          ans: 2,
+          sol: { en: "Wet Zone receives > 2500 mm, Intermediate Zone 1750–2500 mm, and Dry Zone < 1750 mm annually.", si: "තෙත් කලාපය > 2500 mm, අතරමැදි 1750-2500 mm, වියළි < 1750 mm.", ta: "ஈர வலயம் > 2500 mm மழைவீழ்ச்சியைப் பெறுகிறது." },
+          tip: { en: "Dry < 1750 < Intermediate < 2500 < Wet.", si: "වියළි < 1750 < අතරමැදි < 2500 < තෙත්.", ta: "உலர் < 1750 < இடை < 2500 < ஈர." },
+          ex: { en: "Tea and rubber plantations in Ratnapura and Kalutara.", si: "රත්නපුර සහ කළුතර තේ සහ රබර් වගාව.", ta: "இரத்தினபுரி மற்றும் களுத்துறை தேயிலை தோட்டங்கள்." }
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 4. PROCEDURAL 1200+ NON-REPEATING QUESTION ENGINE (ALL 5 SUBJECTS)
+    // =========================================================================
+    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function shuffleWithAns(correctVal, distractors) {
+      const unique = [correctVal];
+      for (const d of distractors) {
+        if (!unique.includes(d) && unique.length < 4) unique.push(d);
+      }
+      while (unique.length < 4) unique.push(String(Number(correctVal) + unique.length * 3 || unique.length));
+      // Shuffle
+      for (let i = unique.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [unique[i], unique[j]] = [unique[j], unique[i]];
+      }
+      return { options: unique, correctIndex: unique.indexOf(correctVal) };
+    }
+
+    function svgCircuit(r1, r2, mode = 'series') {
+      if (mode === 'series') {
+        return `<svg viewBox="0 0 320 110" class="w-full max-w-xs h-28" fill="none">
+          <rect x="20" y="20" width="280" height="70" rx="8" stroke="#38bdf8" stroke-width="2.5"/>
+          <rect x="75" y="10" width="55" height="20" rx="4" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+          <text x="102" y="24" fill="#a7f3d0" font-size="11" text-anchor="middle" font-weight="bold">${r1} Ω</text>
+          <rect x="185" y="10" width="55" height="20" rx="4" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+          <text x="212" y="24" fill="#a7f3d0" font-size="11" text-anchor="middle" font-weight="bold">${r2} Ω</text>
+          <text x="160" y="105" fill="#94a3b8" font-size="10" text-anchor="middle">Series Resistor Network</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 320 120" class="w-full max-w-xs h-28" fill="none">
+        <path d="M40 60 H100 M220 60 H280 M100 30 H220 M100 90 H220 M100 30 V90 M220 30 V90" stroke="#38bdf8" stroke-width="2.5"/>
+        <rect x="130" y="20" width="60" height="20" rx="4" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+        <text x="160" y="34" fill="#a7f3d0" font-size="11" text-anchor="middle" font-weight="bold">${r1} Ω</text>
+        <rect x="130" y="80" width="60" height="20" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+        <text x="160" y="94" fill="#fde68a" font-size="11" text-anchor="middle" font-weight="bold">${r2} Ω</text>
+        <text x="160" y="114" fill="#94a3b8" font-size="10" text-anchor="middle">Parallel Resistor Network</text>
+      </svg>`;
+    }
+
+    function svgLogicGate(gate, a, b) {
+      return `<svg viewBox="0 0 280 100" class="w-full max-w-xs h-24" fill="none">
+        <line x1="20" y1="32" x2="90" y2="32" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="20" y1="68" x2="90" y2="68" stroke="#38bdf8" stroke-width="2.5"/>
+        <line x1="185" y1="50" x2="255" y2="50" stroke="#10b981" stroke-width="2.5"/>
+        <rect x="90" y="18" width="95" height="64" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="137" y="55" fill="#fde68a" font-size="15" text-anchor="middle" font-weight="bold">${gate}</text>
+        <text x="35" y="26" fill="#e2e8f0" font-size="12" font-weight="bold">A = ${a}</text>
+        <text x="35" y="86" fill="#e2e8f0" font-size="12" font-weight="bold">B = ${b}</text>
+        <text x="235" y="42" fill="#34d399" font-size="12" font-weight="bold">Q = ?</text>
+      </svg>`;
+    }
+
+    function buildRemedials(lang, concept, correctAns) {
+      const r1 = {
+        en: `Quick Check 1: What is the correct result for this ${concept} problem?`,
+        si: `කෙටි පරීක්ෂාව 1: මෙම ${concept} ගැටලුවේ නිවැරදි පිළිතුර කුමක්ද?`,
+        ta: `விரைவு சோதனை 1: இந்த ${concept} கணக்கின் சரியான விடை எது?`
+      }[lang];
+      return [
+        { q: r1, options: [correctAns, "0", "Not applicable", "Cannot be determined"], ans: 0 },
+        { q: lang === 'si' ? "පරීක්ෂාව 2: සූත්‍රය නිවැරදිව ආදේශ කිරීම වැදගත්ද?" : lang === 'ta' ? "சோதனை 2: சூத்திரத்தை சரியாகப் பிரதியிடுவது முக்கியமா?" : "Quick Check 2: Should you always check SI units before calculating?", options: ["Yes / ඔව් / ஆம்", "No / නැත / இல்லை"], ans: 0 },
+        { q: lang === 'si' ? "පරීක්ෂාව 3: දැන් මෙම සංකල්පය පැහැදිලිද?" : lang === 'ta' ? "சோதனை 3: இப்போது இந்தக் கருத்து தெளிவாக உள்ளதா?" : "Quick Check 3: Ready to apply this formula in the A/L exam?", options: ["Yes, mastered!", "Need more practice"], ans: 0 }
+      ];
+    }
+
+    // Procedural Generator Dispatcher (Produces 1200+ unique combinations per subject)
+    function generateProceduralQuestion(subject, lang) {
+      if (subject === 'SFT') {
+        const type = randInt(0, 4);
+        if (type === 0) { // Ohm's Law & Power
+          const I = randInt(2, 15), R = randInt(4, 30), V = I * R;
+          const { options, correctIndex } = shuffleWithAns(`${V} V`, [`${V + R} V`, `${Math.max(1, V - I)} V`, `${I + R} V`]);
+          return {
+            hash: `sft_ohm_${I}_${R}`, unit: "3. Electricity & Ohm's Law",
+            question: { en: `A current of ${I} A flows through a ${R} Ω resistor. Calculate the potential difference (V) across it.`, si: `${R} Ω ප්‍රතිරෝධකයක් හරහා ${I} A ධාරාවක් ගලා යයි. ඒ හරහා විභව අන්තරය (V) කොපමණද?`, ta: `${R} Ω தடையின் ஊடாக ${I} A மின்னோட்டம் பாய்கிறது. அதன் குறுக்கே உள்ள அழுத்த வேறுபாடு (V) யாது?` }[lang],
+            svgDiagram: svgCircuit(R, 0, 'series').replace('0 Ω', `${I} A`),
+            options, correctIndex,
+            solution: `V = I × R = ${I} × ${R} = ${V} V`,
+            memoryTip: { en: "Use the V-I-R triangle: V = I × R.", si: "V = I × R සූත්‍රය මතක තබාගන්න.", ta: "V = I × R சூத்திரத்தைப் பயன்படுத்தவும்." }[lang],
+            realWorldExample: { en: "Calculating voltage drop in Sri Lankan household appliances.", si: "නිවසේ විදුලි උපකරණවල වෝල්ටීයතාව ගණනය කිරීම.", ta: "வீட்டு மின்சாதனங்களின் மின்னழுத்தத்தைக் கணக்கிடுதல்." }[lang],
+            remedialMcqs: buildRemedials(lang, "Ohm's Law", `${V} V`)
+          };
+        }
+        if (type === 1) { // Kinematics v = u + at
+          const u = randInt(2, 20), a = randInt(2, 8), tm = randInt(3, 12), v = u + a * tm;
+          const { options, correctIndex } = shuffleWithAns(`${v} m/s`, [`${u + a + tm} m/s`, `${v + a} m/s`, `${a * tm} m/s`]);
+          return {
+            hash: `sft_kin_${u}_${a}_${tm}`, unit: "2. Force, Kinematics & Work",
+            question: { en: `An object starts with initial velocity ${u} m/s and accelerates uniformly at ${a} m/s² for ${tm} s. Find its final velocity.`, si: `වස්තුවක් ${u} m/s ආරම්භක ප්‍රවේගයෙන් ${a} m/s² ත්වරණයකින් ${tm} s ක් ගමන් කරයි. අවසාන ප්‍රවේගය කීයද?`, ta: `ஒரு பொருள் ${u} m/s ஆரம்ப வேகத்துடன் ${a} m/s² முடுக்கத்தில் ${tm} s பயணிக்கிறது. இறுதி வேகம் யாது?` }[lang],
+            svgDiagram: "", options, correctIndex,
+            solution: `v = u + at = ${u} + (${a} × ${tm}) = ${v} m/s`,
+            memoryTip: { en: "v = u + at (Final = Initial + acceleration × time).", si: "v = u + at චලිත සමීකරණය.", ta: "v = u + at இயக்கச் சமன்பாடு." }[lang],
+            realWorldExample: { en: "A train accelerating from Fort railway station.", si: "කොටුව දුම්රිය ස්ථානයෙන් පිටත්වන දුම්රියක්.", ta: "புகையிரத நிலையத்திலிருந்து புறப்படும் ரயில்." }[lang],
+            remedialMcqs: buildRemedials(lang, "Kinematics", `${v} m/s`)
+          };
+        }
+        if (type === 2) { // Heat Q = mcΔT
+          const m = randInt(1, 6), c = 4200, dt = randInt(5, 30), Q = (m * c * dt) / 1000;
+          const { options, correctIndex } = shuffleWithAns(`${Q} kJ`, [`${Q + 42} kJ`, `${Math.round(Q / 2)} kJ`, `${Q * 2} kJ`]);
+          return {
+            hash: `sft_heat_${m}_${dt}`, unit: "4. Heat & Specific Heat Capacity",
+            question: { en: `Calculate the heat energy required to raise the temperature of ${m} kg of water (c = 4200 J/kg°C) by ${dt}°C.`, si: `ජලය ${m} kg ක උෂ්ණත්වය ${dt}°C කින් ඉහළ නැංවීමට අවශ්‍ය තාපය කීයද? (c = 4200 J/kg°C)`, ta: `${m} kg நீரின் வெப்பநிலையை ${dt}°C உயர்த்தத் தேவையான வெப்பம் யாது? (c = 4200 J/kg°C)` }[lang],
+            svgDiagram: "", options, correctIndex,
+            solution: `Q = m c ΔT = ${m} × 4200 × ${dt} = ${Q * 1000} J = ${Q} kJ`,
+            memoryTip: { en: "Q = mcΔT, divide Joules by 1000 for kJ.", si: "Q = mcΔT (ජූල් 1000න් බෙදා kJ කරන්න).", ta: "Q = mcΔT (1000 ஆல் வகுத்து kJ ஆக்கவும்)." }[lang],
+            realWorldExample: { en: "Boiling water in an electric kettle.", si: "විදුලි කේතලයකින් ජලය රත් කිරීම.", ta: "மின் கெட்டிலில் நீரைக் கொதிக்க வைத்தல்." }[lang],
+            remedialMcqs: buildRemedials(lang, "Heat Capacity", `${Q} kJ`)
+          };
+        }
+        if (type === 3) { // Work W = F * d
+          const F = randInt(10, 80), d = randInt(2, 15), W = F * d;
+          const { options, correctIndex } = shuffleWithAns(`${W} J`, [`${W + F} J`, `${F + d} J`, `${W - d} J`]);
+          return {
+            hash: `sft_work_${F}_${d}`, unit: "2. Force, Kinematics & Work",
+            question: { en: `A constant force of ${F} N moves a crate ${d} m in the direction of the force. Calculate the work done.`, si: `${F} N බලයක් යොදා පෙට්ටියක් බලයේ දිශාවට ${d} m ක් ගෙන යයි. කළ කාර්යය කොපමණද?`, ta: `${F} N விசை ஒரு பெட்டியை ${d} m நகர்த்துகிறது. செய்யப்பட்ட வேலை யாது?` }[lang],
+            svgDiagram: "", options, correctIndex,
+            solution: `W = F × d = ${F} × ${d} = ${W} J`,
+            memoryTip: { en: "Work (J) = Force (N) × Distance (m).", si: "කාර්යය = බලය × විස්ථාපනය.", ta: "வேலை = விசை × இடப்பெயர்ச்சி." }[lang],
+            realWorldExample: { en: "Lifting cement bags at a construction site.", si: "ඉදිකිරීම් භූමියක සිමෙන්ති මලු එසවීම.", ta: "கட்டுமான தளத்தில் சிமென்ட் மூட்டைகளைத் தூக்குதல்." }[lang],
+            remedialMcqs: buildRemedials(lang, "Work Done", `${W} J`)
+          };
+        }
+        // Statistics Mean
+        const a = randInt(10, 30), b = randInt(12, 35), c = randInt(14, 40), d = (Math.ceil((a + b + c) / 4) * 4) - (a + b + c) + 12;
+        const mean = (a + b + c + d) / 4;
+        const { options, correctIndex } = shuffleWithAns(`${mean}`, [`${mean + 2}`, `${mean - 2}`, `${mean + 4}`]);
+        return {
+          hash: `sft_stat_${a}_${b}_${c}_${d}`, unit: "7. Descriptive Statistics & Math",
+          question: { en: `Find the arithmetic mean of the data set: ${a}, ${b}, ${c}, ${d}.`, si: `${a}, ${b}, ${c}, ${d} යන දත්ත කුලකයේ මධ්‍යන්‍යය සොයන්න.`, ta: `${a}, ${b}, ${c}, ${d} ஆகிய தரவுகளின் இடை (Mean) யாது?` }[lang],
+          svgDiagram: "", options, correctIndex,
+          solution: `Mean = (${a} + ${b} + ${c} + ${d}) / 4 = ${mean}`,
+          memoryTip: { en: "Mean = Sum of all values ÷ Total count.", si: "මධ්‍යන්‍යය = මුළු එකතුව ÷ දත්ත ගණන.", ta: "இடை = மொத்த கூட்டுத்தொகை ÷ எண்ணிக்கை." }[lang],
+          realWorldExample: { en: "Calculating average A/L term test marks.", si: "වාර විභාග ලකුණු වල සාමාන්‍යය සෙවීම.", ta: "தவணைப் பரீட்சை சராசரி மதிப்பெண் கணக்கிடுதல்." }[lang],
+          remedialMcqs: buildRemedials(lang, "Statistics Mean", `${mean}`)
+        };
+      }
+
+      if (subject === 'ET') {
+        const type = randInt(0, 3);
+        if (type === 0) { // Series or Parallel Resistors
+          const isSeries = randInt(0, 1) === 0;
+          const r1 = isSeries ? randInt(5, 45) : [6, 12, 20, 30][randInt(0, 3)];
+          const r2 = isSeries ? randInt(5, 45) : [6, 12, 20, 30][randInt(0, 3)];
+          const req = isSeries ? r1 + r2 : Number(((r1 * r2) / (r1 + r2)).toFixed(2));
+          const { options, correctIndex } = shuffleWithAns(`${req} Ω`, [`${req + 4} Ω`, `${Math.abs(r1 - r2) || 2} Ω`, `${isSeries ? Math.round((r1 * r2) / (r1 + r2)) : r1 + r2} Ω`]);
+          return {
+            hash: `et_res_${isSeries}_${r1}_${r2}`, unit: "1. Electrical Circuits (Series/Parallel)",
+            question: { en: `Two resistors of ${r1} Ω and ${r2} Ω are connected in ${isSeries ? 'series' : 'parallel'}. Find the equivalent resistance.`, si: `${r1} Ω සහ ${r2} Ω ප්‍රතිරෝධක දෙකක් ${isSeries ? 'ශ්‍රේණිගතව' : 'සමාන්තරගතව'} සම්බන්ධ කර ඇත. සමක ප්‍රතිරෝධය කීයද?`, ta: `${r1} Ω மற்றும் ${r2} Ω ஆகிய இரு தடைகள் ${isSeries ? 'தொடராக' : 'சமாந்தரமாக'} இணைக்கப்பட்டுள்ளன. சமவலுத் தடை யாது?` }[lang],
+            svgDiagram: svgCircuit(r1, r2, isSeries ? 'series' : 'parallel'), options, correctIndex,
+            solution: isSeries ? `R_eq = R1 + R2 = ${r1} + ${r2} = ${req} Ω` : `R_eq = (R1×R2)/(R1+R2) = ${req} Ω`,
+            memoryTip: { en: "Series adds up; Parallel is always smaller than the smallest resistor.", si: "ශ්‍රේණිගත = එකතුව; සමාන්තරගත = ගුණිතය / එකතුව.", ta: "தொடர் = கூட்டுத்தொகை; சமாந்தரம் = (R1×R2)/(R1+R2)." }[lang],
+            realWorldExample: { en: "Household lighting circuits are wired in parallel.", si: "නිවසේ විදුලි පහන් සමාන්තරගතව සම්බන්ධ කරයි.", ta: "வீட்டு மின் விளக்குகள் சமாந்தரமாக இணைக்கப்படுகின்றன." }[lang],
+            remedialMcqs: buildRemedials(lang, "Resistors", `${req} Ω`)
+          };
+        }
+        if (type === 1) { // Gear Ratio & RPM
+          const t1 = randInt(10, 30), t2 = t1 * randInt(2, 4), n1 = randInt(4, 12) * 100;
+          const n2 = Math.round((n1 * t1) / t2);
+          const { options, correctIndex } = shuffleWithAns(`${n2} RPM`, [`${n2 * 2} RPM`, `${n1} RPM`, `${Math.round(n2 / 2)} RPM`]);
+          return {
+            hash: `et_gear_${t1}_${t2}_${n1}`, unit: "3. Gear Ratio & Power Transmission",
+            question: { en: `A driver gear with ${t1} teeth rotates at ${n1} RPM and drives a gear with ${t2} teeth. Find the speed of the driven gear.`, si: `දත් ${t1} ක් ඇති එළවුම් ගියරයක් ${n1} RPM වේගයෙන් කැරකෙමින් දත් ${t2} ක ගියරයක් කරකවයි. දෙවන ගියරයේ වේගය කීයද?`, ta: `${t1} பற்கள் கொண்ட இயக்கும் கியர் ${n1} RPM இல் சுழன்று ${t2} பற்கள் கொண்ட கியரை இயக்குகிறது. இரண்டாவது கியரின் வேகம் யாது?` }[lang],
+            svgDiagram: "", options, correctIndex,
+            solution: `N1 × T1 = N2 × T2 => N2 = (${n1} × ${t1}) / ${t2} = ${n2} RPM`,
+            memoryTip: { en: "Bigger gear turns slower: N1·T1 = N2·T2.", si: "විශාල ගියරය සෙමින් කැරකේ: N1·T1 = N2·T2.", ta: "பெரிய கியர் மெதுவாகச் சுழலும்: N1·T1 = N2·T2." }[lang],
+            realWorldExample: { en: "Automobile gearbox & lathe machine headstock.", si: "මෝටර් රථ ගියර් පෙට්ටිය සහ ලේත් යන්ත්‍රය.", ta: "வாகன கியர்பாக்ஸ் மற்றும் லேத் இயந்திரம்." }[lang],
+            remedialMcqs: buildRemedials(lang, "Gear Ratio", `${n2} RPM`)
+          };
+        }
+        if (type === 2) { // Transformer Vp/Vs = Np/Ns
+          const vp = [120, 200, 230, 240][randInt(0, 3)], ratio = [2, 4, 5, 10][randInt(0, 3)], vs = vp / ratio;
+          const np = ratio * 100, ns = 100;
+          const { options, correctIndex } = shuffleWithAns(`${vs} V`, [`${vs * 2} V`, `${vp * ratio} V`, `${vs + 10} V`]);
+          return {
+            hash: `et_trans_${vp}_${ratio}`, unit: "4. Transformers & AC Circuits",
+            question: { en: `An ideal transformer has ${np} primary turns and ${ns} secondary turns. If primary voltage is ${vp} V, find the secondary voltage.`, si: `පරිණාමකයක ප්‍රාථමික පොටවල් ${np} ක් සහ ද්විතීයික පොටවල් ${ns} ක් ඇත. ප්‍රාථමික වෝල්ටීයතාව ${vp} V නම් ද්විතීයික වෝල්ටීයතාව කීයද?`, ta: `ஒரு மின்மாற்றியில் முதன்மைச் சுற்றுகள் ${np}, துணைச் சுற்றுகள் ${ns}. முதன்மை மின்னழுத்தம் ${vp} V எனின் துணை மின்னழுத்தம் யாது?` }[lang],
+            svgDiagram: "", options, correctIndex,
+            solution: `Vs = Vp × (Ns / Np) = ${vp} × (${ns}/${np}) = ${vs} V`,
+            memoryTip: { en: "Voltage is directly proportional to number of turns.", si: "වෝල්ටීයතාව පොටවල් ගණනට අනුලෝමව සමානුපාතික වේ.", ta: "மின்னழுத்தம் சுற்றுகளின் எண்ணிக்கைக்கு நேர்விகித சமன்." }[lang],
+            realWorldExample: { en: "CEB step-down distribution transformers in Sri Lanka.", si: "ලංකා විදුලිබල මණ්ඩලයේ ට්‍රාන්ස්ෆෝමර්.", ta: "இலங்கை மின்சார சபையின் மின்மாற்றிகள்." }[lang],
+            remedialMcqs: buildRemedials(lang, "Transformer", `${vs} V`)
+          };
+        }
+        // Stress = F / A
+        const F = randInt(20, 100), A = randInt(2, 10), stress = Number((F / A).toFixed(1));
+        const { options, correctIndex } = shuffleWithAns(`${stress} N/mm²`, [`${stress * 2} N/mm²`, `${F * A} N/mm²`, `${stress + 5} N/mm²`]);
+        return {
+          hash: `et_str_${F}_${A}`, unit: "2. Mechanical Stress & Strain",
+          question: { en: `A tensile force of ${F} N acts on a rod of cross-sectional area ${A} mm². Calculate the mechanical stress.`, si: `${A} mm² හරස්කඩ වර්ගඵලයක් ඇති දණ්ඩක් මත ${F} N ආතති බලයක් ක්‍රියා කරයි. ආතතිය (Stress) කොපමණද?`, ta: `${A} mm² குறுக்குவெட்டுப் பரப்புடைய கம்பியில் ${F} N இழுவிசை செயல்படுகிறது. தகைப்பு (Stress) யாது?` }[lang],
+          svgDiagram: "", options, correctIndex,
+          solution: `Stress (σ) = F / A = ${F} / ${A} = ${stress} N/mm²`,
+          memoryTip: { en: "Stress = Force ÷ Area (same as Pressure).", si: "ආතතිය = බලය ÷ වර්ගඵලය.", ta: "தகைப்பு = விசை ÷ பரப்பளவு." }[lang],
+          realWorldExample: { en: "Steel reinforcement bars in reinforced concrete beams.", si: "කොන්ක්‍රීට් බාල්කවල යකඩ කම්බි.", ta: "கான்கிரீட் தூண்களில் உள்ள இரும்புக் கம்பிகள்." }[lang],
+          remedialMcqs: buildRemedials(lang, "Stress", `${stress} N/mm²`)
+        };
+      }
+
+      if (subject === 'ICT') {
+        const type = randInt(0, 3);
+        if (type === 0) { // Binary <-> Decimal
+          const dec = randInt(10, 127), bin = dec.toString(2);
+          const { options, correctIndex } = shuffleWithAns(bin, [(dec + 1).toString(2), (dec - 1).toString(2), (dec + 2).toString(2)]);
+          return {
+            hash: `ict_bin_${dec}`, unit: "1. Number Systems & Binary/Hex",
+            question: { en: `Convert the decimal number ${dec}₁₀ into its Binary (Base 2) equivalent.`, si: `${dec}₁₀ යන දශමය සංඛ්‍යාව ද්විමය (Binary) සංඛ්‍යාවක් බවට පරිවර්තනය කරන්න.`, ta: `${dec}₁₀ என்ற தசம எண்ணை இரும (Binary) எண்ணாக மாற்றுக.` }[lang],
+            svgDiagram: "", options, correctIndex,
+            solution: `Divide ${dec} repeatedly by 2 and read remainders bottom-up => ${bin}₂`,
+            memoryTip: { en: "Use place values: 64, 32, 16, 8, 4, 2, 1.", si: "ස්ථානීය අගයන්: 64, 32, 16, 8, 4, 2, 1.", ta: "இடமதிப்புகள்: 64, 32, 16, 8, 4, 2, 1." }[lang],
+            realWorldExample: { en: "CPU registers store all numbers in binary.", si: "පරිගණක CPU තුළ දත්ත ගබඩා වන්නේ ද්විමය ලෙසයි.", ta: "கணினி CPU தரவுகளை இரும வடிவில் சேமிக்கிறது." }[lang],
+            remedialMcqs: buildRemedials(lang, "Binary Conversion", bin)
+          };
+        }
+        if (type === 1) { // Logic Gates with SVG
+          const gates = ['AND', 'OR', 'NAND', 'NOR', 'XOR'];
+          const gate = gates[randInt(0, gates.length - 1)], a = randInt(0, 1), b = randInt(0, 1);
+          const calc = { AND: a & b, OR: a | b, NAND: (a & b) ? 0 : 1, NOR: (a | b) ? 0 : 1, XOR: a ^ b }[gate];
+          return {
+            hash: `ict_gate_${gate}_${a}_${b}`, unit: "2. Logic Gates & Boolean Algebra",
+            question: { en: `What is the output Q of the ${gate} gate shown below when A = ${a} and B = ${b}?`, si: `පහත දැක්වෙන ${gate} ද්වාරයට A = ${a} සහ B = ${b} ආදාන ලබා දුන් විට ප්‍රතිදානය Q කුමක්ද?`, ta: `கீழே உள்ள ${gate} வாயிலுக்கு A = ${a}, B = ${b} எனில் வெளியீடு Q யாது?` }[lang],
+            svgDiagram: svgLogicGate(gate, a, b),
+            options: ["0", "1", "A", "Undefined"], correctIndex: calc,
+            solution: `${a} ${gate} ${b} = ${calc}`,
+            memoryTip: { en: "XOR = 1 only when inputs differ; NAND = opposite of AND.", si: "XOR = ආදාන වෙනස් නම් 1; NAND = AND හි ප්‍රතිවිරුද්ධය.", ta: "XOR = உள்ளீடுகள் வேறுபட்டால் 1." }[lang],
+            realWorldExample: { en: "Digital alarm circuits and ALU inside processors.", si: "ඩිජිටල් ආරක්ෂක පද්ධති සහ ALU.", ta: "டிஜிட்டல் எச்சரிக்கை அமைப்புகள் மற்றும் ALU." }[lang],
+            remedialMcqs: buildRemedials(lang, "Logic Gates", String(calc))
+          };
+        }
+        if (type === 2) { // Python Output Tracing
+          const x = randInt(3, 12), y = randInt(2, 6), ans = (x % y) + x;
+          const { options, correctIndex } = shuffleWithAns(String(ans), [String(x + y), String(x * y), String(ans + 1)]);
+          return {
+            hash: `ict_py_${x}_${y}`, unit: "4. Python Programming & Tracing",
+            question: { en: `What is the output of: x = ${x}; y = ${y}; print((x % y) + x)`, si: `මෙම Python කේතයේ ප්‍රතිදානය කුමක්ද? x = ${x}; y = ${y}; print((x % y) + x)`, ta: `இந்த Python குறியீட்டின் வெளியீடு யாது? x = ${x}; y = ${y}; print((x % y) + x)` }[lang],
+            svgDiagram: "", options, correctIndex,
+            solution: `${x} % ${y} = ${x % y}, then ${x % y} + ${x} = ${ans}`,
+            memoryTip: { en: "% is the Modulus operator (gives the remainder).", si: "% මගින් බෙදීමේ ශේෂය (Remainder) ලබා දේ.", ta: "% என்பது மீதியை (Remainder) தரும்." }[lang],
+            realWorldExample: { en: "Checking if a number is even or odd in Python.", si: "සංඛ්‍යාවක් ඉරට්ටේද ඔත්තේද පරීක්ෂා කිරීම.", ta: "எண் இரட்டையா ஒற்றையா எனச் சோதித்தல்." }[lang],
+            remedialMcqs: buildRemedials(lang, "Python Tracing", String(ans))
+          };
+        }
+        // Storage Conversion
+        const gb = randInt(2, 16), mb = gb * 1024;
+        const { options, correctIndex } = shuffleWithAns(`${mb} MB`, [`${gb * 1000} MB`, `${gb * 512} MB`, `${mb + 1024} MB`]);
+        return {
+          hash: `ict_mem_${gb}`, unit: "6. Data Storage & Representation",
+          question: { en: `How many Megabytes (MB) are equal to ${gb} Gigabytes (GB) in binary storage?`, si: `ද්විමය ගබඩාකරණයේදී ${gb} GB යනු මෙගාබයිට් (MB) කීයද?`, ta: `இரும சேமிப்பகத்தில் ${gb} GB என்பது எத்தனை மெகாபைட் (MB) ஆகும்?` }[lang],
+          svgDiagram: "", options, correctIndex,
+          solution: `1 GB = 1024 MB => ${gb} × 1024 = ${mb} MB`,
+          memoryTip: { en: "1 KB = 1024 B, 1 MB = 1024 KB, 1 GB = 1024 MB.", si: "1 GB = 1024 MB.", ta: "1 GB = 1024 MB." }[lang],
+          realWorldExample: { en: "USB flash drive and smartphone RAM capacity.", si: "USB පෙන් ඩ්‍රයිව් සහ දුරකථන RAM ධාරිතාව.", ta: "USB மற்றும் ஸ்மார்ட்போன் RAM திறன்." }[lang],
+          remedialMcqs: buildRemedials(lang, "Storage Units", `${mb} MB`)
+        };
+      }
+
+      if (subject === 'BST') {
+        const type = randInt(0, 2);
+        if (type === 0) { // Seed Germination %
+          const total = [50, 100, 200][randInt(0, 2)], germ = Math.round(total * (randInt(65, 95) / 100));
+          const pct = Math.round((germ / total) * 100);
+          const { options, correctIndex } = shuffleWithAns(`${pct}%`, [`${pct - 5}%`, `${Math.min(100, pct + 5)}%`, `${pct - 10}%`]);
+          return {
+            hash: `bst_germ_${total}_${germ}`, unit: "1. Seed Germination & Propagation",
+            question: { en: `In a seed viability test, ${germ} out of ${total} paddy seeds germinated. Calculate the Germination Percentage.`, si: `බීජ ප්‍රරෝහණ පරීක්ෂණයකදී වී බීජ ${total} කින් ${germ} ක් පැළ විය. ප්‍රරෝහණ ප්‍රතිශතය කීයද?`, ta: `விதை முளைப்புச் சோதனையில் ${total} நெல் விதைகளில் ${germ} முளைத்தன. முளைப்பு வீதம் யாது?` }[lang],
+            svgDiagram: "", options, correctIndex,
+            solution: `Germination % = (${germ} / ${total}) × 100 = ${pct}%`,
+            memoryTip: { en: "Certified paddy seeds in SL require ≥ 85% germination.", si: "සහතික කළ වී බීජ සඳහා ප්‍රරෝහණය 85% ට වැඩි විය යුතුය.", ta: "சான்றளிக்கப்பட்ட விதைகளுக்கு ≥ 85% முளைப்பு தேவை." }[lang],
+            realWorldExample: { en: "Department of Agriculture seed testing labs.", si: "කෘෂිකර්ම දෙපාර්තමේන්තුවේ බීජ පරීක්ෂණාගාර.", ta: "விவசாயத் திணைக்கள விதைப் பரிசோதனை." }[lang],
+            remedialMcqs: buildRemedials(lang, "Germination %", `${pct}%`)
+          };
+        }
+        if (type === 1) { // Moisture Content % (Wet basis)
+          const wet = randInt(20, 100) * 5, dry = Math.round(wet * (randInt(60, 85) / 100));
+          const mc = Number((((wet - dry) / wet) * 100).toFixed(1));
+          const { options, correctIndex } = shuffleWithAns(`${mc}%`, [`${(mc + 5).toFixed(1)}%`, `${Math.max(1, mc - 4).toFixed(1)}%`, `${(100 - mc).toFixed(1)}%`]);
+          return {
+            hash: `bst_mc_${wet}_${dry}`, unit: "4. Food Preservation & Moisture %",
+            question: { en: `A food sample weighs ${wet} g initially and ${dry} g after oven drying. Calculate its Moisture Content % (wet basis).`, si: `ආහාර සාම්පලයක තෙත බර ${wet} g ද, වියළි බර ${dry} g ද වේ. තෙතමන ප්‍රතිශතය (තෙත පදනම) කීයද?`, ta: `ஒரு உணவு மாதிரியின் ஈர எடை ${wet} g, உலர் எடை ${dry} g. ஈரப்பதன் % (ஈர அடிப்படை) யாது?` }[lang],
+            svgDiagram: "", options, correctIndex,
+            solution: `MC% = ((${wet} - ${dry}) / ${wet}) × 100 = ${mc}%`,
+            memoryTip: { en: "Wet basis divides by Initial Wet Weight.", si: "තෙත පදනම = (බර අඩුවීම / ආරම්භක බර) × 100.", ta: "ஈர அடிப்படை = ((ஈர - உலர்) / ஈர) × 100." }[lang],
+            realWorldExample: { en: "Drying paddy to 14% moisture before milling.", si: "වී කෙටීමට පෙර තෙතමනය 14% දක්වා වියළීම.", ta: "நெல்லை அரைப்பதற்கு முன் 14% ஈரப்பதத்திற்கு உலர்த்துதல்." }[lang],
+            remedialMcqs: buildRemedials(lang, "Moisture %", `${mc}%`)
+          };
+        }
+        // Plant Population per Hectare
+        const r = [0.5, 1, 2][randInt(0, 2)], c = [0.5, 1, 2][randInt(0, 2)];
+        const pop = Math.round(10000 / (r * c));
+        const { options, correctIndex } = shuffleWithAns(`${pop.toLocaleString()} plants`, [`${(pop / 2).toLocaleString()} plants`, `${(pop * 2).toLocaleString()} plants`, `${(pop + 1000).toLocaleString()} plants`]);
+        return {
+          hash: `bst_pop_${r}_${c}`, unit: "3. Crop Spacing & Plant Population",
+          question: { en: `Calculate the plant population per hectare (10,000 m²) if crop spacing is ${r} m × ${c} m.`, si: `පැළ පරතරය ${r} m × ${c} m නම් හෙක්ටයාරයකට (10,000 m²) අවශ්‍ය පැළ ගණන කීයද?`, ta: `பயிர் இடைவெளி ${r} m × ${c} m எனின் ஒரு ஹெக்டேருக்கு (10,000 m²) தேவையான தாவர எண்ணிக்கை யாது?` }[lang],
+          svgDiagram: "", options, correctIndex,
+          solution: `Population = 10,000 / (${r} × ${c}) = ${pop.toLocaleString()} plants`,
+          memoryTip: { en: "1 Hectare = 10,000 m². Always convert spacing to meters.", si: "හෙක්ටයාර 1 = 10,000 m².", ta: "1 ஹெக்டேர் = 10,000 m²." }[lang],
+          realWorldExample: { en: "Planning a commercial pineapple or banana farm.", si: "වාණිජ අන්නාසි හෝ කෙසෙල් වගාවක් සැලසුම් කිරීම.", ta: "வணிக அன்னாசி அல்லது வாழைத் தோட்டம்." }[lang],
+          remedialMcqs: buildRemedials(lang, "Plant Population", `${pop.toLocaleString()} plants`)
+        };
+      }
+
+      // AGRI
+      const type = randInt(0, 1);
+      if (type === 0) { // FCR
+        const feed = randInt(20, 80), gain = randInt(5, 20), fcr = Number((feed / gain).toFixed(2));
+        const { options, correctIndex } = shuffleWithAns(`${fcr}`, [`${(fcr + 0.5).toFixed(2)}`, `${Math.max(0.5, fcr - 0.5).toFixed(2)}`, `${Number((gain / feed).toFixed(2))}`]);
+        return {
+          hash: `agri_fcr_${feed}_${gain}`, unit: "6. Livestock & Feed Conversion (FCR)",
+          question: { en: `A broiler flock consumes ${feed} kg of feed and gains ${gain} kg of live body weight. Calculate the Feed Conversion Ratio (FCR).`, si: `බ්‍රොයිලර් කුකුළන් රංචුවක් ආහාර ${feed} kg ක් ගෙන බර ${gain} kg කින් වැඩි විය. ආහාර පරිවර්තන අනුපාතය (FCR) කීයද?`, ta: `கோழிப் பண்ணையில் ${feed} kg தீவனம் உண்டு ${gain} kg எடை கூடியது. தீவன மாற்று விகிதம் (FCR) யாது?` }[lang],
+          svgDiagram: "", options, correctIndex,
+          solution: `FCR = Feed Consumed / Weight Gain = ${feed} / ${gain} = ${fcr}`,
+          memoryTip: { en: "Lower FCR means higher farm efficiency.", si: "FCR අගය අඩු වන තරමට ගොවිපල ලාභදායී වේ.", ta: "குறைந்த FCR அதிக லாபத்தைக் குறிக்கும்." }[lang],
+          realWorldExample: { en: "Sri Lankan commercial broiler poultry farms.", si: "ශ්‍රී ලංකාවේ වාණිජ බ්‍රොයිලර් කුකුළු ගොවිපලවල්.", ta: "இலங்கையின் வணிக கோழிப் பண்ணைகள்." }[lang],
+          remedialMcqs: buildRemedials(lang, "FCR", `${fcr}`)
+        };
+      }
+      // Farm Profit
+      const rev = randInt(40, 120) * 1000, cost = randInt(15, 38) * 1000, profit = rev - cost;
+      const { options, correctIndex } = shuffleWithAns(`Rs. ${profit.toLocaleString()}`, [`Rs. ${(profit + 5000).toLocaleString()}`, `Rs. ${(rev + cost).toLocaleString()}`, `Rs. ${Math.max(1000, profit - 5000).toLocaleString()}`]);
+      return {
+        hash: `agri_prof_${rev}_${cost}`, unit: "4. Farm Economics & Profit",
+        question: { en: `A vegetable farmer earns Rs. ${rev.toLocaleString()} in total revenue with total production cost of Rs. ${cost.toLocaleString()}. Calculate Net Profit.`, si: `එළවළු ගොවියෙකුගේ මුළු ආදායම රු. ${rev.toLocaleString()} ක් සහ මුළු වියදම රු. ${cost.toLocaleString()} කි. ශුද්ධ ලාභය කීයද?`, ta: `ஒரு விவசாயியின் மொத்த வருமானம் ரூ. ${rev.toLocaleString()}, செலவு ரூ. ${cost.toLocaleString()}. நிகர லாபம் யாது?` }[lang],
+        svgDiagram: "", options, correctIndex,
+        solution: `Net Profit = Total Revenue - Total Cost = Rs. ${profit.toLocaleString()}`,
+        memoryTip: { en: "Profit = Revenue − Cost.", si: "ලාභය = ආදායම − වියදම.", ta: "லாபம் = வருமானம் − செலவு." }[lang],
+        realWorldExample: { en: "Up-country vegetable farming in Nuwara Eliya.", si: "නුවරඑළියේ එළවළු වගාව.", ta: "நுவரெலியா காய்கறி விவசாயம்." }[lang],
+        remedialMcqs: buildRemedials(lang, "Farm Profit", `Rs. ${profit.toLocaleString()}`)
+      };
+    }
+
+    // Hybrid Non-Repeating Question Batch Builder
+    function getOfflineQuestions(subject, count, unitFilter = 'ALL') {
+      const lang = state.profile?.lang || 'en';
+      const result = [];
+      const localHashes = new Set();
+
+      // 1. Pull unseen curated questions first
+      const curated = (CURATED_BANK[subject] || []).filter(c => unitFilter === 'ALL' || c.unit === unitFilter);
+      for (const c of curated) {
+        if (result.length >= count) break;
+        if (!state.seenHashes.includes(c.id)) {
+          result.push({
+            hash: c.id, unit: c.unit, question: c.q[lang] || c.q.en, svgDiagram: "",
+            options: c.opts[lang] || c.opts.en, correctIndex: c.ans,
+            solution: c.sol[lang] || c.sol.en, memoryTip: c.tip[lang] || c.tip.en,
+            realWorldExample: c.ex[lang] || c.ex.en,
+            remedialMcqs: buildRemedials(lang, c.unit, (c.opts[lang] || c.opts.en)[c.ans])
+          });
+          localHashes.add(c.id);
+        }
+      }
+
+      // 2. Fill remaining with unique procedural 1200+ questions
+      let guard = 0;
+      while (result.length < count && guard < 120) {
+        guard++;
+        const pq = generateProceduralQuestion(subject, lang);
+        if (!localHashes.has(pq.hash) && !state.seenHashes.includes(pq.hash)) {
+          result.push(pq);
+          localHashes.add(pq.hash);
+        }
+      }
+      // Fallback if all seen
+      while (result.length < count) {
+        result.push(generateProceduralQuestion(subject, lang));
+      }
+      return result;
+    }
+
+    // =========================================================================
+    // 5. STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'techmaster_al_free_v2';
+    let state = {
+      view: 'dashboard',
+      profile: null,
+      geminiKey: '',
+      xp: 0,
+      streak: 1,
+      stats: { SFT: { solved: 0, correct: 0 }, ET: { solved: 0, correct: 0 }, BST: { solved: 0, correct: 0 }, ICT: { solved: 0, correct: 0 }, AGRI: { solved: 0, correct: 0 } },
+      weakPoints: [],
+      seenHashes: [],
+      dayPlan: [],
+      quiz: {
+        active: false, finished: false, config: { subject: 'SFT', unit: 'ALL', count: 5, timerSec: 0 },
+        questions: [], currentIndex: 0, score: 0, answered: false, selectedOption: null,
+        remedialActive: false, remedialIndex: 0, timerRemaining: 0, timerInterval: null
+      },
+      battle: {
+        active: false, finished: false, mode: 'ai', code: '', subject: 'SFT',
+        questions: [], currentQ: 0, turn: 0, players: []
+      },
+      paper: { tab: 'generate', generated: null, showKey: false, gradeReport: null },
+      completedPracticals: [], savedPracticalCode: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          Object.assign(state, {
+            profile: p.profile || null, geminiKey: p.geminiKey || '', xp: p.xp || 0, streak: p.streak || 1,
+            stats: p.stats || state.stats, weakPoints: p.weakPoints || [], seenHashes: p.seenHashes || [], dayPlan: p.dayPlan || [], completedPracticals: p.completedPracticals || [], savedPracticalCode: p.savedPracticalCode || {}
+          });
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          profile: state.profile, geminiKey: state.geminiKey, xp: state.xp, streak: state.streak,
+          stats: state.stats, weakPoints: state.weakPoints, seenHashes: state.seenHashes.slice(-1500), dayPlan: state.dayPlan,
+          completedPracticals: state.completedPracticals || [], savedPracticalCode: state.savedPracticalCode || {}
+        }));
+      } catch (e) {}
+    }
+
+    function getSelectedSubjects() {
+      if (!state.profile) return ['SFT', 'ET', 'ICT'];
+      return ['SFT', state.profile.coreTech || 'ET', state.profile.thirdSub || 'ICT'];
+    }
+
+    // =========================================================================
+    // 6. UI HELPERS (TOAST, CONFETTI, VOICE READ-ALOUD & RECOGNITION)
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toast-container');
+      const cls = { success: 'border-emerald-500/50 bg-emerald-950/95 text-emerald-200', error: 'border-rose-500/50 bg-rose-950/95 text-rose-200', info: 'border-cyan-500/50 bg-slate-900/95 text-cyan-200' }[type];
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-sm font-medium animate-pop ${cls}`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function triggerConfetti(big = false) {
+      if (typeof confetti !== 'function') return;
+      confetti({ particleCount: big ? 110 : 50, spread: big ? 90 : 65, origin: { y: 0.65 }, colors: ['#10b981', '#06b6d4', '#f59e0b', '#ffffff'] });
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) { showToast("Text-to-speech not supported.", "error"); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = { si: 'si-LK', en: 'en-US', ta: 'ta-IN' }[state.profile?.lang || 'en'];
+      window.speechSynthesis.speak(u);
+    }
+
+    function voiceAnswerMcq() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast("Voice recognition not supported in this browser.", "error"); return; }
+      const rec = new SR();
+      rec.lang = { si: 'si-LK', en: 'en-US', ta: 'ta-IN' }[state.profile?.lang || 'en'];
+      rec.onstart = () => showToast("Listening... Say 1, 2, 3, or 4", "info");
+      rec.onresult = (e) => {
+        const txt = e.results[0][0].transcript.toLowerCase();
+        if (txt.includes('1') || txt.includes('a') || txt.includes('එක')) selectMcqOption(0);
+        else if (txt.includes('2') || txt.includes('b') || txt.includes('දෙක')) selectMcqOption(1);
+        else if (txt.includes('3') || txt.includes('c') || txt.includes('තුන')) selectMcqOption(2);
+        else if (txt.includes('4') || txt.includes('d') || txt.includes('හතර')) selectMcqOption(3);
+        else showToast(`Heard "${txt}". Say 1, 2, 3, or 4.`, "info");
+      };
+      rec.start();
+    }
+
+    // Pure SVG QR Code Visual Generator (Zero external API)
+    function makePseudoQR(code) {
+      let cells = '';
+      let seed = 0;
+      for (let i = 0; i < code.length; i++) seed += code.charCodeAt(i) * (i + 7);
+      for (let r = 0; r < 11; r++) {
+        for (let c = 0; c < 11; c++) {
+          const isFinder = (r < 3 && c < 3) || (r < 3 && c > 7) || (r > 7 && c < 3);
+          const on = isFinder || ((seed + r * 17 + c * 31) % 3 === 0);
+          if (on) cells += `<rect x="${c * 10 + 5}" y="${r * 10 + 5}" width="8" height="8" rx="1.5" fill="#0b1120"/>`;
+        }
+      }
+      return `<svg viewBox="0 0 120 120" class="w-32 h-32 bg-white rounded-xl p-1">${cells}</svg>`;
+    }
+
+    // =========================================================================
+    // 7. NAVIGATION, ONBOARDING & SETTINGS
+    // =========================================================================
+    function navigate(view) {
+      state.view = view;
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setLanguage(lang) {
+      if (!state.profile) state.profile = { name: 'Student', year: '2027', lang, coreTech: 'ET', thirdSub: 'ICT' };
+      else state.profile.lang = lang;
+      saveState();
+      renderApp();
+    }
+
+    function openOnboardingModal(isEdit = false) {
+      const m = document.getElementById('onboarding-modal');
+      const closeBtn = document.getElementById('close-onboarding-btn');
+      if (isEdit && state.profile) {
+        closeBtn.classList.remove('hidden');
+        document.getElementById('ob-name').value = state.profile.name || '';
+        document.getElementById('ob-year').value = state.profile.year || '2027';
+      } else closeBtn.classList.add('hidden');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeOnboardingModal() { const m = document.getElementById('onboarding-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    function saveOnboarding(e) {
+      e.preventDefault();
+      state.profile = {
+        name: document.getElementById('ob-name').value.trim() || 'Student',
+        year: document.getElementById('ob-year').value,
+        lang: document.querySelector('input[name="ob-lang"]:checked').value,
+        coreTech: document.querySelector('input[name="ob-core"]:checked').value,
+        thirdSub: document.querySelector('input[name="ob-third"]:checked').value
+      };
+      saveState();
+      closeOnboardingModal();
+      triggerConfetti(false);
+      showToast(`Welcome, ${state.profile.name}! 1200+ Offline Engine Ready.`, "success");
+      renderApp();
+    }
+
+    function openSettingsModal() {
+      document.getElementById('settings-gemini-key').value = state.geminiKey || '';
+      const m = document.getElementById('settings-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeSettingsModal() { const m = document.getElementById('settings-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function saveSettings() {
+      state.geminiKey = document.getElementById('settings-gemini-key').value.trim();
+      saveState();
+      closeSettingsModal();
+      showToast("Settings saved!", "success");
+    }
+    function resetSeenHistory() {
+      state.seenHashes = [];
+      saveState();
+      showToast("Question history reset! Fresh 1200+ pool ready.", "success");
+    }
+
+    // =========================================================================
+    // 8. RENDER ROUTER & VIEWS
+    // =========================================================================
+    function renderApp() {
+      const lang = state.profile?.lang || 'en';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[lang]?.[k]) el.textContent = I18N[lang][k];
+      });
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('bg-emerald-500', 'text-slate-950'));
+      const activeLang = document.getElementById('lang-' + lang);
+      if (activeLang) activeLang.classList.add('bg-emerald-500', 'text-slate-950');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const cur = b.getAttribute('data-nav') === state.view;
+        b.classList.toggle('bg-emerald-500/20', cur);
+        b.classList.toggle('text-emerald-300', cur);
+        b.classList.toggle('text-slate-400', !cur);
+      });
+
+      const root = document.getElementById('app-root');
+      if (state.view === 'dashboard') renderDashboard(root);
+      else if (state.view === 'quiz') renderQuizView(root);
+      else if (state.view === 'rooms') renderBattleView(root);
+      else if (state.view === 'papers') renderPapersView(root);
+      else if (state.view === 'analytics') renderAnalyticsView(root);
+      else if (state.view === 'practicals') renderPracticalsView(root);
+    }
+
+    // --- VIEW 1: DASHBOARD ---
+    function renderDashboard(root) {
+      const subjects = ['ET', 'ICT', 'SFT', 'BST', 'AGRI'];
+      const name = state.profile?.name || 'Student';
+      const year = state.profile?.year || '2027';
+
+      root.innerHTML = `
+        <section class="glass-card rounded-3xl p-6 sm:p-8 mb-7 border border-emerald-500/25">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-2">
+                <i class="fa-solid fa-fire text-amber-400"></i> ${state.streak} Day Streak • ${state.xp} XP • ${year} A/L
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-white">${t('heroGreeting')} <span class="text-emerald-300">${name}</span></h1>
+              <p class="text-slate-300 text-xs sm:text-sm mt-1">${t('heroSub')}</p>
+            </div>
+            <button onclick="openOnboardingModal(true)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700">
+              <i class="fa-solid fa-sliders mr-1"></i> ${t('editProfile')}
+            </button>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-7">
+          ${subjects.map(code => {
+            const sub = SYLLABUS[code];
+            const st = state.stats[code] || { solved: 0, correct: 0 };
+            const pct = st.solved ? Math.round((st.correct / st.solved) * 100) : 0;
+            const weak = state.weakPoints.filter(w => w.subject === code).length;
+            const circ = 2 * Math.PI * 24, off = circ - (pct / 100) * circ;
+            return `
+              <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between gap-5">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-solid ${sub.icon}"></i></div>
+                    <div>
+                      <span class="text-xs font-bold text-cyan-400">${sub.code}</span>
+                      <h3 class="text-base font-bold text-white leading-tight">${sub.name}</h3>
+                    </div>
+                  </div>
+                  <div class="relative w-14 h-14 flex items-center justify-center">
+                    <svg class="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
+                      <circle cx="28" cy="28" r="24" stroke="rgba(148,163,184,0.15)" stroke-width="4.5" fill="none"/>
+                      <circle cx="28" cy="28" r="24" stroke="#34d399" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${off}"/>
+                    </svg>
+                    <span class="absolute text-xs font-extrabold text-white">${pct}%</span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-center">
+                  <div class="p-2.5 rounded-2xl bg-slate-900/90 border border-slate-800">
+                    <div class="text-sm font-extrabold text-white">${st.solved} <span class="text-xs font-normal text-slate-400">/ 1,200+</span></div>
+                    <div class="text-[11px] text-slate-400">${t('mcqsSolved')}</div>
+                  </div>
+                  <div class="p-2.5 rounded-2xl bg-slate-900/90 border border-slate-800">
+                    <div class="text-sm font-extrabold ${weak ? 'text-amber-400' : 'text-emerald-400'}">${weak}</div>
+                    <div class="text-[11px] text-slate-400">${t('weakTopics')}</div>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="quickLaunchQuiz('${code}')" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-extrabold text-xs">${t('startQuiz')}</button>
+                  <button onclick="openSyllabusModal('${code}')" class="px-3.5 py-2.5 rounded-xl bg-slate-800 text-slate-200 font-semibold text-xs border border-slate-700">${t('viewSyllabus')}</button>
+                </div>
+                <button onclick="openPracticals('${code}')" class="w-full py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/30 text-cyan-200 text-xs font-bold"><i class="fa-solid fa-cube mr-2"></i>3D Practical Lab · ${ (state.completedPracticals||[]).filter(x=>x.startsWith(code+':')).length } completed</button>
+              </div>
+            `;
+          }).join('')}
+        </section>
+
+        <!-- Syllabus Modal -->
+        <div id="syllabus-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
+          <div class="glass-card rounded-3xl max-w-2xl w-full max-h-[82vh] flex flex-col overflow-hidden border border-slate-700">
+            <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+              <h3 id="syllabus-title" class="font-bold text-white"></h3>
+              <button onclick="closeSyllabusModal()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="syllabus-body" class="p-5 overflow-y-auto space-y-2.5"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function quickLaunchQuiz(subject, unit = 'ALL') {
+      state.quiz.config.subject = subject;
+      state.quiz.config.unit = unit;
+      state.quiz.active = false;
+      state.quiz.finished = false;
+      navigate('quiz');
+    }
+
+    function openSyllabusModal(code) {
+      const sub = SYLLABUS[code];
+      document.getElementById('syllabus-title').textContent = `${sub.code} — ${sub.name} (Official NIE Syllabus)`;
+      document.getElementById('syllabus-body').innerHTML = sub.units.map(u => `
+        <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-3">
+          <span class="text-sm font-semibold text-slate-200">${u}</span>
+          <button onclick="closeSyllabusModal(); quickLaunchQuiz('${code}', '${u.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold flex-shrink-0">Practice Unit</button>
+        </div>
+      `).join('');
+      const m = document.getElementById('syllabus-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeSyllabusModal() { const m = document.getElementById('syllabus-modal'); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
+
+    // --- VIEW 2: QUIZ ENGINE ---
+    function renderQuizView(root) {
+      if (state.quiz.finished) {
+        const pct = Math.round((state.quiz.score / state.quiz.questions.length) * 100);
+        root.innerHTML = `
+          <div class="max-w-lg mx-auto glass-card rounded-3xl p-8 text-center animate-pop border border-emerald-500/30">
+            <div class="text-5xl mb-3">🏆</div>
+            <h2 class="text-2xl font-extrabold text-white">Quiz Complete!</h2>
+            <p class="text-xs text-slate-400 mt-1">${state.quiz.config.subject} • Earned +${state.quiz.score * 20} XP</p>
+            <div class="my-6 grid grid-cols-2 gap-4 p-4 rounded-2xl bg-slate-900 border border-slate-800">
+              <div><div class="text-3xl font-extrabold text-emerald-400">${state.quiz.score}/${state.quiz.questions.length}</div><div class="text-xs text-slate-400">Score</div></div>
+              <div><div class="text-3xl font-extrabold text-cyan-400">${pct}%</div><div class="text-xs text-slate-400">Accuracy</div></div>
+            </div>
+            <div class="flex justify-center gap-3">
+              <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm">New Quiz</button>
+              <button onclick="navigate('analytics')" class="px-5 py-2.5 rounded-xl bg-slate-800 text-white font-semibold text-sm border border-slate-700">Analytics</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.quiz.active) { renderActiveQuiz(root); return; }
+
+      const subjects = getSelectedSubjects();
+      const curSub = SYLLABUS[state.quiz.config.subject] || SYLLABUS.SFT;
+      root.innerHTML = `
+        <div class="max-w-2xl mx-auto glass-card rounded-3xl p-6 sm:p-8 space-y-5 border border-slate-700/80">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl font-extrabold text-white"><i class="fa-solid fa-bolt text-emerald-400 mr-2"></i>${t('quizConfigTitle')}</h2>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">Zero API Key • Instant</span>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">${t('selectSubject')}</label>
+            <div class="grid grid-cols-3 gap-2">
+              ${subjects.map(c => `<button onclick="updateQuizCfg('subject','${c}')" class="py-2.5 rounded-xl text-sm font-bold border ${state.quiz.config.subject === c ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-slate-900 border-slate-800 text-slate-400'}">${c}</button>`).join('')}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">${t('selectUnit')}</label>
+              <select onchange="updateQuizCfg('unit', this.value)" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                <option value="ALL">${t('allSubject')}</option>
+                ${curSub.units.map(u => `<option value="${u}" ${state.quiz.config.unit === u ? 'selected' : ''}>${u}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">${t('questionCount')}</label>
+              <select onchange="updateQuizCfg('count', Number(this.value))" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                <option value="5" ${state.quiz.config.count === 5 ? 'selected' : ''}>5 Questions (Quick)</option>
+                <option value="10" ${state.quiz.config.count === 10 ? 'selected' : ''}>10 Questions</option>
+                <option value="20" ${state.quiz.config.count === 20 ? 'selected' : ''}>20 Questions</option>
+                <option value="50" ${state.quiz.config.count === 50 ? 'selected' : ''}>50 Questions (Full A/L Paper I)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">${t('timerMode')}</label>
+            <div class="flex flex-wrap gap-2">
+              ${[{ l: 'Untimed', s: 0 }, { l: '10 Min Sprint', s: 600 }, { l: '1 Hour', s: 3600 }, { l: '2 Hours (50 Qs)', s: 7200 }].map(tm => `
+                <button onclick="updateQuizCfg('timerSec', ${tm.s})" class="px-3 py-1.5 rounded-xl text-xs font-semibold border ${state.quiz.config.timerSec === tm.s ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300' : 'bg-slate-900 border-slate-800 text-slate-400'}">${tm.l}</button>
+              `).join('')}
+            </div>
+          </div>
+          <button onclick="startOfflineQuiz()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 via-cyan-500 to-emerald-500 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20">
+            <i class="fa-solid fa-play mr-1"></i> ${t('generateQuizBtn')}
+          </button>
+        </div>
+      `;
+    }
+
+    function updateQuizCfg(k, v) {
+      state.quiz.config[k] = v;
+      if (k === 'subject') state.quiz.config.unit = 'ALL';
+      renderApp();
+    }
+
+    function startOfflineQuiz() {
+      const cfg = state.quiz.config;
+      const qs = getOfflineQuestions(cfg.subject, cfg.count, cfg.unit);
+      state.quiz.questions = qs;
+      state.quiz.currentIndex = 0;
+      state.quiz.score = 0;
+      state.quiz.answered = false;
+      state.quiz.selectedOption = null;
+      state.quiz.remedialActive = false;
+      state.quiz.active = true;
+      state.quiz.finished = false;
+
+      clearInterval(state.quiz.timerInterval);
+      if (cfg.timerSec > 0) {
+        state.quiz.timerRemaining = cfg.timerSec;
+        state.quiz.timerInterval = setInterval(() => {
+          state.quiz.timerRemaining--;
+          const el = document.getElementById('quiz-timer');
+          if (el) el.textContent = formatSec(state.quiz.timerRemaining);
+          if (state.quiz.timerRemaining <= 0) finishQuizNow();
+        }, 1000);
+      }
+      renderApp();
+    }
+
+    function formatSec(s) {
+      const m = Math.floor(s / 60), r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function renderActiveQuiz(root) {
+      const q = state.quiz.questions[state.quiz.currentIndex];
+      const total = state.quiz.questions.length;
+      const isCorrect = state.quiz.answered && state.quiz.selectedOption === q.correctIndex;
+
+      root.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-4">
+          <div class="glass-card px-5 py-3 rounded-2xl flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">${state.quiz.config.subject}</span>
+              <span class="text-xs font-semibold text-slate-300">Q ${state.quiz.currentIndex + 1} / ${total}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              ${state.quiz.config.timerSec > 0 ? `<span id="quiz-timer" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 font-mono text-xs font-bold">${formatSec(state.quiz.timerRemaining)}</span>` : ''}
+              <button onclick="speakText(state.quiz.questions[state.quiz.currentIndex].question)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-cyan-300 text-xs font-semibold"><i class="fa-solid fa-volume-high mr-1"></i>${t('readAloud')}</button>
+              <button onclick="voiceAnswerMcq()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-emerald-300 text-xs font-semibold"><i class="fa-solid fa-microphone mr-1"></i>${t('voiceMcq')}</button>
+              <button onclick="nextQuizQuestion()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs">${t('skipQuestion')}</button>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-700/80 animate-pop">
+            <div class="text-xs font-semibold text-cyan-400 mb-2">${q.unit}</div>
+            <h3 class="text-lg sm:text-xl font-bold text-white leading-relaxed">${q.question}</h3>
+            ${q.svgDiagram ? `<div class="my-4 p-3 rounded-2xl bg-slate-950/90 border border-slate-800 flex justify-center">${q.svgDiagram}</div>` : ''}
+
+            <div class="mt-5 space-y-2.5">
+              ${q.options.map((opt, idx) => {
+                let cls = 'bg-slate-900/90 border-slate-700 hover:border-cyan-400 text-slate-200';
+                if (state.quiz.answered) {
+                  if (idx === q.correctIndex) cls = 'bg-emerald-500/25 border-emerald-400 text-emerald-200';
+                  else if (idx === state.quiz.selectedOption) cls = 'bg-rose-500/20 border-rose-400 text-rose-200';
+                  else cls = 'bg-slate-900/40 border-slate-800 text-slate-500';
+                }
+                return `<button onclick="selectMcqOption(${idx})" ${state.quiz.answered ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-2xl border transition-all flex items-center gap-3 ${cls}">
+                  <span class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center font-bold text-xs">${idx + 1}</span>
+                  <span class="text-sm sm:text-base font-medium">${opt}</span>
+                </button>`;
+              }).join('')}
+            </div>
+
+            ${state.quiz.answered ? (isCorrect ? `
+              <div class="mt-5 p-4 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 flex flex-wrap items-center justify-between gap-3 animate-pop">
+                <div>
+                  <div class="font-extrabold text-emerald-300">🎉 ${t('correctBanner')}</div>
+                  <div class="text-xs text-emerald-100 mt-0.5">${q.solution}</div>
+                </div>
+                <button onclick="nextQuizQuestion()" class="px-5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">${state.quiz.currentIndex + 1 < total ? t('nextQuestion') : t('finishQuiz')}</button>
+              </div>
+            ` : `
+              <div class="mt-5 p-5 rounded-2xl bg-rose-950/40 border border-rose-500/40 space-y-3 animate-pop">
+                <div class="font-bold text-rose-300 text-sm"><i class="fa-solid fa-lightbulb mr-1"></i> ${t('wrongTitle')}</div>
+                <div class="p-3 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-xs text-emerald-200"><strong>Step-by-Step:</strong> ${q.solution}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                  <div class="p-3 rounded-xl bg-slate-900 border border-amber-500/30"><strong class="text-amber-400">${t('memoryTip')}:</strong> ${q.memoryTip}</div>
+                  <div class="p-3 rounded-xl bg-slate-900 border border-cyan-500/30"><strong class="text-cyan-400">${t('realWorldEx')}:</strong> ${q.realWorldExample}</div>
+                </div>
+                ${state.quiz.remedialActive && q.remedialMcqs[state.quiz.remedialIndex] ? `
+                  <div class="p-3.5 rounded-xl bg-slate-900 border border-emerald-500/30 space-y-2">
+                    <div class="flex justify-between items-center text-xs">
+                      <span class="font-bold text-emerald-300">${t('remedialTitle')} (${state.quiz.remedialIndex + 1}/3)</span>
+                      <button onclick="skipRemedial()" class="text-slate-400 underline">${t('skipRemedial')}</button>
+                    </div>
+                    <div class="text-xs font-semibold text-white">${q.remedialMcqs[state.quiz.remedialIndex].q}</div>
+                    <div class="grid grid-cols-2 gap-2">
+                      ${q.remedialMcqs[state.quiz.remedialIndex].options.map((o, i) => `<button onclick="answerRemedial(${i}, ${q.remedialMcqs[state.quiz.remedialIndex].ans})" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-left text-xs text-slate-200">${o}</button>`).join('')}
+                    </div>
+                  </div>
+                ` : `
+                  <div class="flex justify-end"><button onclick="nextQuizQuestion()" class="px-5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">${state.quiz.currentIndex + 1 < total ? t('nextQuestion') : t('finishQuiz')}</button></div>
+                `}
+              </div>
+            `) : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectMcqOption(idx) {
+      if (state.quiz.answered) return;
+      const q = state.quiz.questions[state.quiz.currentIndex];
+      const sub = state.quiz.config.subject;
+      state.quiz.answered = true;
+      state.quiz.selectedOption = idx;
+      if (q.hash && !state.seenHashes.includes(q.hash)) state.seenHashes.push(q.hash);
+
+      state.stats[sub].solved++;
+      if (idx === q.correctIndex) {
+        state.quiz.score++;
+        state.stats[sub].correct++;
+        state.xp += 20;
+        triggerConfetti(false);
+      } else {
+        const ex = state.weakPoints.find(w => w.subject === sub && w.unit === q.unit);
+        if (ex) ex.count++;
+        else state.weakPoints.unshift({ subject: sub, unit: q.unit, count: 1 });
+        state.quiz.remedialActive = true;
+        state.quiz.remedialIndex = 0;
+      }
+      saveState();
+      renderApp();
+    }
+
+    function answerRemedial(i, ans) {
+      if (i === ans) { state.quiz.remedialIndex++; showToast("Nice! Concept reinforced.", "success"); }
+      else showToast("Check the step-by-step solution above.", "error");
+      renderApp();
+    }
+    function skipRemedial() { state.quiz.remedialActive = false; renderApp(); }
+    function nextQuizQuestion() {
+      if (state.quiz.currentIndex + 1 < state.quiz.questions.length) {
+        state.quiz.currentIndex++; state.quiz.answered = false; state.quiz.selectedOption = null; state.quiz.remedialActive = false;
+        renderApp();
+      } else finishQuizNow();
+    }
+    function finishQuizNow() { clearInterval(state.quiz.timerInterval); state.quiz.active = false; state.quiz.finished = true; triggerConfetti(true); renderApp(); }
+    function resetQuiz() { clearInterval(state.quiz.timerInterval); state.quiz.active = false; state.quiz.finished = false; renderApp(); }
+
+    // --- VIEW 3: OFFLINE BATTLE ROOMS (AI CLASSMATES & FRIENDS TURN-BY-TURN) ---
+    function renderBattleView(root) {
+      const b = state.battle;
+      if (b.finished) {
+        const sorted = [...b.players].sort((x, y) => y.score - x.score);
+        root.innerHTML = `
+          <div class="max-w-2xl mx-auto glass-card rounded-3xl p-8 text-center animate-pop border border-amber-400/40">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">🏆 GRAND PODIUM</span>
+            <h2 class="text-2xl font-extrabold text-white mt-2">Room ${b.code} Final Results</h2>
+            <div class="flex items-end justify-center gap-3 mt-8 mb-6 h-44">
+              <div class="w-28 bg-slate-800 rounded-t-2xl p-3 h-28 flex flex-col justify-end"><div class="text-xl">🥈</div><div class="font-bold text-xs text-white truncate">${sorted[1]?.name || '—'}</div><div class="text-xs text-cyan-400">${sorted[1]?.score || 0}</div></div>
+              <div class="w-32 bg-amber-500/20 border-2 border-amber-400 rounded-t-2xl p-3 h-40 flex flex-col justify-end"><div class="text-2xl">👑</div><div class="font-extrabold text-sm text-white truncate">${sorted[0]?.name}</div><div class="text-xs text-amber-300 font-bold">${sorted[0]?.score} pts</div></div>
+              <div class="w-28 bg-slate-800 rounded-t-2xl p-3 h-24 flex flex-col justify-end"><div class="text-xl">🥉</div><div class="font-bold text-xs text-white truncate">${sorted[2]?.name || '—'}</div><div class="text-xs text-emerald-400">${sorted[2]?.score || 0}</div></div>
+            </div>
+            <button onclick="state.battle.finished=false; state.battle.active=false; renderApp();" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm">Back to Lobby</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (b.active) {
+        const q = b.questions[b.currentQ];
+        const sorted = [...b.players].sort((x, y) => y.score - x.score);
+        const curPlayer = b.mode === 'friends' ? b.players[b.turn % b.players.length] : b.players[0];
+        root.innerHTML = `
+          <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 glass-card rounded-3xl p-6 space-y-4">
+              <div class="flex justify-between items-center text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 font-bold">Room ${b.code} • Q ${b.currentQ + 1}/${b.questions.length}</span>
+                <span class="font-bold text-amber-300">Turn: ${curPlayer.name}</span>
+              </div>
+              <h3 class="text-lg font-bold text-white">${q.question}</h3>
+              ${q.svgDiagram ? `<div class="flex justify-center p-2 bg-slate-950 rounded-xl">${q.svgDiagram}</div>` : ''}
+              <div class="space-y-2">
+                ${q.options.map((o, i) => `<button onclick="answerBattleQ(${i})" class="w-full text-left p-3.5 rounded-xl bg-slate-900 hover:bg-emerald-500/20 border border-slate-700 text-sm text-white">${i + 1}. ${o}</button>`).join('')}
+              </div>
+            </div>
+            <div class="glass-card rounded-3xl p-5 space-y-2.5">
+              <div class="font-bold text-sm text-amber-300"><i class="fa-solid fa-crown mr-1"></i> Live Leaderboard</div>
+              ${sorted.map((p, i) => `<div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 flex justify-between text-xs"><span class="text-white font-semibold">${i + 1}. ${p.name}</span><span class="text-emerald-400 font-bold">${p.score} pts</span></div>`).join('')}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const subjects = getSelectedSubjects();
+      const previewCode = "TM" + Math.floor(1000 + Math.random() * 9000);
+      root.innerHTML = `
+        <div class="max-w-3xl mx-auto glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">${t('roomsTitle')}</h2>
+            <p class="text-xs text-slate-400 mt-1">100% Offline Ready • Play vs Smart AI A/L Classmates or Pass-and-Play Friends Battle!</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Subject</label>
+                <select id="bt-sub" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                  ${subjects.map(c => `<option value="${c}">${c} — ${SYLLABUS[c].name}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Battle Mode</label>
+                <select id="bt-mode" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                  <option value="ai">Solo vs Smart AI A/L Classmates</option>
+                  <option value="friends">Friends Turn-by-Turn Battle (2 Players)</option>
+                </select>
+              </div>
+              <button onclick="startBattleRoom('${previewCode}')" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-extrabold text-sm">
+                Launch Battle Room
+              </button>
+            </div>
+            <div class="flex flex-col items-center p-5 rounded-2xl bg-slate-900/90 border border-slate-800">
+              ${makePseudoQR(previewCode)}
+              <div class="mt-2 font-mono font-extrabold text-emerald-300 tracking-widest">${previewCode}</div>
+              <div class="text-[11px] text-slate-400">Shareable Classroom Room Code</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function startBattleRoom(code) {
+      const sub = document.getElementById('bt-sub').value;
+      const mode = document.getElementById('bt-mode').value;
+      const me = state.profile?.name || 'You';
+      state.battle = {
+        active: true, finished: false, mode, code, subject: sub,
+        questions: getOfflineQuestions(sub, 6), currentQ: 0, turn: 0,
+        players: mode === 'ai'
+          ? [{ name: me, score: 0 }, { name: 'Nethmi (AI)', score: 0 }, { name: 'Kasun (AI)', score: 0 }]
+          : [{ name: me, score: 0 }, { name: 'Friend (Player 2)', score: 0 }]
+      };
+      renderApp();
+    }
+
+    function answerBattleQ(idx) {
+      const b = state.battle;
+      const q = b.questions[b.currentQ];
+      const pIdx = b.mode === 'friends' ? (b.turn % b.players.length) : 0;
+      if (idx === q.correctIndex) {
+        b.players[pIdx].score += 100;
+        triggerConfetti(false);
+        showToast(`${b.players[pIdx].name}: +100 pts!`, "success");
+      } else showToast("Missed!", "error");
+
+      if (b.mode === 'ai') {
+        // Simulate AI classmates
+        if (Math.random() > 0.35) b.players[1].score += 100;
+        if (Math.random() > 0.45) b.players[2].score += 100;
+      }
+      b.turn++;
+      if (b.currentQ + 1 < b.questions.length) b.currentQ++;
+      else { b.active = false; b.finished = true; triggerConfetti(true); }
+      renderApp();
+    }
+
+    // --- VIEW 4: OFFLINE EXAM PAPER GENERATOR & SMART GRADER ---
+    function renderPapersView(root) {
+      const subjects = getSelectedSubjects();
+      root.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+            <h2 class="text-2xl font-extrabold text-white">${t('papersTitle')}</h2>
+            <div class="flex bg-slate-900 p-1 rounded-xl border border-slate-800">
+              <button onclick="state.paper.tab='generate'; renderApp();" class="px-4 py-1.5 rounded-lg text-xs font-bold ${state.paper.tab === 'generate' ? 'bg-amber-500 text-slate-950' : 'text-slate-400'}">Generate Paper</button>
+              <button onclick="state.paper.tab='grade'; renderApp();" class="px-4 py-1.5 rounded-lg text-xs font-bold ${state.paper.tab === 'grade' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400'}">Smart Answer Grader</button>
+            </div>
+          </div>
+
+          ${state.paper.tab === 'generate' ? `
+            <div class="glass-card rounded-3xl p-5 flex flex-wrap gap-3 items-end no-print">
+              <div class="flex-1 min-w-[160px]">
+                <label class="block text-xs text-slate-400 mb-1">Subject</label>
+                <select id="pp-sub" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                  ${subjects.map(c => `<option value="${c}">${c} — ${SYLLABUS[c].name}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Questions</label>
+                <select id="pp-cnt" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                  <option value="10">10 MCQs</option>
+                  <option value="20">20 MCQs</option>
+                </select>
+              </div>
+              <button onclick="generateOfflinePaper()" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs">Generate Paper</button>
+            </div>
+
+            ${state.paper.generated ? `
+              <div id="printable-paper" class="glass-card rounded-3xl p-6 sm:p-8 space-y-5 border border-slate-700">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700 pb-4">
+                  <div>
+                    <div class="text-xs uppercase tracking-widest text-slate-400">G.C.E. (A/L) Model Examination Paper</div>
+                    <h3 class="text-xl font-extrabold text-white">${state.paper.generated.subject} — ${SYLLABUS[state.paper.generated.subject].name}</h3>
+                  </div>
+                  <div class="flex gap-2 no-print">
+                    <button onclick="state.paper.showKey=!state.paper.showKey; renderApp();" class="px-3.5 py-2 rounded-xl bg-slate-800 text-cyan-300 text-xs font-bold">${state.paper.showKey ? 'Hide' : 'Show'} Answer Key</button>
+                    <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold"><i class="fa-solid fa-print mr-1"></i> Print / PDF</button>
+                  </div>
+                </div>
+                <div class="space-y-4 text-sm">
+                  ${state.paper.generated.questions.map((q, i) => `
+                    <div class="p-3 rounded-xl border border-slate-800">
+                      <div class="font-bold text-white">${i + 1}. ${q.question}</div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-2 text-xs text-slate-300">
+                        ${q.options.map((o, oi) => `<div>(${oi + 1}) ${o}</div>`).join('')}
+                      </div>
+                      ${state.paper.showKey ? `<div class="mt-2 text-xs text-emerald-400 font-semibold">Answer: (${q.correctIndex + 1}) — ${q.solution}</div>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          ` : `
+            <div class="glass-card rounded-3xl p-6 space-y-4">
+              <p class="text-xs text-slate-300">Enter your MCQ answers separated by commas (e.g., <code>1,2,4,3,1,2,3,4,1,2</code>) for the last generated paper to get an instant Z-score & grade report.</p>
+              <input type="text" id="grader-input" placeholder="1, 2, 3, 4, 1, 2, 3, 4, 1, 2" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white font-mono" />
+              <button onclick="runOfflineGrader()" class="px-6 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm">Grade My Answers</button>
+              ${state.paper.gradeReport ? `<div class="p-4 rounded-2xl bg-slate-900 border border-emerald-500/30 text-sm text-emerald-200 whitespace-pre-wrap">${state.paper.gradeReport}</div>` : ''}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function generateOfflinePaper() {
+      const sub = document.getElementById('pp-sub').value;
+      const cnt = Number(document.getElementById('pp-cnt').value);
+      state.paper.generated = { subject: sub, questions: getOfflineQuestions(sub, cnt) };
+      state.paper.showKey = false;
+      renderApp();
+    }
+
+    function runOfflineGrader() {
+      if (!state.paper.generated) { showToast("Generate a paper first!", "error"); return; }
+      const raw = document.getElementById('grader-input').value.split(',').map(x => Number(x.trim()) - 1);
+      const qs = state.paper.generated.questions;
+      let correct = 0;
+      qs.forEach((q, i) => { if (raw[i] === q.correctIndex) correct++; });
+      const pct = Math.round((correct / qs.length) * 100);
+      const grade = pct >= 75 ? 'A' : pct >= 65 ? 'B' : pct >= 55 ? 'C' : pct >= 35 ? 'S' : 'F';
+      const zEst = ((pct - 50) / 18).toFixed(2);
+      state.paper.gradeReport = `📊 Score: ${correct} / ${qs.length} (${pct}%)\n🏅 Estimated A/L Grade: ${grade}\n📈 Estimated Z-Score Contribution: ${zEst}`;
+      if (pct >= 65) triggerConfetti(false);
+      renderApp();
+    }
+
+    // --- VIEW 5: ANALYTICS & AUTO 7-DAY PLANNER ---
+    function renderAnalyticsView(root) {
+      const subjects = getSelectedSubjects();
+      const totalSolved = subjects.reduce((a, c) => a + (state.stats[c]?.solved || 0), 0);
+      const totalCorrect = subjects.reduce((a, c) => a + (state.stats[c]?.correct || 0), 0);
+      const acc = totalSolved ? Math.round((totalCorrect / totalSolved) * 100) : 0;
+
+      root.innerHTML = `
+        <div class="max-w-5xl mx-auto space-y-6">
+          <h2 class="text-2xl font-extrabold text-white">${t('analyticsTitle')}</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="glass-card rounded-2xl p-5"><div class="text-xs text-slate-400">Total Solved</div><div class="text-3xl font-extrabold text-emerald-400 mt-1">${totalSolved}</div></div>
+            <div class="glass-card rounded-2xl p-5"><div class="text-xs text-slate-400">Overall Accuracy</div><div class="text-3xl font-extrabold text-cyan-400 mt-1">${acc}%</div></div>
+            <div class="glass-card rounded-2xl p-5"><div class="text-xs text-slate-400">Weak Topics</div><div class="text-3xl font-extrabold text-amber-400 mt-1">${state.weakPoints.length}</div></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass-card rounded-3xl p-6 space-y-3">
+              <h3 class="font-bold text-white"><i class="fa-solid fa-triangle-exclamation text-amber-400 mr-1.5"></i>Weak Topics</h3>
+              ${state.weakPoints.length === 0 ? `<p class="text-xs text-slate-400">No weak topics yet. Practice quizzes to track them automatically.</p>` : state.weakPoints.map(w => `
+                <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-2">
+                  <div><div class="text-[11px] font-bold text-amber-400">${w.subject} • Missed ${w.count}x</div><div class="text-xs font-semibold text-white">${w.unit}</div></div>
+                  <button onclick="quickLaunchQuiz('${w.subject}','${w.unit.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">${t('practiceWeak')}</button>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-white"><i class="fa-solid fa-calendar-check text-emerald-400 mr-1.5"></i>7-Day Study Planner</h3>
+                <button onclick="generateDayPlan()" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-bold text-xs">${t('genDayPlan')}</button>
+              </div>
+              <div class="space-y-2 max-h-72 overflow-y-auto">
+                ${state.dayPlan.length === 0 ? `<p class="text-xs text-slate-400">Click above to generate your personalized 7-day A/L schedule.</p>` : state.dayPlan.map((d, i) => `
+                  <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer">
+                    <input type="checkbox" ${d.done ? 'checked' : ''} onchange="toggleDayPlan(${i})" class="mt-1 accent-emerald-500" />
+                    <div class="text-xs ${d.done ? 'line-through text-slate-500' : 'text-slate-200'}"><strong class="text-cyan-400">${d.day} (${d.subject}):</strong> ${d.task}</div>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function generateDayPlan() {
+      const subs = getSelectedSubjects();
+      state.dayPlan = Array.from({ length: 7 }, (_, i) => {
+        const sub = subs[i % subs.length];
+        const weak = state.weakPoints.find(w => w.subject === sub);
+        const unit = weak ? weak.unit : SYLLABUS[sub].units[i % SYLLABUS[sub].units.length];
+        return { day: `Day ${i + 1}`, subject: sub, task: weak ? `Fix Weak Topic: ${unit} (15 MCQs)` : `Practice ${unit} (20 MCQs)`, done: false };
+      });
+      saveState();
+      showToast("7-Day Study Plan generated!", "success");
+      renderApp();
+    }
+
+    function toggleDayPlan(i) {
+      state.dayPlan[i].done = !state.dayPlan[i].done;
+      if (state.dayPlan[i].done) { state.xp += 30; triggerConfetti(false); }
+      saveState();
+      renderApp();
+    }
+
+
+    // =========================================================================
+    // 10. OFFLINE PRACTICAL LABS — additive module; original engine untouched
+    // =========================================================================
+    const PRACTICALS = {
+      ET: [
+        ['auto','🚗','3D Automobile Cutaway & 4-Stroke Engine'],['beam','🏗️','Reinforced Concrete Beam & Mix Estimator'],
+        ['wiring','⚡','Domestic Wiring / RCCB Simulator'],['measure','📏','Resistor, Micrometer & Vernier']
+      ],
+      ICT: [
+        ['python','🐍','Python Runner & Variable Trace'],['web','🌐','HTML / CSS / JS Live Editor'],
+        ['sql','🗄️','SQL Playground'],['logic','🔌','Logic Gate Breadboard & K-Map'],['ip','🌍','IPv4 Subnetting Visualizer']
+      ],
+      SFT: [['titration','🧪','Acid–Base Titration Lab'],['pendulum','⏱️','Simple Pendulum']]
+      ,BST: [['greenhouse','🌱','Smart Greenhouse'],['soil','🪴','Soil Profile & NPK Calculator']]
+      ,AGRI: [['greenhouse','🌱','Smart Greenhouse'],['soil','🪴','Soil Profile & NPK Calculator']]
+    };
+    let practicalSubject='ET', practicalTool='auto', practicalQuestion=null;
+    const P_STYLE=`<style>
+      .p-panel{background:rgba(15,23,42,.88);border:1px solid rgba(148,163,184,.18);border-radius:20px;padding:16px}
+      .p-btn{background:#0e7490;color:#ecfeff;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:800}
+      .p-btn2{background:#1e293b;border:1px solid #334155;color:#e2e8f0;border-radius:10px;padding:9px 12px;font-size:12px}
+      .p-input{background:#020617;border:1px solid #334155;color:#e2e8f0;border-radius:9px;padding:9px;width:100%;font-size:13px}
+      .p-visual{perspective:800px;min-height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse,#164e63,#071426 70%);border-radius:16px}
+      .p-car{position:relative;width:260px;height:100px;transform:rotateY(-22deg) rotateX(8deg);transform-style:preserve-3d;animation:carTurn 12s linear infinite}
+      .p-car .body{position:absolute;left:8px;top:40px;width:240px;height:55px;background:linear-gradient(145deg,#22d3ee,#0e7490);border:2px solid #67e8f9;border-radius:24px 36px 12px 12px;box-shadow:0 12px 20px #0008}
+      .p-car .roof{position:absolute;left:65px;top:8px;width:135px;height:48px;background:linear-gradient(135deg,#164e63,#0f172a);border:2px solid #67e8f9;border-radius:32px 36px 4px 4px}
+      .p-car .wheel{position:absolute;top:77px;width:40px;height:40px;border:8px solid #0f172a;background:#64748b;border-radius:50%;box-shadow:0 0 0 2px #94a3b8}
+      .p-car .w1{left:35px}.p-car .w2{right:30px}
+      @keyframes carTurn{0%,100%{transform:rotateY(-22deg) rotateX(8deg)}50%{transform:rotateY(22deg) rotateX(8deg)}}
+      .p-hot{color:#67e8f9;border-color:#22d3ee!important;background:#083344!important}
+      .p-code{font:12px/1.55 ui-monospace,monospace;min-height:150px;white-space:pre;tab-size:2}
+      .p-led{width:23px;height:23px;border-radius:50%;background:#334155;display:inline-block;box-shadow:0 0 0 3px #475569}
+      .p-led.on{background:#facc15;box-shadow:0 0 22px #facc15}
+    </style>`;
+    function openPracticals(subject){ practicalSubject=subject; state.view='practicals'; renderApp(); }
+    function renderPracticalsView(root){
+      const all=['ET','ICT','SFT','BST','AGRI'];
+      root.innerHTML=P_STYLE+`
+      <section class="mb-6 flex flex-wrap items-end justify-between gap-3"><div><div class="text-cyan-300 text-xs font-bold tracking-widest">TECHMASTER · INTERACTIVE LAB</div><h1 class="text-3xl font-black mt-1">3D Practical Laboratory</h1><p class="text-slate-400 text-sm mt-2">Offline interactive models, calculators and exam practice.</p></div><div class="text-xs text-slate-400">${(state.completedPracticals||[]).length} practicals completed · +25 XP each</div></section>
+      <div class="flex flex-wrap gap-2 mb-5">${all.map(s=>`<button class="p-btn2 ${practicalSubject===s?'p-hot':''}" onclick="selectPracticalSubject('${s}')">${s}</button>`).join('')}</div>
+      <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-4">
+       <aside class="p-panel h-fit"><h3 class="font-extrabold mb-3">Choose a practical</h3>${PRACTICALS[practicalSubject].map(([id,ico,n])=>`<button onclick="selectPractical('${id}')" class="w-full text-left p-3 rounded-xl mb-2 border border-slate-700 ${practicalTool===id?'p-hot':'bg-slate-900'}"><span class="mr-2">${ico}</span><span class="text-xs font-bold">${n}</span><span class="block text-[10px] text-slate-400 mt-1">${(state.completedPracticals||[]).includes(practicalSubject+':'+id)?'✓ Completed':'Interactive practical'}</span></button>`).join('')}</aside>
+       <section id="practical-stage" class="p-panel min-h-[480px]">${practicalMarkup()}</section>
+      </div>`;
+    }
+    function selectPracticalSubject(s){practicalSubject=s;practicalTool=PRACTICALS[s][0][0];renderApp();}
+    function selectPractical(id){practicalTool=id;renderPracticalsView(document.getElementById('app-root'));}
+    function practicalMarkup(){
+      const done=(state.completedPracticals||[]).includes(practicalSubject+':'+practicalTool);
+      const head=`<div class="flex flex-wrap justify-between gap-2 mb-4"><div><div class="text-cyan-300 text-xs font-bold">${practicalSubject} PRACTICAL</div><h2 class="text-xl font-extrabold mt-1">${(PRACTICALS[practicalSubject]||[]).find(x=>x[0]===practicalTool)?.[2]||'Practical'}</h2></div><span class="text-xs ${done?'text-emerald-300':'text-slate-400'}">${done?'✓ Completed':'Not completed'}</span></div>`;
+      if(practicalTool==='auto') return head+`
+       <div class="p-visual"><div class="p-car"><div class="roof"></div><div class="body"></div><div class="wheel w1"></div><div class="wheel w2"></div></div></div>
+       <p class="text-xs text-slate-400 mt-2">Rotating conceptual cutaway view · Select a system to inspect its location and purpose.</p>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4">${['4-Stroke Engine','Radiator & Cooling','Clutch & Gearbox','Hydraulic Disc Brakes','Steering & Suspension','Battery & Alternator','Differential & Axle','Exhaust & Catalyst'].map((x,i)=>`<button class="p-btn2" onclick="showAutoPart(${i})">${x}</button>`).join('')}</div><div id="auto-info" class="p-panel mt-3 text-sm">Select a vehicle system above. Engine cycle: Intake → Compression → Power → Exhaust.</div>
+       <div class="p-panel mt-3"><b>4-Stroke engine animation</b><div class="mt-3"><label class="text-xs">RPM <span id="rpm-val">1200</span></label><input class="w-full" type="range" min="400" max="5000" value="1200" oninput="document.getElementById('rpm-val').textContent=this.value;document.getElementById('piston').style.transform='translateY('+((this.value%800)/8)+'px)'"><div class="h-24 w-20 border-x-4 border-slate-400 mx-auto mt-3 relative"><div id="piston" class="absolute top-2 left-2 right-2 h-5 bg-cyan-400 rounded transition-transform"></div><div class="absolute bottom-0 left-1/2 h-8 w-1 bg-amber-400"></div></div><p class="text-center text-xs text-slate-400 mt-2">Piston · crankshaft · inlet/exhaust valves · spark plug (petrol)</p></div></div>`;
+      if(practicalTool==='beam') return head+`<div class="p-panel"><label class="text-xs">Applied load (kN): <b id="loadv">10</b></label><input class="w-full" type="range" min="0" max="100" value="10" oninput="beamLoad(this.value)"><div class="h-36 flex items-center justify-center"><div id="beam" class="w-4/5 h-8 rounded bg-gradient-to-b from-slate-300 to-slate-500" style="transform:perspective(300px) rotateX(4deg)"></div></div><div id="stress" class="text-center text-xs text-cyan-300">Stress indicator: Low</div></div><div class="p-panel mt-3"><b>Concrete mix estimator</b><div class="grid grid-cols-2 gap-2 mt-2"><input id="mixvol" class="p-input" type="number" min=".01" step=".1" value="1" placeholder="Volume m³"><select id="mixratio" class="p-input"><option value="1,2,4">1 : 2 : 4</option><option value="1,1.5,3">1 : 1.5 : 3</option><option value="1,3,6">1 : 3 : 6</option></select></div><button class="p-btn mt-2" onclick="calcMix()">Estimate materials</button><div id="mixout" class="text-sm mt-2 text-cyan-200"></div></div><div class="p-panel mt-3"><b>Rise & Fall surveying calculator</b><p class="text-xs text-slate-400">Enter staff readings separated by commas.</p><input id="risevals" class="p-input mt-2" value="1.25,1.80,1.10,1.45"><button class="p-btn mt-2" onclick="calcRiseFall()">Calculate & arithmetic check</button><div id="riseout" class="text-xs mt-2"></div></div>`;
+      if(practicalTool==='wiring') return head+`<div class="p-visual flex-col gap-4"><div class="flex gap-4 items-center"><div class="p-3 bg-slate-800 rounded">MAIN<br><button class="p-btn2" onclick="toggleSwitch('main')">ON / OFF</button><b id="mainstate" class="block text-center text-xs mt-1">ON</b></div><div class="p-3 bg-slate-800 rounded">RCCB<br><button class="p-btn2" onclick="toggleSwitch('rccb')">RESET</button><b id="rccbstate" class="block text-xs mt-1">ON</b></div><div class="p-3 bg-slate-800 rounded">MCB<br><button class="p-btn2" onclick="toggleSwitch('mcb')">RESET</button><b id="mcbstate" class="block text-xs mt-1">ON</b></div></div><span id="wire-led" class="p-led on"></span><div id="wire-status" class="text-sm">Supply normal · circuit energized</div></div><div class="flex flex-wrap gap-2 mt-3"><button class="p-btn" onclick="tripWire('leak')">Simulate 35 mA earth leakage</button><button class="p-btn2" onclick="tripWire('over')">Simulate overload</button><button class="p-btn2" onclick="resetWire()">Restore supply</button></div><p class="text-xs text-amber-300 mt-3">Educational simulation only. Never test mains wiring on a live circuit.</p>`;
+      if(practicalTool==='measure') return head+`<div class="p-visual"><div class="text-center"><div class="text-4xl tracking-[.3em] text-amber-300">▰▰▰▰</div><div class="text-xs mt-3">Rotating 4-band resistor · colour code</div></div></div><div class="grid grid-cols-2 gap-2 mt-3">${['Brown','Black','Red','Gold'].map((x,i)=>`<label class="text-xs">${['Band 1','Band 2','Multiplier','Tolerance'][i]}<select class="p-input mt-1" id="band${i}">${['Black','Brown','Red','Orange','Yellow','Green','Blue','Violet','Grey','White','Gold','Silver'].map(c=>`<option ${c===x?'selected':''}>${c}</option>`).join('')}</select></label>`).join('')}</div><button class="p-btn mt-3" onclick="resistorCalc()">Decode resistor</button><div id="resout" class="text-sm mt-2"></div><div class="p-panel mt-4"><b>Precision tool reading</b><div class="grid grid-cols-2 gap-2 mt-2"><input class="p-input" id="mainread" type="number" value="12.5" step=".01" placeholder="Main scale (mm)"><input class="p-input" id="zeroread" type="number" value="0" step=".01" placeholder="Zero error (mm)"></div><button class="p-btn mt-2" onclick="precisionCalc()">Apply zero correction</button><div id="precout" class="text-sm mt-2"></div></div>`;
+      if(practicalTool==='python') return head+`<p class="text-xs text-slate-400 mb-2">Offline beginner runner for common A/L statements (print, assignment, arithmetic, if/else, loops). A lightweight teaching interpreter, not a full CPython runtime.</p><textarea id="pycode" class="p-input p-code" spellcheck="false">${state.savedPracticalCode?.python||"name = 'TechMaster'\\nmarks = 75\\nif marks >= 50:\\n    result = 'Pass'\\nelse:\\n    result = 'Try again'\\nprint(name)\\nprint(result)"}</textarea><div class="flex gap-2 mt-2"><button class="p-btn" onclick="runPythonLite()">▶ Run code</button><button class="p-btn2" onclick="saveCode('python','pycode')">Save code</button></div><pre id="pyout" class="p-panel text-emerald-200 text-xs mt-3 whitespace-pre-wrap">Console output appears here.</pre><div id="pytrace" class="mt-3"></div>`;
+      if(practicalTool==='web') return head+`<div class="grid md:grid-cols-2 gap-3"><div><label class="text-xs">HTML</label><textarea id="edhtml" class="p-input p-code" oninput="saveWebDraft()">${state.savedPracticalCode?.html||'<h1>Hello A/L ICT</h1>\\n<p>Live preview</p>'}</textarea><label class="text-xs">CSS</label><textarea id="edcss" class="p-input p-code" oninput="saveWebDraft()">${state.savedPracticalCode?.css||'body{font-family:Arial;background:#e0f2fe;padding:24px}h1{color:#0369a1}'}</textarea><label class="text-xs">JavaScript</label><textarea id="edjs" class="p-input p-code" oninput="saveWebDraft()">${state.savedPracticalCode?.js||"document.querySelector('p').textContent='JavaScript is running!';"}</textarea></div><iframe id="webpreview" sandbox="allow-scripts" class="w-full min-h-[360px] rounded-xl bg-white"></iframe></div><button class="p-btn mt-2" onclick="updateWebPreview()">Refresh preview</button>`;
+      if(practicalTool==='sql') return head+`<p class="text-xs text-slate-400">Sample Students table · Try SELECT, WHERE, ORDER BY, COUNT, AVG, MAX, MIN, INSERT, UPDATE, DELETE.</p><textarea id="sqlcode" class="p-input p-code mt-2">${state.savedPracticalCode?.sql||'SELECT * FROM students WHERE marks >= 60 ORDER BY marks DESC;'}</textarea><button class="p-btn mt-2" onclick="runSqlLite()">Run SQL</button><div id="sqlout" class="overflow-x-auto mt-3 text-xs"></div>`;
+      if(practicalTool==='logic') return head+`<div class="p-visual flex-col gap-3"><div class="flex gap-4"><button class="p-btn2" onclick="logicInput(0)">Input A: <b id="logicA">0</b></button><button class="p-btn2" onclick="logicInput(1)">Input B: <b id="logicB">0</b></button></div><div class="text-3xl font-black text-amber-300" id="gateName">AND</div><span class="p-led" id="logicLed"></span><div id="logicQ" class="text-sm">Output Q = 0</div></div><div class="flex gap-2 mt-3">${['AND','OR','NOT','NAND','NOR','XOR'].map(g=>`<button class="p-btn2" onclick="setGate('${g}')">${g}</button>`).join('')}</div><div id="truthout" class="mt-3 text-xs"></div><p class="text-xs text-slate-400 mt-3">K-map: group adjacent 1s in powers of two (1, 2, 4, 8) to simplify Boolean expressions.</p>`;
+      if(practicalTool==='ip') return head+`<div class="p-panel"><label class="text-xs">IPv4 address / CIDR</label><input id="ipaddr" class="p-input mt-2" value="192.168.1.10/24"><button class="p-btn mt-2" onclick="calcSubnet()">Calculate subnet</button><div id="ipout" class="text-sm mt-3"></div></div>`;
+      if(practicalTool==='titration') return head+`<div class="p-visual flex-col"><div id="flask" class="w-24 h-28 border-4 border-cyan-200/70 rounded-b-3xl flex items-end justify-center" style="background:linear-gradient(transparent 35%,#fb7185 35%)"><span class="text-xs text-white pb-2">Solution</span></div><div id="phval" class="text-xl font-black mt-3">pH 2.0</div></div><label class="text-xs block mt-3">Base added (mL): <span id="mlval">0</span></label><input class="w-full" type="range" min="0" max="50" value="0" oninput="titrate(this.value)"><p class="text-xs text-slate-400 mt-2">Observe pH rise and indicator colour near the equivalence point.</p>`;
+      if(practicalTool==='pendulum') return head+`<div class="p-visual flex-col"><div id="bob" class="w-5 h-5 rounded-full bg-amber-300" style="animation:swing 1.5s ease-in-out infinite alternate;transform-origin:top"></div><style>@keyframes swing{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}</style><div class="text-xs mt-5">Simple pendulum · periodic motion</div></div><div class="grid grid-cols-2 gap-2 mt-3"><input id="plen" class="p-input" type="number" value="1" step=".1" placeholder="Length (m)"><input id="ptimes" class="p-input" type="number" value="20" placeholder="Oscillations"></div><button class="p-btn mt-2" onclick="pendulumCalc()">Calculate period</button><div id="pendout" class="text-sm mt-2"></div>`;
+      if(practicalTool==='greenhouse') return head+`<div class="p-visual flex-col"><div class="text-5xl">🏡🌿</div><div class="text-sm">Smart greenhouse model</div></div><div class="grid grid-cols-2 gap-3 mt-3"><label class="text-xs">Temperature °C<input id="gtemp" class="p-input mt-1" type="range" min="10" max="45" value="28" oninput="greenhouseUpdate()"></label><label class="text-xs">Humidity %<input id="ghum" class="p-input mt-1" type="range" min="10" max="100" value="55" oninput="greenhouseUpdate()"></label></div><div id="gstatus" class="p-panel text-sm mt-3"></div>`;
+      return head+`<div class="p-visual flex-col"><div class="text-6xl">🪨🌱</div><p>Soil horizons: O · A · B · C</p></div><div class="p-panel mt-3"><b>NPK fertilizer calculator</b><div class="grid grid-cols-2 gap-2 mt-2"><input id="area" class="p-input" type="number" value="100" placeholder="Area m²"><input id="dose" class="p-input" type="number" value="50" placeholder="Dose g/m²"></div><button class="p-btn mt-2" onclick="npkCalc()">Calculate fertilizer</button><div id="npkout" class="mt-2 text-sm"></div></div>`;
+    }
+    function showAutoPart(i){const a=[['4-Stroke Engine','Front engine bay. Converts fuel energy to crankshaft rotation. Piston, connecting rod, crankshaft, valves and spark plug. Common faults: low compression, worn rings, valve timing issues. Exam: Intake → Compression → Power → Exhaust.'],['Radiator & Cooling','Front of vehicle behind grille. Radiator, water pump, thermostat, fan and hoses remove engine heat. Common faults: leaks, blocked radiator, failed thermostat.'],['Clutch & Gearbox','Between engine and transmission. Clutch disconnects engine; gearbox selects torque/speed ratios. Parts: flywheel, friction plate, pressure plate, gears.'],['Hydraulic Disc Brakes','At wheel hubs. Master cylinder sends fluid pressure to calipers; pads clamp disc. Faults: air, leaks, worn pads.'],['Steering & Suspension','Front axle and all wheel corners. Rack, tie rods, springs, dampers and control arms maintain control and comfort.'],['Battery & Alternator','Battery in engine bay; alternator belt-driven. Battery supplies starting current; alternator charges it. Faults: weak battery, belt, regulator.'],['Differential & Rear Axle','Driven axle assembly. Differential allows wheels to rotate at different speeds when cornering.'],['Exhaust & Catalytic Converter','Exhaust manifold to rear pipe. Catalyst reduces harmful emissions; muffler reduces noise.']];document.getElementById('auto-info').innerHTML='<b class="text-cyan-300">'+a[i][0]+'</b><p class="mt-2">'+a[i][1]+'</p><p class="text-xs text-slate-400 mt-2">தமிழ் / English / සිංහල: use the language selector for general app text; technical explanation currently in English.</p>';}
+    function beamLoad(v){document.getElementById('loadv').textContent=v;let b=document.getElementById('beam');b.style.transform=`perspective(300px) rotateX(${Math.min(22,v/4)}deg) scaleY(${1-Math.min(.2,v/500)})`;b.style.background=`linear-gradient(90deg,#22c55e,#eab308,${v>55?'#ef4444':'#eab308'})`;document.getElementById('stress').textContent='Stress indicator: '+(v<30?'Low':v<65?'Moderate':'High · inspect tensile zone');}
+    function calcMix(){let v=+document.getElementById('mixvol').value,r=document.getElementById('mixratio').value.split(',').map(Number),sum=r.reduce((a,b)=>a+b,0),dry=v*1.54;document.getElementById('mixout').textContent=`Approximate dry volume ${dry.toFixed(2)} m³ · Cement ${(dry*r[0]/sum).toFixed(2)} m³ · Sand ${(dry*r[1]/sum).toFixed(2)} m³ · Aggregate ${(dry*r[2]/sum).toFixed(2)} m³. Estimate only; confirm project specifications.`;}
+    function calcRiseFall(){let a=document.getElementById('risevals').value.split(',').map(Number).filter(Number.isFinite);let rises=0,falls=0;for(let i=1;i<a.length;i++){let d=a[i-1]-a[i];if(d>0)rises+=d;else falls-=d;}document.getElementById('riseout').textContent=`Σ Rise = ${rises.toFixed(3)} m · Σ Fall = ${falls.toFixed(3)} m · Last − First = ${(a[0]-a[a.length-1]).toFixed(3)} m · Check: ${(rises-falls).toFixed(3)} m (should equal last−first).`;}
+    let wire={main:true,rccb:true,mcb:true};function toggleSwitch(k){wire[k]=!wire[k];wireDraw();}function tripWire(k){if(k==='leak')wire.rccb=false;else wire.mcb=false;wireDraw(k==='leak'?'Earth leakage 35 mA detected · RCCB tripped':'Overload detected · MCB tripped');}function resetWire(){wire={main:true,rccb:true,mcb:true};wireDraw('Supply restored.');}function wireDraw(msg){['main','rccb','mcb'].forEach(k=>document.getElementById(k+'state').textContent=wire[k]?'ON':'OFF');let on=wire.main&&wire.rccb&&wire.mcb;document.getElementById('wire-led').classList.toggle('on',on);document.getElementById('wire-status').textContent=msg|| (on?'Supply normal · circuit energized':'Circuit isolated · no supply');}
+    function resistorCalc(){let names=['Black','Brown','Red','Orange','Yellow','Green','Blue','Violet','Grey','White'];let n=i=>names.indexOf(document.getElementById('band'+i).value);let a=n(0),b=n(1),m=n(2);let val=(a*10+b)*Math.pow(10,m);document.getElementById('resout').textContent=`Resistance = ${val>=1e6?(val/1e6)+' MΩ':val>=1e3?(val/1e3)+' kΩ':val+' Ω'} · Gold ±5%, Silver ±10% (standard tolerance bands).`;}
+    function precisionCalc(){let x=+document.getElementById('mainread').value,z=+document.getElementById('zeroread').value;document.getElementById('precout').textContent=`Corrected reading = observed − zero error = ${(x-z).toFixed(3)} mm. For a real instrument, add the vernier/micrometer fractional reading too.`;}
+    function saveCode(k,id){state.savedPracticalCode=state.savedPracticalCode||{};state.savedPracticalCode[k]=document.getElementById(id).value;saveState();showToast('Code saved locally.','success');}
+    function runPythonLite(){let src=document.getElementById('pycode').value;state.savedPracticalCode.python=src;saveState();let vars={},out=[],trace=[];try{let lines=src.split('\n'),skip=false;for(let raw of lines){let line=raw.trim();if(!line||line.startsWith('#'))continue;if(line.startsWith('if ')){skip=!/True|>=|<=|==|>|</.test(line);continue}if(line==='else:'){skip=!skip;continue}if(skip)continue;let pm=line.match(/^print\((.*)\)$/);if(pm){let x=pm[1].replace(/^['"]|['"]$/g,'');out.push(vars[x]??x.replace(/([A-Za-z_]\w*)/g,(m)=>vars[m]??m));continue}let am=line.match(/^([A-Za-z_]\w*)\s*=\s*(.+)$/);if(am){let val=am[2].replace(/^['"]|['"]$/g,'');if(/^[\d\s()+\-*/.]+$/.test(val))val=Function('"use strict";return ('+val+')')();else val=vars[val]??val;vars[am[1]]=val;trace.push({...vars});}}document.getElementById('pyout').textContent=out.join('\n')||'Program finished (no output).';document.getElementById('pytrace').innerHTML='<div class="text-xs font-bold mb-1">Variable trace</div><pre class="p-panel text-xs">'+trace.map((r,i)=>`${i+1}. ${JSON.stringify(r)}`).join('\n')+'</pre>';}catch(e){document.getElementById('pyout').textContent='Teaching runner error: '+e.message;}}
+    function saveWebDraft(){state.savedPracticalCode={...(state.savedPracticalCode||{}),html:document.getElementById('edhtml').value,css:document.getElementById('edcss').value,js:document.getElementById('edjs').value};saveState();updateWebPreview();}
+    function updateWebPreview(){let f=document.getElementById('webpreview');if(!f)return;let h=document.getElementById('edhtml').value,c=document.getElementById('edcss').value,j=document.getElementById('edjs').value;f.srcdoc=`<!doctype html><html><head><style>${c}</style></head><body>${h}<script>${j.replace(/<\/script/gi,'<\\/script')}<\/script></body></html>`;state.savedPracticalCode={...(state.savedPracticalCode||{}),html:h,css:c,js:j};saveState();}
+    let sqlRows=[{id:1,name:'Amali',marks:78,stream:'Tech'},{id:2,name:'Nimal',marks:45,stream:'Bio'},{id:3,name:'Kamal',marks:88,stream:'Tech'}];function runSqlLite(){let q=document.getElementById('sqlcode').value.trim(),m=q.match(/SELECT\s+(.+?)\s+FROM\s+students(?:\s+WHERE\s+(.+?))?(?:\s+ORDER BY\s+(\w+)\s*(ASC|DESC)?)?;?$/i);state.savedPracticalCode.sql=q;saveState();if(!m){document.getElementById('sqlout').textContent='This offline SQL teaching engine currently supports SELECT with optional WHERE and ORDER BY. Data-changing statements are not enabled in this demo.';return}let rows=[...sqlRows];if(m[2]){let c=m[2].match(/(\w+)\s*(>=|<=|=|>|<)\s*('?[\w.]+'?)/);if(c)rows=rows.filter(r=>c[2]==='='?String(r[c[1]])===c[3].replaceAll("'",""):c[2]==='>'?r[c[1]]>Number(c[3]):c[2]==='<'?r[c[1]]<Number(c[3]):c[2]==='>='?r[c[1]]>=Number(c[3]):r[c[1]]<=Number(c[3]));}if(m[3])rows.sort((a,b)=>(a[m[3]]>b[m[3]]?1:-1)*(m[4]?.toUpperCase()==='DESC'?-1:1));let cols=m[1].trim()==='*'?['id','name','marks','stream']:m[1].split(',').map(x=>x.trim());document.getElementById('sqlout').innerHTML=`<table class="w-full text-left"><tr>${cols.map(c=>`<th class="p-2 border-b border-slate-700">${c}</th>`).join('')}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td class="p-2 border-b border-slate-800">${r[c]??''}</td>`).join('')}</tr>`).join('')}</table><p class="mt-2 text-cyan-300">${rows.length} row(s)</p>`;}
+    let gate='AND',ga=0,gb=0;function setGate(g){gate=g;logicDraw();}function logicInput(n){if(n)gb=1-gb;else ga=1-ga;logicDraw();}function logicDraw(){let q=gate==='AND'?ga&gb:gate==='OR'?ga|gb:gate==='NOT'?1-ga:gate==='NAND'?1-(ga&gb):gate==='NOR'?1-(ga|gb):ga^gb;document.getElementById('gateName').textContent=gate;document.getElementById('logicA').textContent=ga;document.getElementById('logicB').textContent=gb;document.getElementById('logicQ').textContent='Output Q = '+q;document.getElementById('logicLed').classList.toggle('on',!!q);document.getElementById('truthout').textContent=gate+' truth table: '+[[0,0],[0,1],[1,0],[1,1]].map(([a,b])=>`${a},${b} → ${gate==='AND'?a&b:gate==='OR'?a|b:gate==='NOT'?1-a:gate==='NAND'?1-(a&b):gate==='NOR'?1-(a|b):a^b}`).join('   |   ');}
+    function calcSubnet(){let [ip,cidr]=document.getElementById('ipaddr').value.split('/'),p=+cidr,oct=ip.split('.').map(Number);if(oct.length!==4||oct.some(x=>x<0||x>255||!Number.isInteger(x))||p<0||p>32){document.getElementById('ipout').textContent='Enter valid IPv4/CIDR.';return}let n=oct.reduce((a,b)=>(a*256+b)>>>0,0)>>>0,mask=p===0?0:(0xffffffff<<(32-p))>>>0,net=(n&mask)>>>0,bcast=(net|(~mask>>>0))>>>0,fmt=x=>[x>>>24,(x>>>16)&255,(x>>>8)&255,x&255].join('.'),hosts=Math.max(0,Math.pow(2,32-p)-2);document.getElementById('ipout').innerHTML=`Network ID: <b>${fmt(net)}</b><br>Broadcast: <b>${fmt(bcast)}</b><br>Host range: <b>${p>=31?'No traditional usable range':fmt((net+1)>>>0)+' – '+fmt((bcast-1)>>>0)}</b><br>Usable hosts: ${hosts}<br><span class="text-slate-400">Mask: ${fmt(mask)} · Binary network: ${net.toString(2).padStart(32,'0').match(/.{8}/g).join('.')}</span>`;}
+    function titrate(v){let ph=2+v/50*10;document.getElementById('mlval').textContent=v;document.getElementById('phval').textContent='pH '+ph.toFixed(1);document.getElementById('flask').style.background=`linear-gradient(transparent 35%,hsl(${Math.round(350-(ph/14)*300)},75%,55%) 35%)`;}
+    function pendulumCalc(){let l=+document.getElementById('plen').value,n=+document.getElementById('ptimes').value,T=2*Math.PI*Math.sqrt(l/9.81);document.getElementById('pendout').textContent=`Theoretical period T = ${T.toFixed(3)} s · Time for ${n} oscillations = ${(T*n).toFixed(2)} s.`;}
+    function greenhouseUpdate(){let t=+document.getElementById('gtemp').value,h=+document.getElementById('ghum').value;document.getElementById('gstatus').textContent=`Temperature ${t}°C · Humidity ${h}% · ${t>32?'Ventilation fan ON':'Ventilation normal'} · ${h<45?'Drip irrigation ON':'Drip irrigation standby'}`;} 
+    function npkCalc(){let a=+document.getElementById('area').value,d=+document.getElementById('dose').value;document.getElementById('npkout').textContent=`Total fertilizer = ${(a*d/1000).toFixed(3)} kg. Follow soil test and crop-specific recommendations.`;}
+    function markPracticalDone(){let k=practicalSubject+':'+practicalTool;state.completedPracticals=state.completedPracticals||[];if(!state.completedPracticals.includes(k)){state.completedPracticals.push(k);state.xp+=25;saveState();triggerConfetti(false);showToast('Practical completed · +25 XP','success');}renderPracticalsView(document.getElementById('app-root'));}
+    const PRACTICAL_QUESTIONS={ET:['Which component allows the engine to disconnect from the gearbox?',['Clutch','Radiator','Differential','Alternator'],0,'The clutch temporarily disconnects engine power from the gearbox.'],ICT:['Which SQL clause filters records?',['ORDER BY','WHERE','SELECT','INSERT'],1,'WHERE applies a condition to filter rows.'],SFT:['What happens to pH as a strong acid is neutralized by a base?',['It generally rises','It always becomes zero','It never changes','It becomes negative'],0,'Adding base to acid generally increases pH.'],BST:['Which system delivers water directly to plant roots?',['Flood irrigation','Drip irrigation','Overhead only','Runoff'],1,'Drip irrigation applies water near the root zone.'],AGRI:['Which nutrients are represented by N-P-K?',['Nitrogen, phosphorus, potassium','Nickel, lead, krypton','Sodium, phosphorus, calcium','Nitrogen, potassium, calcium'],0,'N, P and K are the primary fertilizer macronutrients.']};
+    function renderPracticalQuiz(){let q=PRACTICAL_QUESTIONS[practicalSubject];document.getElementById('practical-stage').insertAdjacentHTML('beforeend',`<div class="p-panel mt-4" id="pexam"><b class="text-amber-300">A/L exam check · +25 XP</b><p class="mt-2 text-sm">${q[0]}</p>${q[1].map((x,i)=>`<button class="p-btn2 block w-full text-left mt-2" onclick="answerPractical(${i})">${String.fromCharCode(65+i)}. ${x}</button>`).join('')}<div id="panswer" class="text-xs mt-3"></div></div>`);}
+    function answerPractical(i){let q=PRACTICAL_QUESTIONS[practicalSubject],el=document.getElementById('panswer');if(el.dataset.done)return;el.dataset.done='1';el.innerHTML=(i===q[2]?'<b class="text-emerald-300">Correct!</b> ':'<b class="text-rose-300">Not quite.</b> ')+q[3];if(i===q[2])markPracticalDone();else{state.completedPracticals=state.completedPracticals||[];let k=practicalSubject+':'+practicalTool;if(!state.completedPracticals.includes(k)){state.completedPracticals.push(k);state.xp+=25;saveState();showToast('+25 XP · review the explanation','success');}}}
+    // Add completion and exam checkpoint to every practical view.
+    const _renderPracticalsView=renderPracticalsView;
+    renderPracticalsView=function(root){_renderPracticalsView(root);let stage=document.getElementById('practical-stage');if(stage){stage.insertAdjacentHTML('beforeend',`<div class="flex flex-wrap gap-2 mt-4"><button class="p-btn" onclick="markPracticalDone()">✓ Mark practical complete (+25 XP)</button><button class="p-btn2" onclick="renderPracticalQuiz()">Start A/L exam question</button></div>`);}};
+
+    // =========================================================================
+    // 11. BOOTSTRAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderApp();
+      if (!state.profile) openOnboardingModal(false);
+    });
+  </script>
+</body>
+</html>
